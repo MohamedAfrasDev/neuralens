@@ -1,0 +1,6 @@
+Brain Web Asset: derived from Brain for Blender by Anderson Winkler (Brainder).
+Source: https://brainder.org/brain-for-blender/
+License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0).
+https://creativecommons.org/licenses/by-sa/3.0/
+Sources: pial_DK_obj.tar.bz2 and subcortical_obj.tar.bz2. Changes: separated regions, removed unused vertices, smooth shading, materials and GLB conversion; original coordinates retained.
+Atlas reference: Desikan et al., NeuroImage 31 (2006) 968-980, doi:10.1016/j.neuroimage.2006.01.021.

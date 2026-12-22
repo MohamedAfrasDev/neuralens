@@ -1,0 +1,2177 @@
+{
+  "source": "Brainder: Brain for Blender",
+  "atlas": "Desikan-Killiany pial",
+  "node_naming": "Source is the node name in brain-master.blend, brain-optimized.blend and brain.glb. ID is the region_id custom property. brain-master.glb is the older ID-named baseline.",
+  "meshes": [
+    {
+      "id": "dk_lh_bankssts",
+      "source": "lh.pial.DK.bankssts",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 3020,
+      "faces": 4628,
+      "bounds": [
+        [
+          -68.419681,
+          -57.409086,
+          -16.077762
+        ],
+        [
+          -40.843939,
+          -29.627654,
+          9.071198
+        ]
+      ],
+      "material": "ivory_dk_lh_bankssts"
+    },
+    {
+      "id": "dk_lh_caudalanteriorcingulate",
+      "source": "lh.pial.DK.caudalanteriorcingulate",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 1446,
+      "faces": 1968,
+      "bounds": [
+        [
+          -10.767141,
+          4.425883,
+          -12.894755
+        ],
+        [
+          -0.024666,
+          34.014771,
+          16.319434
+        ]
+      ],
+      "material": "ivory_dk_lh_caudalanteriorcingulate"
+    },
+    {
+      "id": "dk_lh_caudalmiddlefrontal",
+      "source": "lh.pial.DK.caudalmiddlefrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 5308,
+      "faces": 8876,
+      "bounds": [
+        [
+          -51.955334,
+          -3.032432,
+          4.873
+        ],
+        [
+          -17.789753,
+          36.207336,
+          46.809477
+        ]
+      ],
+      "material": "ivory_dk_lh_caudalmiddlefrontal"
+    },
+    {
+      "id": "dk_lh_cuneus",
+      "source": "lh.pial.DK.cuneus",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 3258,
+      "faces": 5115,
+      "bounds": [
+        [
+          -19.148766,
+          -96.003331,
+          -2.653346
+        ],
+        [
+          1.415115,
+          -53.00708,
+          24.411802
+        ]
+      ],
+      "material": "ivory_dk_lh_cuneus"
+    },
+    {
+      "id": "dk_lh_entorhinal",
+      "source": "lh.pial.DK.entorhinal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 1376,
+      "faces": 1717,
+      "bounds": [
+        [
+          -35.637602,
+          -23.939649,
+          -55.123694
+        ],
+        [
+          -14.789996,
+          3.083398,
+          -29.874451
+        ]
+      ],
+      "material": "ivory_dk_lh_entorhinal"
+    },
+    {
+      "id": "dk_lh_frontalpole",
+      "source": "lh.pial.DK.frontalpole",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 629,
+      "faces": 813,
+      "bounds": [
+        [
+          -16.897134,
+          53.45861,
+          -39.902429
+        ],
+        [
+          -0.277394,
+          66.302926,
+          -22.567233
+        ]
+      ],
+      "material": "ivory_dk_lh_frontalpole"
+    },
+    {
+      "id": "dk_lh_fusiform",
+      "source": "lh.pial.DK.fusiform",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 6581,
+      "faces": 10880,
+      "bounds": [
+        [
+          -50.131775,
+          -79.30104,
+          -56.470917
+        ],
+        [
+          -18.845174,
+          0.890466,
+          -9.714585
+        ]
+      ],
+      "material": "ivory_dk_lh_fusiform"
+    },
+    {
+      "id": "dk_lh_inferiorparietal",
+      "source": "lh.pial.DK.inferiorparietal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 9481,
+      "faces": 16555,
+      "bounds": [
+        [
+          -57.904884,
+          -86.515091,
+          0.086413
+        ],
+        [
+          -14.515167,
+          -38.347239,
+          45.569607
+        ]
+      ],
+      "material": "ivory_dk_lh_inferiorparietal"
+    },
+    {
+      "id": "dk_lh_inferiortemporal",
+      "source": "lh.pial.DK.inferiortemporal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 7137,
+      "faces": 11793,
+      "bounds": [
+        [
+          -66.789372,
+          -73.933174,
+          -55.542809
+        ],
+        [
+          -31.658971,
+          5.344564,
+          0.587204
+        ]
+      ],
+      "material": "ivory_dk_lh_inferiortemporal"
+    },
+    {
+      "id": "dk_lh_insula",
+      "source": "lh.pial.DK.insula",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 4696,
+      "faces": 7579,
+      "bounds": [
+        [
+          -47.629513,
+          -27.007303,
+          -36.050005
+        ],
+        [
+          -21.369568,
+          24.681771,
+          8.297865
+        ]
+      ],
+      "material": "ivory_dk_lh_insula"
+    },
+    {
+      "id": "dk_lh_isthmuscingulate",
+      "source": "lh.pial.DK.isthmuscingulate",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 2682,
+      "faces": 3850,
+      "bounds": [
+        [
+          -14.828419,
+          -52.455494,
+          -14.489667
+        ],
+        [
+          0.149664,
+          -17.659989,
+          26.273007
+        ]
+      ],
+      "material": "ivory_dk_lh_isthmuscingulate"
+    },
+    {
+      "id": "dk_lh_lateraloccipital",
+      "source": "lh.pial.DK.lateraloccipital",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 8661,
+      "faces": 15099,
+      "bounds": [
+        [
+          -59.552053,
+          -99.889786,
+          -23.972986
+        ],
+        [
+          -0.680674,
+          -61.501154,
+          19.275375
+        ]
+      ],
+      "material": "ivory_dk_lh_lateraloccipital"
+    },
+    {
+      "id": "dk_lh_lateralorbitofrontal",
+      "source": "lh.pial.DK.lateralorbitofrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 6440,
+      "faces": 10975,
+      "bounds": [
+        [
+          -48.659866,
+          0.650054,
+          -47.884113
+        ],
+        [
+          -3.88227,
+          60.189714,
+          -10.798857
+        ]
+      ],
+      "material": "ivory_dk_lh_lateralorbitofrontal"
+    },
+    {
+      "id": "dk_lh_lingual",
+      "source": "lh.pial.DK.lingual",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 6071,
+      "faces": 10343,
+      "bounds": [
+        [
+          -31.613343,
+          -98.630913,
+          -21.410744
+        ],
+        [
+          2.782177,
+          -43.179533,
+          7.671803
+        ]
+      ],
+      "material": "ivory_dk_lh_lingual"
+    },
+    {
+      "id": "dk_lh_medialorbitofrontal",
+      "source": "lh.pial.DK.medialorbitofrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 4419,
+      "faces": 6749,
+      "bounds": [
+        [
+          -35.146892,
+          -6.988288,
+          -45.291855
+        ],
+        [
+          -0.003898,
+          61.454216,
+          -19.57892
+        ]
+      ],
+      "material": "ivory_dk_lh_medialorbitofrontal"
+    },
+    {
+      "id": "dk_lh_middletemporal",
+      "source": "lh.pial.DK.middletemporal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 7311,
+      "faces": 11813,
+      "bounds": [
+        [
+          -69.331604,
+          -74.949867,
+          -51.746111
+        ],
+        [
+          -38.032494,
+          7.774628,
+          14.899018
+        ]
+      ],
+      "material": "ivory_dk_lh_middletemporal"
+    },
+    {
+      "id": "dk_lh_paracentral",
+      "source": "lh.pial.DK.paracentral",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 3457,
+      "faces": 5648,
+      "bounds": [
+        [
+          -17.598558,
+          -33.64278,
+          20.213265
+        ],
+        [
+          0.679195,
+          -3.114302,
+          59.211136
+        ]
+      ],
+      "material": "ivory_dk_lh_paracentral"
+    },
+    {
+      "id": "dk_lh_parahippocampal",
+      "source": "lh.pial.DK.parahippocampal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 2396,
+      "faces": 3545,
+      "bounds": [
+        [
+          -36.462009,
+          -50.977425,
+          -43.986841
+        ],
+        [
+          -10.021177,
+          -14.632522,
+          -7.066766
+        ]
+      ],
+      "material": "ivory_dk_lh_parahippocampal"
+    },
+    {
+      "id": "dk_lh_parsopercularis",
+      "source": "lh.pial.DK.parsopercularis",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 3511,
+      "faces": 5518,
+      "bounds": [
+        [
+          -59.234192,
+          3.305315,
+          -21.808569
+        ],
+        [
+          -31.641012,
+          39.468023,
+          11.502384
+        ]
+      ],
+      "material": "ivory_dk_lh_parsopercularis"
+    },
+    {
+      "id": "dk_lh_parsorbitalis",
+      "source": "lh.pial.DK.parsorbitalis",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 1442,
+      "faces": 2084,
+      "bounds": [
+        [
+          -56.028398,
+          14.883333,
+          -36.329488
+        ],
+        [
+          -30.783743,
+          44.69997,
+          -19.028901
+        ]
+      ],
+      "material": "ivory_dk_lh_parsorbitalis"
+    },
+    {
+      "id": "dk_lh_parstriangularis",
+      "source": "lh.pial.DK.parstriangularis",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 2754,
+      "faces": 4358,
+      "bounds": [
+        [
+          -60.281387,
+          17.376252,
+          -29.805758
+        ],
+        [
+          -31.825327,
+          38.167236,
+          2.470791
+        ]
+      ],
+      "material": "ivory_dk_lh_parstriangularis"
+    },
+    {
+      "id": "dk_lh_pericalcarine",
+      "source": "lh.pial.DK.pericalcarine",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 2949,
+      "faces": 4455,
+      "bounds": [
+        [
+          -17.320284,
+          -95.06725,
+          -11.567953
+        ],
+        [
+          1.050806,
+          -50.466034,
+          9.759382
+        ]
+      ],
+      "material": "ivory_dk_lh_pericalcarine"
+    },
+    {
+      "id": "dk_lh_postcentral",
+      "source": "lh.pial.DK.postcentral",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 8633,
+      "faces": 14572,
+      "bounds": [
+        [
+          -67.650352,
+          -31.922818,
+          -15.09623
+        ],
+        [
+          -5.043915,
+          7.326596,
+          60.284389
+        ]
+      ],
+      "material": "ivory_dk_lh_postcentral"
+    },
+    {
+      "id": "dk_lh_posteriorcingulate",
+      "source": "lh.pial.DK.posteriorcingulate",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 2570,
+      "faces": 3955,
+      "bounds": [
+        [
+          -17.155819,
+          -34.036924,
+          8.164714
+        ],
+        [
+          1.285127,
+          9.306843,
+          32.027556
+        ]
+      ],
+      "material": "ivory_dk_lh_posteriorcingulate"
+    },
+    {
+      "id": "dk_lh_precentral",
+      "source": "lh.pial.DK.precentral",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 11107,
+      "faces": 19006,
+      "bounds": [
+        [
+          -64.981628,
+          -28.077447,
+          -22.088274
+        ],
+        [
+          -1.598666,
+          20.893877,
+          59.294064
+        ]
+      ],
+      "material": "ivory_dk_lh_precentral"
+    },
+    {
+      "id": "dk_lh_precuneus",
+      "source": "lh.pial.DK.precuneus",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 7431,
+      "faces": 12582,
+      "bounds": [
+        [
+          -20.091669,
+          -74.543343,
+          -2.18998
+        ],
+        [
+          0.72058,
+          -23.027164,
+          56.837734
+        ]
+      ],
+      "material": "ivory_dk_lh_precuneus"
+    },
+    {
+      "id": "dk_lh_rostralanteriorcingulate",
+      "source": "lh.pial.DK.rostralanteriorcingulate",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 2100,
+      "faces": 3073,
+      "bounds": [
+        [
+          -12.565773,
+          8.760172,
+          -30.454552
+        ],
+        [
+          0.991857,
+          47.81184,
+          -5.776034
+        ]
+      ],
+      "material": "ivory_dk_lh_rostralanteriorcingulate"
+    },
+    {
+      "id": "dk_lh_rostralmiddlefrontal",
+      "source": "lh.pial.DK.rostralmiddlefrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 10521,
+      "faces": 18461,
+      "bounds": [
+        [
+          -52.966589,
+          22.615793,
+          -38.556795
+        ],
+        [
+          -13.042955,
+          65.664062,
+          24.367823
+        ]
+      ],
+      "material": "ivory_dk_lh_rostralmiddlefrontal"
+    },
+    {
+      "id": "dk_lh_superiorfrontal",
+      "source": "lh.pial.DK.superiorfrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 14388,
+      "faces": 25822,
+      "bounds": [
+        [
+          -27.743607,
+          -10.335536,
+          -28.313837
+        ],
+        [
+          2.080451,
+          69.479324,
+          53.772526
+        ]
+      ],
+      "material": "ivory_dk_lh_superiorfrontal"
+    },
+    {
+      "id": "dk_lh_superiorparietal",
+      "source": "lh.pial.DK.superiorparietal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 9919,
+      "faces": 16942,
+      "bounds": [
+        [
+          -36.727455,
+          -88.916878,
+          2.00864
+        ],
+        [
+          -0.631749,
+          -24.994282,
+          58.492306
+        ]
+      ],
+      "material": "ivory_dk_lh_superiorparietal"
+    },
+    {
+      "id": "dk_lh_superiortemporal",
+      "source": "lh.pial.DK.superiortemporal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 7700,
+      "faces": 12810,
+      "bounds": [
+        [
+          -69.701225,
+          -50.898929,
+          -47.38127
+        ],
+        [
+          -34.004124,
+          18.405184,
+          15.508191
+        ]
+      ],
+      "material": "ivory_dk_lh_superiortemporal"
+    },
+    {
+      "id": "dk_lh_supramarginal",
+      "source": "lh.pial.DK.supramarginal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 8359,
+      "faces": 14522,
+      "bounds": [
+        [
+          -67.311688,
+          -53.960526,
+          -0.245784
+        ],
+        [
+          -28.376576,
+          -10.866577,
+          45.441547
+        ]
+      ],
+      "material": "ivory_dk_lh_supramarginal"
+    },
+    {
+      "id": "dk_lh_temporalpole",
+      "source": "lh.pial.DK.temporalpole",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 1173,
+      "faces": 1646,
+      "bounds": [
+        [
+          -46.272489,
+          -2.268083,
+          -55.763454
+        ],
+        [
+          -20.584919,
+          17.736627,
+          -33.330492
+        ]
+      ],
+      "material": "ivory_dk_lh_temporalpole"
+    },
+    {
+      "id": "dk_lh_transversetemporal",
+      "source": "lh.pial.DK.transversetemporal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 1159,
+      "faces": 1604,
+      "bounds": [
+        [
+          -50.76816,
+          -29.318653,
+          -13.356566
+        ],
+        [
+          -33.483075,
+          -7.250231,
+          5.818949
+        ]
+      ],
+      "material": "ivory_dk_lh_transversetemporal"
+    },
+    {
+      "id": "dk_lh_unknown",
+      "source": "lh.pial.DK.unknown",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 9539,
+      "faces": 16614,
+      "bounds": [
+        [
+          -37.910389,
+          -42.08646,
+          -42.169272
+        ],
+        [
+          0.597083,
+          33.553417,
+          13.667358
+        ]
+      ],
+      "material": "ivory_dk_lh_unknown"
+    },
+    {
+      "id": "dk_rh_bankssts",
+      "source": "rh.pial.DK.bankssts",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 2211,
+      "faces": 3334,
+      "bounds": [
+        [
+          40.516022,
+          -42.970501,
+          -12.445815
+        ],
+        [
+          62.420908,
+          -26.719929,
+          10.571224
+        ]
+      ],
+      "material": "ivory_dk_rh_bankssts"
+    },
+    {
+      "id": "dk_rh_caudalanteriorcingulate",
+      "source": "rh.pial.DK.caudalanteriorcingulate",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 2218,
+      "faces": 3272,
+      "bounds": [
+        [
+          -0.749323,
+          4.034311,
+          -15.570316
+        ],
+        [
+          11.553319,
+          43.748824,
+          19.113437
+        ]
+      ],
+      "material": "ivory_dk_rh_caudalanteriorcingulate"
+    },
+    {
+      "id": "dk_rh_caudalmiddlefrontal",
+      "source": "rh.pial.DK.caudalmiddlefrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 4800,
+      "faces": 8008,
+      "bounds": [
+        [
+          17.544926,
+          0.393384,
+          6.208692
+        ],
+        [
+          50.263699,
+          37.95447,
+          43.701088
+        ]
+      ],
+      "material": "ivory_dk_rh_caudalmiddlefrontal"
+    },
+    {
+      "id": "dk_rh_cuneus",
+      "source": "rh.pial.DK.cuneus",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 3244,
+      "faces": 5098,
+      "bounds": [
+        [
+          -0.809098,
+          -95.750786,
+          -1.655651
+        ],
+        [
+          18.2963,
+          -50.287645,
+          24.920216
+        ]
+      ],
+      "material": "ivory_dk_rh_cuneus"
+    },
+    {
+      "id": "dk_rh_entorhinal",
+      "source": "rh.pial.DK.entorhinal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 935,
+      "faces": 1197,
+      "bounds": [
+        [
+          13.325163,
+          -27.932429,
+          -54.802069
+        ],
+        [
+          27.925453,
+          -0.020546,
+          -30.608761
+        ]
+      ],
+      "material": "ivory_dk_rh_entorhinal"
+    },
+    {
+      "id": "dk_rh_frontalpole",
+      "source": "rh.pial.DK.frontalpole",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 637,
+      "faces": 796,
+      "bounds": [
+        [
+          -1.367815,
+          54.309984,
+          -43.962713
+        ],
+        [
+          12.362777,
+          65.75661,
+          -25.132772
+        ]
+      ],
+      "material": "ivory_dk_rh_frontalpole"
+    },
+    {
+      "id": "dk_rh_fusiform",
+      "source": "rh.pial.DK.fusiform",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 6544,
+      "faces": 10748,
+      "bounds": [
+        [
+          12.550812,
+          -72.845886,
+          -58.919209
+        ],
+        [
+          44.390702,
+          -1.928512,
+          -4.17759
+        ]
+      ],
+      "material": "ivory_dk_rh_fusiform"
+    },
+    {
+      "id": "dk_rh_inferiorparietal",
+      "source": "rh.pial.DK.inferiorparietal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 11477,
+      "faces": 20438,
+      "bounds": [
+        [
+          18.298552,
+          -80.434929,
+          -2.267569
+        ],
+        [
+          59.600307,
+          -28.571011,
+          47.635311
+        ]
+      ],
+      "material": "ivory_dk_rh_inferiorparietal"
+    },
+    {
+      "id": "dk_rh_inferiortemporal",
+      "source": "rh.pial.DK.inferiortemporal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 7136,
+      "faces": 11889,
+      "bounds": [
+        [
+          24.702446,
+          -65.113865,
+          -58.682724
+        ],
+        [
+          65.676395,
+          2.015698,
+          -6.949418
+        ]
+      ],
+      "material": "ivory_dk_rh_inferiortemporal"
+    },
+    {
+      "id": "dk_rh_insula",
+      "source": "rh.pial.DK.insula",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 4445,
+      "faces": 7115,
+      "bounds": [
+        [
+          21.571058,
+          -21.539749,
+          -37.213009
+        ],
+        [
+          46.306435,
+          27.695732,
+          6.252731
+        ]
+      ],
+      "material": "ivory_dk_rh_insula"
+    },
+    {
+      "id": "dk_rh_isthmuscingulate",
+      "source": "rh.pial.DK.isthmuscingulate",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 2410,
+      "faces": 3452,
+      "bounds": [
+        [
+          -0.839994,
+          -51.025192,
+          -12.975257
+        ],
+        [
+          16.167394,
+          -19.868038,
+          22.149328
+        ]
+      ],
+      "material": "ivory_dk_rh_isthmuscingulate"
+    },
+    {
+      "id": "dk_rh_lateraloccipital",
+      "source": "rh.pial.DK.lateraloccipital",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 8024,
+      "faces": 13758,
+      "bounds": [
+        [
+          8.544496,
+          -96.69445,
+          -23.887386
+        ],
+        [
+          54.252125,
+          -51.535069,
+          16.371177
+        ]
+      ],
+      "material": "ivory_dk_rh_lateraloccipital"
+    },
+    {
+      "id": "dk_rh_lateralorbitofrontal",
+      "source": "rh.pial.DK.lateralorbitofrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 6348,
+      "faces": 10619,
+      "bounds": [
+        [
+          3.019208,
+          -3.871186,
+          -47.658916
+        ],
+        [
+          50.53912,
+          59.063786,
+          -13.912785
+        ]
+      ],
+      "material": "ivory_dk_rh_lateralorbitofrontal"
+    },
+    {
+      "id": "dk_rh_lingual",
+      "source": "rh.pial.DK.lingual",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 5650,
+      "faces": 9564,
+      "bounds": [
+        [
+          -2.320982,
+          -92.484825,
+          -19.204987
+        ],
+        [
+          29.098005,
+          -39.685848,
+          10.684545
+        ]
+      ],
+      "material": "ivory_dk_rh_lingual"
+    },
+    {
+      "id": "dk_rh_medialorbitofrontal",
+      "source": "rh.pial.DK.medialorbitofrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 4719,
+      "faces": 7364,
+      "bounds": [
+        [
+          -3.113171,
+          -3.978502,
+          -46.795906
+        ],
+        [
+          15.414582,
+          59.854962,
+          -15.661103
+        ]
+      ],
+      "material": "ivory_dk_rh_medialorbitofrontal"
+    },
+    {
+      "id": "dk_rh_middletemporal",
+      "source": "rh.pial.DK.middletemporal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 7864,
+      "faces": 13074,
+      "bounds": [
+        [
+          34.704826,
+          -65.676849,
+          -54.693645
+        ],
+        [
+          68.920235,
+          10.650633,
+          12.97147
+        ]
+      ],
+      "material": "ivory_dk_rh_middletemporal"
+    },
+    {
+      "id": "dk_rh_paracentral",
+      "source": "rh.pial.DK.paracentral",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 3866,
+      "faces": 6348,
+      "bounds": [
+        [
+          -0.918676,
+          -32.066507,
+          19.547788
+        ],
+        [
+          16.722088,
+          3.546583,
+          57.519329
+        ]
+      ],
+      "material": "ivory_dk_rh_paracentral"
+    },
+    {
+      "id": "dk_rh_parahippocampal",
+      "source": "rh.pial.DK.parahippocampal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 1864,
+      "faces": 2681,
+      "bounds": [
+        [
+          9.673099,
+          -46.154056,
+          -42.690694
+        ],
+        [
+          33.629467,
+          -22.207237,
+          -6.942505
+        ]
+      ],
+      "material": "ivory_dk_rh_parahippocampal"
+    },
+    {
+      "id": "dk_rh_parsopercularis",
+      "source": "rh.pial.DK.parsopercularis",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 3175,
+      "faces": 5032,
+      "bounds": [
+        [
+          30.611416,
+          7.812798,
+          -24.24824
+        ],
+        [
+          64.464737,
+          31.008154,
+          8.256042
+        ]
+      ],
+      "material": "ivory_dk_rh_parsopercularis"
+    },
+    {
+      "id": "dk_rh_parsorbitalis",
+      "source": "rh.pial.DK.parsorbitalis",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 2183,
+      "faces": 3269,
+      "bounds": [
+        [
+          27.836408,
+          17.546532,
+          -41.018192
+        ],
+        [
+          55.95039,
+          51.891936,
+          -21.210468
+        ]
+      ],
+      "material": "ivory_dk_rh_parsorbitalis"
+    },
+    {
+      "id": "dk_rh_parstriangularis",
+      "source": "rh.pial.DK.parstriangularis",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 4604,
+      "faces": 7560,
+      "bounds": [
+        [
+          30.128822,
+          18.146719,
+          -37.922004
+        ],
+        [
+          60.904209,
+          49.284763,
+          6.674995
+        ]
+      ],
+      "material": "ivory_dk_rh_parstriangularis"
+    },
+    {
+      "id": "dk_rh_pericalcarine",
+      "source": "rh.pial.DK.pericalcarine",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 2950,
+      "faces": 4361,
+      "bounds": [
+        [
+          -0.91691,
+          -94.630466,
+          -14.01431
+        ],
+        [
+          18.453383,
+          -48.195747,
+          17.112521
+        ]
+      ],
+      "material": "ivory_dk_rh_pericalcarine"
+    },
+    {
+      "id": "dk_rh_postcentral",
+      "source": "rh.pial.DK.postcentral",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 8804,
+      "faces": 14910,
+      "bounds": [
+        [
+          -0.415229,
+          -28.900501,
+          -13.679128
+        ],
+        [
+          67.864799,
+          7.001905,
+          59.497002
+        ]
+      ],
+      "material": "ivory_dk_rh_postcentral"
+    },
+    {
+      "id": "dk_rh_posteriorcingulate",
+      "source": "rh.pial.DK.posteriorcingulate",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 3226,
+      "faces": 4984,
+      "bounds": [
+        [
+          -0.977065,
+          -31.834933,
+          5.77316
+        ],
+        [
+          16.059176,
+          18.977235,
+          30.976135
+        ]
+      ],
+      "material": "ivory_dk_rh_posteriorcingulate"
+    },
+    {
+      "id": "dk_rh_precentral",
+      "source": "rh.pial.DK.precentral",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 9211,
+      "faces": 15476,
+      "bounds": [
+        [
+          2.441821,
+          -17.635773,
+          -23.835884
+        ],
+        [
+          66.501533,
+          20.792187,
+          56.033318
+        ]
+      ],
+      "material": "ivory_dk_rh_precentral"
+    },
+    {
+      "id": "dk_rh_precuneus",
+      "source": "rh.pial.DK.precuneus",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 8044,
+      "faces": 13685,
+      "bounds": [
+        [
+          -1.477151,
+          -73.739044,
+          -0.338042
+        ],
+        [
+          20.489704,
+          -23.554587,
+          58.279174
+        ]
+      ],
+      "material": "ivory_dk_rh_precuneus"
+    },
+    {
+      "id": "dk_rh_rostralanteriorcingulate",
+      "source": "rh.pial.DK.rostralanteriorcingulate",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 1583,
+      "faces": 2197,
+      "bounds": [
+        [
+          -2.061197,
+          3.686732,
+          -27.633063
+        ],
+        [
+          14.270263,
+          46.263447,
+          -6.090828
+        ]
+      ],
+      "material": "ivory_dk_rh_rostralanteriorcingulate"
+    },
+    {
+      "id": "dk_rh_rostralmiddlefrontal",
+      "source": "rh.pial.DK.rostralmiddlefrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 12275,
+      "faces": 21466,
+      "bounds": [
+        [
+          8.695045,
+          16.419228,
+          -43.070873
+        ],
+        [
+          57.486821,
+          68.207317,
+          29.044952
+        ]
+      ],
+      "material": "ivory_dk_rh_rostralmiddlefrontal"
+    },
+    {
+      "id": "dk_rh_superiorfrontal",
+      "source": "rh.pial.DK.superiorfrontal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 13511,
+      "faces": 23990,
+      "bounds": [
+        [
+          -0.483089,
+          -0.36564,
+          -31.70151
+        ],
+        [
+          30.811148,
+          70.159729,
+          52.361763
+        ]
+      ],
+      "material": "ivory_dk_rh_superiorfrontal"
+    },
+    {
+      "id": "dk_rh_superiorparietal",
+      "source": "rh.pial.DK.superiorparietal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 10270,
+      "faces": 17520,
+      "bounds": [
+        [
+          -0.695515,
+          -90.068378,
+          5.17904
+        ],
+        [
+          40.341255,
+          -18.68162,
+          59.144699
+        ]
+      ],
+      "material": "ivory_dk_rh_superiorparietal"
+    },
+    {
+      "id": "dk_rh_superiortemporal",
+      "source": "rh.pial.DK.superiortemporal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 7028,
+      "faces": 11660,
+      "bounds": [
+        [
+          31.63429,
+          -43.470615,
+          -53.19672
+        ],
+        [
+          67.865883,
+          20.038107,
+          10.967758
+        ]
+      ],
+      "material": "ivory_dk_rh_superiortemporal"
+    },
+    {
+      "id": "dk_rh_supramarginal",
+      "source": "rh.pial.DK.supramarginal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 7355,
+      "faces": 12710,
+      "bounds": [
+        [
+          28.974204,
+          -45.13221,
+          -8.167105
+        ],
+        [
+          66.402283,
+          -7.285558,
+          42.829948
+        ]
+      ],
+      "material": "ivory_dk_rh_supramarginal"
+    },
+    {
+      "id": "dk_rh_temporalpole",
+      "source": "rh.pial.DK.temporalpole",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 1078,
+      "faces": 1428,
+      "bounds": [
+        [
+          17.091645,
+          -10.006016,
+          -57.351221
+        ],
+        [
+          42.658485,
+          14.777431,
+          -31.043583
+        ]
+      ],
+      "material": "ivory_dk_rh_temporalpole"
+    },
+    {
+      "id": "dk_rh_transversetemporal",
+      "source": "rh.pial.DK.transversetemporal",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 1197,
+      "faces": 1637,
+      "bounds": [
+        [
+          33.118004,
+          -23.96219,
+          -14.834999
+        ],
+        [
+          57.658758,
+          -4.39142,
+          5.028404
+        ]
+      ],
+      "material": "ivory_dk_rh_transversetemporal"
+    },
+    {
+      "id": "dk_rh_unknown",
+      "source": "rh.pial.DK.unknown",
+      "archive": "pial_DK_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 9530,
+      "faces": 16621,
+      "bounds": [
+        [
+          -2.802806,
+          -40.669838,
+          -43.063303
+        ],
+        [
+          37.143372,
+          29.063257,
+          13.38286
+        ]
+      ],
+      "material": "ivory_dk_rh_unknown"
+    },
+    {
+      "id": "sub_3rd_ventricle",
+      "source": "3rd-Ventricle",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "midline",
+      "vertices": 1282,
+      "faces": 2560,
+      "bounds": [
+        [
+          -4.501667,
+          -26.662552,
+          -27.511425
+        ],
+        [
+          2.165993,
+          -1.291602,
+          -5.129781
+        ]
+      ],
+      "material": "ivory_sub_3rd_ventricle"
+    },
+    {
+      "id": "sub_4th_ventricle",
+      "source": "4th-Ventricle",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "midline",
+      "vertices": 2476,
+      "faces": 4952,
+      "bounds": [
+        [
+          -17.438021,
+          -61.517414,
+          -53.532166
+        ],
+        [
+          9.520823,
+          -28.475895,
+          -13.338811
+        ]
+      ],
+      "material": "ivory_sub_4th_ventricle"
+    },
+    {
+      "id": "sub_brain_stem",
+      "source": "Brain-Stem",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "midline",
+      "vertices": 8724,
+      "faces": 17452,
+      "bounds": [
+        [
+          -19.291945,
+          -57.622108,
+          -63.843964
+        ],
+        [
+          18.131298,
+          -18.191463,
+          -8.314903
+        ]
+      ],
+      "material": "ivory_sub_brain_stem"
+    },
+    {
+      "id": "sub_cc_anterior",
+      "source": "CC_Anterior",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "midline",
+      "vertices": 542,
+      "faces": 1080,
+      "bounds": [
+        [
+          -3.494849,
+          16.0191,
+          -16.603918
+        ],
+        [
+          1.49263,
+          28.19953,
+          -3.263595
+        ]
+      ],
+      "material": "ivory_sub_cc_anterior"
+    },
+    {
+      "id": "sub_cc_central",
+      "source": "CC_Central",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "midline",
+      "vertices": 480,
+      "faces": 956,
+      "bounds": [
+        [
+          -3.320932,
+          -7.315029,
+          -2.084399
+        ],
+        [
+          1.277383,
+          5.984984,
+          8.961405
+        ]
+      ],
+      "material": "ivory_sub_cc_central"
+    },
+    {
+      "id": "sub_cc_mid_anterior",
+      "source": "CC_Mid_Anterior",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "midline",
+      "vertices": 596,
+      "faces": 1188,
+      "bounds": [
+        [
+          -3.356769,
+          5.983392,
+          -13.791986
+        ],
+        [
+          1.359507,
+          17.94775,
+          4.745742
+        ]
+      ],
+      "material": "ivory_sub_cc_mid_anterior"
+    },
+    {
+      "id": "sub_cc_mid_posterior",
+      "source": "CC_Mid_Posterior",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "midline",
+      "vertices": 554,
+      "faces": 1104,
+      "bounds": [
+        [
+          -3.292899,
+          -21.391582,
+          -0.305461
+        ],
+        [
+          1.449029,
+          -7.044253,
+          10.028322
+        ]
+      ],
+      "material": "ivory_sub_cc_mid_posterior"
+    },
+    {
+      "id": "sub_cc_posterior",
+      "source": "CC_Posterior",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "midline",
+      "vertices": 718,
+      "faces": 1432,
+      "bounds": [
+        [
+          -3.498765,
+          -35.929848,
+          -4.544539
+        ],
+        [
+          1.496799,
+          -20.386181,
+          10.84783
+        ]
+      ],
+      "material": "ivory_sub_cc_posterior"
+    },
+    {
+      "id": "sub_left_accumbens_area",
+      "source": "Left-Accumbens-area",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 670,
+      "faces": 1336,
+      "bounds": [
+        [
+          -15.60452,
+          -1.032481,
+          -25.517258
+        ],
+        [
+          -6.128333,
+          14.262855,
+          -14.818279
+        ]
+      ],
+      "material": "ivory_sub_left_accumbens_area"
+    },
+    {
+      "id": "sub_left_amygdala",
+      "source": "Left-Amygdala",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 1194,
+      "faces": 2384,
+      "bounds": [
+        [
+          -34.207962,
+          -15.805298,
+          -38.568939
+        ],
+        [
+          -15.858258,
+          -5.54333,
+          -20.924381
+        ]
+      ],
+      "material": "ivory_sub_left_amygdala"
+    },
+    {
+      "id": "sub_left_caudate",
+      "source": "Left-Caudate",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 2870,
+      "faces": 5736,
+      "bounds": [
+        [
+          -20.467684,
+          -23.356781,
+          -21.995384
+        ],
+        [
+          -5.747278,
+          21.63973,
+          10.02993
+        ]
+      ],
+      "material": "ivory_sub_left_caudate"
+    },
+    {
+      "id": "sub_left_cerebellum_cortex",
+      "source": "Left-Cerebellum-Cortex",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 30422,
+      "faces": 60940,
+      "bounds": [
+        [
+          -62.125378,
+          -98.190887,
+          -61.320923
+        ],
+        [
+          -0.226956,
+          -33.985287,
+          -5.124006
+        ]
+      ],
+      "material": "ivory_sub_left_cerebellum_cortex"
+    },
+    {
+      "id": "sub_left_cerebellum_white_matter",
+      "source": "Left-Cerebellum-White-Matter",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 11602,
+      "faces": 23200,
+      "bounds": [
+        [
+          -53.519154,
+          -90.736015,
+          -51.113319
+        ],
+        [
+          -1.7658,
+          -28.597061,
+          -10.567412
+        ]
+      ],
+      "material": "ivory_sub_left_cerebellum_white_matter"
+    },
+    {
+      "id": "sub_left_hippocampus",
+      "source": "Left-Hippocampus",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 3452,
+      "faces": 6900,
+      "bounds": [
+        [
+          -38.697906,
+          -43.004219,
+          -37.659325
+        ],
+        [
+          -12.5787,
+          -11.715598,
+          -5.422143
+        ]
+      ],
+      "material": "ivory_sub_left_hippocampus"
+    },
+    {
+      "id": "sub_left_inf_lat_vent",
+      "source": "Left-Inf-Lat-Vent",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 298,
+      "faces": 588,
+      "bounds": [
+        [
+          -37.806511,
+          -37.754948,
+          -34.77998
+        ],
+        [
+          -31.671261,
+          -13.417068,
+          -11.315931
+        ]
+      ],
+      "material": "ivory_sub_left_inf_lat_vent"
+    },
+    {
+      "id": "sub_left_lateral_ventricle",
+      "source": "Left-Lateral-Ventricle",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 5262,
+      "faces": 10536,
+      "bounds": [
+        [
+          -34.350136,
+          -58.576149,
+          -16.625254
+        ],
+        [
+          -2.216322,
+          25.020357,
+          11.808434
+        ]
+      ],
+      "material": "ivory_sub_left_lateral_ventricle"
+    },
+    {
+      "id": "sub_left_pallidum",
+      "source": "Left-Pallidum",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 1458,
+      "faces": 2912,
+      "bounds": [
+        [
+          -31.279779,
+          -18.315195,
+          -21.797693
+        ],
+        [
+          -13.275329,
+          4.913779,
+          -7.699182
+        ]
+      ],
+      "material": "ivory_sub_left_pallidum"
+    },
+    {
+      "id": "sub_left_putamen",
+      "source": "Left-Putamen",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 3466,
+      "faces": 6928,
+      "bounds": [
+        [
+          -37.828453,
+          -21.077663,
+          -26.687313
+        ],
+        [
+          -12.724806,
+          14.925577,
+          -0.85424
+        ]
+      ],
+      "material": "ivory_sub_left_putamen"
+    },
+    {
+      "id": "sub_left_thalamus_proper",
+      "source": "Left-Thalamus-Proper",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 3732,
+      "faces": 7460,
+      "bounds": [
+        [
+          -27.828009,
+          -36.135822,
+          -16.012241
+        ],
+        [
+          -1.866212,
+          -0.029169,
+          6.194131
+        ]
+      ],
+      "material": "ivory_sub_left_thalamus_proper"
+    },
+    {
+      "id": "sub_left_ventraldc",
+      "source": "Left-VentralDC",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "left",
+      "vertices": 3146,
+      "faces": 6292,
+      "bounds": [
+        [
+          -32.387779,
+          -30.642246,
+          -28.584547
+        ],
+        [
+          0.1002,
+          -1.886898,
+          -11.280781
+        ]
+      ],
+      "material": "ivory_sub_left_ventraldc"
+    },
+    {
+      "id": "sub_right_accumbens_area",
+      "source": "Right-Accumbens-area",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 824,
+      "faces": 1644,
+      "bounds": [
+        [
+          4.120547,
+          -1.68731,
+          -26.898937
+        ],
+        [
+          14.404262,
+          15.70656,
+          -14.811372
+        ]
+      ],
+      "material": "ivory_sub_right_accumbens_area"
+    },
+    {
+      "id": "sub_right_amygdala",
+      "source": "Right-Amygdala",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 1128,
+      "faces": 2252,
+      "bounds": [
+        [
+          15.985555,
+          -14.751773,
+          -40.846802
+        ],
+        [
+          32.358727,
+          -4.823752,
+          -22.002537
+        ]
+      ],
+      "material": "ivory_sub_right_amygdala"
+    },
+    {
+      "id": "sub_right_caudate",
+      "source": "Right-Caudate",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 2978,
+      "faces": 5956,
+      "bounds": [
+        [
+          4.350691,
+          -24.594761,
+          -22.851988
+        ],
+        [
+          20.866495,
+          23.537271,
+          8.632864
+        ]
+      ],
+      "material": "ivory_sub_right_caudate"
+    },
+    {
+      "id": "sub_right_cerebellum_cortex",
+      "source": "Right-Cerebellum-Cortex",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 27672,
+      "faces": 55400,
+      "bounds": [
+        [
+          -3.980872,
+          -97.25692,
+          -63.168182
+        ],
+        [
+          57.130749,
+          -31.663263,
+          -6.212907
+        ]
+      ],
+      "material": "ivory_sub_right_cerebellum_cortex"
+    },
+    {
+      "id": "sub_right_cerebellum_white_matter",
+      "source": "Right-Cerebellum-White-Matter",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 10624,
+      "faces": 21260,
+      "bounds": [
+        [
+          -1.940594,
+          -90.847511,
+          -51.982147
+        ],
+        [
+          46.342545,
+          -30.136383,
+          -12.589958
+        ]
+      ],
+      "material": "ivory_sub_right_cerebellum_white_matter"
+    },
+    {
+      "id": "sub_right_hippocampus",
+      "source": "Right-Hippocampus",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 3502,
+      "faces": 7000,
+      "bounds": [
+        [
+          10.809876,
+          -40.637764,
+          -38.696461
+        ],
+        [
+          36.881191,
+          -11.181227,
+          -4.104383
+        ]
+      ],
+      "material": "ivory_sub_right_hippocampus"
+    },
+    {
+      "id": "sub_right_inf_lat_vent",
+      "source": "Right-Inf-Lat-Vent",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 404,
+      "faces": 800,
+      "bounds": [
+        [
+          20.792355,
+          -17.661621,
+          -37.882729
+        ],
+        [
+          35.966145,
+          -12.013342,
+          -24.513493
+        ]
+      ],
+      "material": "ivory_sub_right_inf_lat_vent"
+    },
+    {
+      "id": "sub_right_lateral_ventricle",
+      "source": "Right-Lateral-Ventricle",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 4218,
+      "faces": 8440,
+      "bounds": [
+        [
+          0.36589,
+          -51.656902,
+          -19.281891
+        ],
+        [
+          33.622047,
+          25.79538,
+          10.724882
+        ]
+      ],
+      "material": "ivory_sub_right_lateral_ventricle"
+    },
+    {
+      "id": "sub_right_pallidum",
+      "source": "Right-Pallidum",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 1194,
+      "faces": 2384,
+      "bounds": [
+        [
+          11.79388,
+          -13.964418,
+          -22.848671
+        ],
+        [
+          27.894138,
+          6.644408,
+          -10.867032
+        ]
+      ],
+      "material": "ivory_sub_right_pallidum"
+    },
+    {
+      "id": "sub_right_putamen",
+      "source": "Right-Putamen",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 3172,
+      "faces": 6340,
+      "bounds": [
+        [
+          11.81896,
+          -18.631775,
+          -27.120838
+        ],
+        [
+          34.875206,
+          17.572605,
+          -3.952479
+        ]
+      ],
+      "material": "ivory_sub_right_putamen"
+    },
+    {
+      "id": "sub_right_thalamus_proper",
+      "source": "Right-Thalamus-Proper",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 3412,
+      "faces": 6820,
+      "bounds": [
+        [
+          0.35332,
+          -33.228336,
+          -15.980433
+        ],
+        [
+          25.064632,
+          0.849773,
+          5.152056
+        ]
+      ],
+      "material": "ivory_sub_right_thalamus_proper"
+    },
+    {
+      "id": "sub_right_ventraldc",
+      "source": "Right-VentralDC",
+      "archive": "subcortical_obj.tar.bz2",
+      "hemisphere": "right",
+      "vertices": 3100,
+      "faces": 6204,
+      "bounds": [
+        [
+          -1.16081,
+          -28.773136,
+          -28.765951
+        ],
+        [
+          29.703884,
+          -1.280404,
+          -12.079059
+        ]
+      ],
+      "material": "ivory_sub_right_ventraldc"
+    }
+  ],
+  "coordinates": "Native OBJ coordinates in Blender; GLB uses glTF Y-up conversion",
+  "optimization": "Master: unused vertices removed; optimized GLB: 0.98 collapse decimation and Draco compression. Inspect region seams.",
+  "metadata_basis": "Per-mesh counts and bounds describe the master before decimation and quantization.",
+  "bounds_blender": [
+    [
+      -69.701225,
+      -99.889786,
+      -63.843964
+    ],
+    [
+      68.920235,
+      70.159729,
+      60.284389
+    ]
+  ],
+  "verification": {
+    "method": "Blender GLB reimport of brain-master.glb before root creation",
+    "expected": 102,
+    "imported": 102,
+    "unique_ids": 102,
+    "missing": [],
+    "extra": [],
+    "bad_names": [],
+    "bad_faces": [],
+    "bad_bounds": [],
+    "passed": true
+  },
+  "threejs_usage": "Use mesh.userData.region_id for selection; set material.transparent and opacity for translucent regions."
+}

@@ -1,0 +1,359 @@
+{
+ "source": "Brain for Blender, A. Winkler (brainder.org), CC BY-SA 3.0",
+ "volumeSize": [
+  182,
+  220,
+  163
+ ],
+ "voxelMm": 0.8,
+ "gltfToUvw": [
+  [
+   -0.0068681318,
+   0.0,
+   0.0,
+   0.4972527473
+  ],
+  [
+   0.0,
+   0.0,
+   -0.0056818181,
+   0.5840909091
+  ],
+  [
+   0.0,
+   0.0076687258,
+   0.0,
+   0.5122699387
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "parcels": [
+  "dk_lh_bankssts",
+  "dk_lh_caudalanteriorcingulate",
+  "dk_lh_caudalmiddlefrontal",
+  "dk_lh_cuneus",
+  "dk_lh_entorhinal",
+  "dk_lh_frontalpole",
+  "dk_lh_fusiform",
+  "dk_lh_inferiorparietal",
+  "dk_lh_inferiortemporal",
+  "dk_lh_insula",
+  "dk_lh_isthmuscingulate",
+  "dk_lh_lateraloccipital",
+  "dk_lh_lateralorbitofrontal",
+  "dk_lh_lingual",
+  "dk_lh_medialorbitofrontal",
+  "dk_lh_middletemporal",
+  "dk_lh_paracentral",
+  "dk_lh_parahippocampal",
+  "dk_lh_parsopercularis",
+  "dk_lh_parsorbitalis",
+  "dk_lh_parstriangularis",
+  "dk_lh_pericalcarine",
+  "dk_lh_postcentral",
+  "dk_lh_posteriorcingulate",
+  "dk_lh_precentral",
+  "dk_lh_precuneus",
+  "dk_lh_rostralanteriorcingulate",
+  "dk_lh_rostralmiddlefrontal",
+  "dk_lh_superiorfrontal",
+  "dk_lh_superiorparietal",
+  "dk_lh_superiortemporal",
+  "dk_lh_supramarginal",
+  "dk_lh_temporalpole",
+  "dk_lh_transversetemporal",
+  "dk_lh_unknown",
+  "dk_rh_bankssts",
+  "dk_rh_caudalanteriorcingulate",
+  "dk_rh_caudalmiddlefrontal",
+  "dk_rh_cuneus",
+  "dk_rh_entorhinal",
+  "dk_rh_frontalpole",
+  "dk_rh_fusiform",
+  "dk_rh_inferiorparietal",
+  "dk_rh_inferiortemporal",
+  "dk_rh_insula",
+  "dk_rh_isthmuscingulate",
+  "dk_rh_lateraloccipital",
+  "dk_rh_lateralorbitofrontal",
+  "dk_rh_lingual",
+  "dk_rh_medialorbitofrontal",
+  "dk_rh_middletemporal",
+  "dk_rh_paracentral",
+  "dk_rh_parahippocampal",
+  "dk_rh_parsopercularis",
+  "dk_rh_parsorbitalis",
+  "dk_rh_parstriangularis",
+  "dk_rh_pericalcarine",
+  "dk_rh_postcentral",
+  "dk_rh_posteriorcingulate",
+  "dk_rh_precentral",
+  "dk_rh_precuneus",
+  "dk_rh_rostralanteriorcingulate",
+  "dk_rh_rostralmiddlefrontal",
+  "dk_rh_superiorfrontal",
+  "dk_rh_superiorparietal",
+  "dk_rh_superiortemporal",
+  "dk_rh_supramarginal",
+  "dk_rh_temporalpole",
+  "dk_rh_transversetemporal",
+  "dk_rh_unknown"
+ ],
+ "structures": [
+  "sub_3rd_ventricle",
+  "sub_4th_ventricle",
+  "sub_brain_stem",
+  "sub_cc_anterior",
+  "sub_cc_central",
+  "sub_cc_mid_anterior",
+  "sub_cc_mid_posterior",
+  "sub_cc_posterior",
+  "sub_left_accumbens_area",
+  "sub_left_amygdala",
+  "sub_left_caudate",
+  "sub_left_cerebellum_cortex",
+  "sub_left_cerebellum_white_matter",
+  "sub_left_hippocampus",
+  "sub_left_inf_lat_vent",
+  "sub_left_lateral_ventricle",
+  "sub_left_pallidum",
+  "sub_left_putamen",
+  "sub_left_thalamus_proper",
+  "sub_left_ventraldc",
+  "sub_right_accumbens_area",
+  "sub_right_amygdala",
+  "sub_right_caudate",
+  "sub_right_cerebellum_cortex",
+  "sub_right_cerebellum_white_matter",
+  "sub_right_hippocampus",
+  "sub_right_inf_lat_vent",
+  "sub_right_lateral_ventricle",
+  "sub_right_pallidum",
+  "sub_right_putamen",
+  "sub_right_thalamus_proper",
+  "sub_right_ventraldc"
+ ],
+ "validation": {
+  "lh_pial": {
+   "triangles": 288976,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 561828
+  },
+  "lh_white": {
+   "triangles": 288976,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 259210
+  },
+  "rh_pial": {
+   "triangles": 290138,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 565177
+  },
+  "rh_white": {
+   "triangles": 290138,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 259190
+  },
+  "sub_4th_ventricle": {
+   "triangles": 4952,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 1760
+  },
+  "sub_right_amygdala": {
+   "triangles": 2252,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 1245
+  },
+  "sub_left_caudate": {
+   "triangles": 5736,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 3022
+  },
+  "sub_right_caudate": {
+   "triangles": 5956,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 2799
+  },
+  "sub_cc_mid_posterior": {
+   "triangles": 1104,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 332
+  },
+  "sub_right_accumbens_area": {
+   "triangles": 1644,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 472
+  },
+  "sub_right_cerebellum_cortex": {
+   "triangles": 55400,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 65253
+  },
+  "sub_brain_stem": {
+   "triangles": 17452,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 23135
+  },
+  "sub_right_pallidum": {
+   "triangles": 2384,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 1133
+  },
+  "sub_left_thalamus_proper": {
+   "triangles": 7460,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 8403
+  },
+  "sub_left_cerebellum_cortex": {
+   "triangles": 60940,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 62611
+  },
+  "sub_left_cerebellum_white_matter": {
+   "triangles": 23200,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 15546
+  },
+  "sub_cc_anterior": {
+   "triangles": 1080,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 465
+  },
+  "sub_left_inf_lat_vent": {
+   "triangles": 588,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 15
+  },
+  "sub_right_hippocampus": {
+   "triangles": 7000,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 4198
+  },
+  "sub_right_cerebellum_white_matter": {
+   "triangles": 21260,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 14855
+  },
+  "sub_right_ventraldc": {
+   "triangles": 6204,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 3606
+  },
+  "sub_left_putamen": {
+   "triangles": 6928,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 4666
+  },
+  "sub_3rd_ventricle": {
+   "triangles": 2560,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 1153
+  },
+  "sub_cc_posterior": {
+   "triangles": 1432,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 681
+  },
+  "sub_left_accumbens_area": {
+   "triangles": 1336,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 359
+  },
+  "sub_left_pallidum": {
+   "triangles": 2912,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 1277
+  },
+  "sub_left_lateral_ventricle": {
+   "triangles": 10536,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 3878
+  },
+  "sub_right_lateral_ventricle": {
+   "triangles": 8440,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 2905
+  },
+  "sub_cc_mid_anterior": {
+   "triangles": 1188,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 340
+  },
+  "sub_left_hippocampus": {
+   "triangles": 6900,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 4117
+  },
+  "sub_cc_central": {
+   "triangles": 956,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 248
+  },
+  "sub_left_amygdala": {
+   "triangles": 2384,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 1324
+  },
+  "sub_right_putamen": {
+   "triangles": 6340,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 4348
+  },
+  "sub_right_thalamus_proper": {
+   "triangles": 6820,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 7438
+  },
+  "sub_right_inf_lat_vent": {
+   "triangles": 800,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 75
+  },
+  "sub_left_ventraldc": {
+   "triangles": 6292,
+   "boundaryEdges": 0,
+   "nonManifoldEdges": 0,
+   "volume": 3769
+  }
+ }
+}

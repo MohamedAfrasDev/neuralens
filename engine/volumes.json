@@ -1,0 +1,383 @@
+{
+ "regions": {
+  "dk_lh_bankssts": {
+   "status": "passed",
+   "file": "isolation/dk_lh_bankssts.glb"
+  },
+  "dk_lh_caudalanteriorcingulate": {
+   "status": "passed",
+   "file": "isolation/dk_lh_caudalanteriorcingulate.glb"
+  },
+  "dk_lh_caudalmiddlefrontal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_caudalmiddlefrontal.glb"
+  },
+  "dk_lh_cuneus": {
+   "status": "passed",
+   "file": "isolation/dk_lh_cuneus.glb"
+  },
+  "dk_lh_entorhinal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_entorhinal.glb"
+  },
+  "dk_lh_frontalpole": {
+   "status": "passed",
+   "file": "isolation/dk_lh_frontalpole.glb"
+  },
+  "dk_lh_fusiform": {
+   "status": "passed",
+   "file": "isolation/dk_lh_fusiform.glb"
+  },
+  "dk_lh_inferiorparietal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_inferiorparietal.glb"
+  },
+  "dk_lh_inferiortemporal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_inferiortemporal.glb"
+  },
+  "dk_lh_insula": {
+   "status": "passed",
+   "file": "isolation/dk_lh_insula.glb"
+  },
+  "dk_lh_isthmuscingulate": {
+   "status": "failed",
+   "reasons": [
+    "build timed out"
+   ]
+  },
+  "dk_lh_lateraloccipital": {
+   "status": "passed",
+   "file": "isolation/dk_lh_lateraloccipital.glb"
+  },
+  "dk_lh_lateralorbitofrontal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_lateralorbitofrontal.glb"
+  },
+  "dk_lh_lingual": {
+   "status": "passed",
+   "file": "isolation/dk_lh_lingual.glb"
+  },
+  "dk_lh_medialorbitofrontal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_medialorbitofrontal.glb"
+  },
+  "dk_lh_middletemporal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_middletemporal.glb"
+  },
+  "dk_lh_paracentral": {
+   "status": "passed",
+   "file": "isolation/dk_lh_paracentral.glb"
+  },
+  "dk_lh_parahippocampal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_parahippocampal.glb"
+  },
+  "dk_lh_parsopercularis": {
+   "status": "passed",
+   "file": "isolation/dk_lh_parsopercularis.glb"
+  },
+  "dk_lh_parsorbitalis": {
+   "status": "passed",
+   "file": "isolation/dk_lh_parsorbitalis.glb"
+  },
+  "dk_lh_parstriangularis": {
+   "status": "passed",
+   "file": "isolation/dk_lh_parstriangularis.glb"
+  },
+  "dk_lh_pericalcarine": {
+   "status": "passed",
+   "file": "isolation/dk_lh_pericalcarine.glb"
+  },
+  "dk_lh_postcentral": {
+   "status": "passed",
+   "file": "isolation/dk_lh_postcentral.glb"
+  },
+  "dk_lh_posteriorcingulate": {
+   "status": "passed",
+   "file": "isolation/dk_lh_posteriorcingulate.glb"
+  },
+  "dk_lh_precentral": {
+   "status": "passed",
+   "file": "isolation/dk_lh_precentral.glb"
+  },
+  "dk_lh_precuneus": {
+   "status": "passed",
+   "file": "isolation/dk_lh_precuneus.glb"
+  },
+  "dk_lh_rostralanteriorcingulate": {
+   "status": "passed",
+   "file": "isolation/dk_lh_rostralanteriorcingulate.glb"
+  },
+  "dk_lh_rostralmiddlefrontal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_rostralmiddlefrontal.glb"
+  },
+  "dk_lh_superiorfrontal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_superiorfrontal.glb"
+  },
+  "dk_lh_superiorparietal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_superiorparietal.glb"
+  },
+  "dk_lh_superiortemporal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_superiortemporal.glb"
+  },
+  "dk_lh_supramarginal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_supramarginal.glb"
+  },
+  "dk_lh_temporalpole": {
+   "status": "passed",
+   "file": "isolation/dk_lh_temporalpole.glb"
+  },
+  "dk_lh_transversetemporal": {
+   "status": "passed",
+   "file": "isolation/dk_lh_transversetemporal.glb"
+  },
+  "dk_lh_unknown": {
+   "status": "failed"
+  },
+  "dk_rh_bankssts": {
+   "status": "passed",
+   "file": "isolation/dk_rh_bankssts.glb"
+  },
+  "dk_rh_caudalanteriorcingulate": {
+   "status": "passed",
+   "file": "isolation/dk_rh_caudalanteriorcingulate.glb"
+  },
+  "dk_rh_caudalmiddlefrontal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_caudalmiddlefrontal.glb"
+  },
+  "dk_rh_cuneus": {
+   "status": "passed",
+   "file": "isolation/dk_rh_cuneus.glb"
+  },
+  "dk_rh_entorhinal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_entorhinal.glb"
+  },
+  "dk_rh_frontalpole": {
+   "status": "passed",
+   "file": "isolation/dk_rh_frontalpole.glb"
+  },
+  "dk_rh_fusiform": {
+   "status": "passed",
+   "file": "isolation/dk_rh_fusiform.glb"
+  },
+  "dk_rh_inferiorparietal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_inferiorparietal.glb"
+  },
+  "dk_rh_inferiortemporal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_inferiortemporal.glb"
+  },
+  "dk_rh_insula": {
+   "status": "passed",
+   "file": "isolation/dk_rh_insula.glb"
+  },
+  "dk_rh_isthmuscingulate": {
+   "status": "passed",
+   "file": "isolation/dk_rh_isthmuscingulate.glb"
+  },
+  "dk_rh_lateraloccipital": {
+   "status": "passed",
+   "file": "isolation/dk_rh_lateraloccipital.glb"
+  },
+  "dk_rh_lateralorbitofrontal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_lateralorbitofrontal.glb"
+  },
+  "dk_rh_lingual": {
+   "status": "passed",
+   "file": "isolation/dk_rh_lingual.glb"
+  },
+  "dk_rh_medialorbitofrontal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_medialorbitofrontal.glb"
+  },
+  "dk_rh_middletemporal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_middletemporal.glb"
+  },
+  "dk_rh_paracentral": {
+   "status": "passed",
+   "file": "isolation/dk_rh_paracentral.glb"
+  },
+  "dk_rh_parahippocampal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_parahippocampal.glb"
+  },
+  "dk_rh_parsopercularis": {
+   "status": "passed",
+   "file": "isolation/dk_rh_parsopercularis.glb"
+  },
+  "dk_rh_parsorbitalis": {
+   "status": "passed",
+   "file": "isolation/dk_rh_parsorbitalis.glb"
+  },
+  "dk_rh_parstriangularis": {
+   "status": "passed",
+   "file": "isolation/dk_rh_parstriangularis.glb"
+  },
+  "dk_rh_pericalcarine": {
+   "status": "passed",
+   "file": "isolation/dk_rh_pericalcarine.glb"
+  },
+  "dk_rh_postcentral": {
+   "status": "passed",
+   "file": "isolation/dk_rh_postcentral.glb"
+  },
+  "dk_rh_posteriorcingulate": {
+   "status": "passed",
+   "file": "isolation/dk_rh_posteriorcingulate.glb"
+  },
+  "dk_rh_precentral": {
+   "status": "passed",
+   "file": "isolation/dk_rh_precentral.glb"
+  },
+  "dk_rh_precuneus": {
+   "status": "passed",
+   "file": "isolation/dk_rh_precuneus.glb"
+  },
+  "dk_rh_rostralanteriorcingulate": {
+   "status": "passed",
+   "file": "isolation/dk_rh_rostralanteriorcingulate.glb"
+  },
+  "dk_rh_rostralmiddlefrontal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_rostralmiddlefrontal.glb"
+  },
+  "dk_rh_superiorfrontal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_superiorfrontal.glb"
+  },
+  "dk_rh_superiorparietal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_superiorparietal.glb"
+  },
+  "dk_rh_superiortemporal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_superiortemporal.glb"
+  },
+  "dk_rh_supramarginal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_supramarginal.glb"
+  },
+  "dk_rh_temporalpole": {
+   "status": "passed",
+   "file": "isolation/dk_rh_temporalpole.glb"
+  },
+  "dk_rh_transversetemporal": {
+   "status": "passed",
+   "file": "isolation/dk_rh_transversetemporal.glb"
+  },
+  "dk_rh_unknown": {
+   "status": "failed"
+  },
+  "sub_3rd_ventricle": {
+   "status": "passed"
+  },
+  "sub_4th_ventricle": {
+   "status": "passed"
+  },
+  "sub_brain_stem": {
+   "status": "passed"
+  },
+  "sub_cc_anterior": {
+   "status": "passed"
+  },
+  "sub_cc_central": {
+   "status": "passed"
+  },
+  "sub_cc_mid_anterior": {
+   "status": "passed"
+  },
+  "sub_cc_mid_posterior": {
+   "status": "passed"
+  },
+  "sub_cc_posterior": {
+   "status": "passed"
+  },
+  "sub_left_accumbens_area": {
+   "status": "passed"
+  },
+  "sub_left_amygdala": {
+   "status": "passed"
+  },
+  "sub_left_caudate": {
+   "status": "passed"
+  },
+  "sub_left_cerebellum_cortex": {
+   "status": "passed",
+   "file": "isolation/sub_left_cerebellum_cortex.glb"
+  },
+  "sub_left_cerebellum_white_matter": {
+   "status": "passed"
+  },
+  "sub_left_hippocampus": {
+   "status": "passed"
+  },
+  "sub_left_inf_lat_vent": {
+   "status": "passed"
+  },
+  "sub_left_lateral_ventricle": {
+   "status": "passed"
+  },
+  "sub_left_pallidum": {
+   "status": "passed"
+  },
+  "sub_left_putamen": {
+   "status": "passed"
+  },
+  "sub_left_thalamus_proper": {
+   "status": "passed"
+  },
+  "sub_left_ventraldc": {
+   "status": "passed"
+  },
+  "sub_right_accumbens_area": {
+   "status": "passed"
+  },
+  "sub_right_amygdala": {
+   "status": "passed"
+  },
+  "sub_right_caudate": {
+   "status": "passed"
+  },
+  "sub_right_cerebellum_cortex": {
+   "status": "passed",
+   "file": "isolation/sub_right_cerebellum_cortex.glb"
+  },
+  "sub_right_cerebellum_white_matter": {
+   "status": "passed"
+  },
+  "sub_right_hippocampus": {
+   "status": "passed"
+  },
+  "sub_right_inf_lat_vent": {
+   "status": "passed"
+  },
+  "sub_right_lateral_ventricle": {
+   "status": "passed"
+  },
+  "sub_right_pallidum": {
+   "status": "passed"
+  },
+  "sub_right_putamen": {
+   "status": "passed"
+  },
+  "sub_right_thalamus_proper": {
+   "status": "passed"
+  },
+  "sub_right_ventraldc": {
+   "status": "passed",
+   "file": "isolation/sub_right_ventraldc.glb"
+  }
+ }
+}

@@ -1,0 +1,689 @@
+{
+ "units": "mm (assumed for surfaces; consistent with the MRI volume header)",
+ "regions": {
+  "dk_lh_bankssts": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_bankssts.glb",
+   "bytes": 327432,
+   "reasons": []
+  },
+  "dk_lh_caudalanteriorcingulate": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_caudalanteriorcingulate.glb",
+   "bytes": 172584,
+   "reasons": []
+  },
+  "dk_lh_caudalmiddlefrontal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_caudalmiddlefrontal.glb",
+   "bytes": 511044,
+   "reasons": []
+  },
+  "dk_lh_cuneus": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_cuneus.glb",
+   "bytes": 330616,
+   "reasons": []
+  },
+  "dk_lh_entorhinal": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_entorhinal.glb",
+   "bytes": 175256,
+   "reasons": []
+  },
+  "dk_lh_frontalpole": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_frontalpole.glb",
+   "bytes": 76332,
+   "reasons": []
+  },
+  "dk_lh_fusiform": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_fusiform.glb",
+   "bytes": 658592,
+   "reasons": []
+  },
+  "dk_lh_inferiorparietal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_inferiorparietal.glb",
+   "bytes": 1091480,
+   "reasons": []
+  },
+  "dk_lh_inferiortemporal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_inferiortemporal.glb",
+   "bytes": 696704,
+   "reasons": []
+  },
+  "dk_lh_insula": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_insula.glb",
+   "bytes": 490512,
+   "reasons": []
+  },
+  "dk_lh_isthmuscingulate": {
+   "status": "failed",
+   "reasons": [
+    "build timed out"
+   ]
+  },
+  "dk_lh_lateraloccipital": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_lateraloccipital.glb",
+   "bytes": 807224,
+   "reasons": []
+  },
+  "dk_lh_lateralorbitofrontal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_lateralorbitofrontal.glb",
+   "bytes": 620036,
+   "reasons": []
+  },
+  "dk_lh_lingual": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_lingual.glb",
+   "bytes": 567816,
+   "reasons": []
+  },
+  "dk_lh_medialorbitofrontal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_medialorbitofrontal.glb",
+   "bytes": 491488,
+   "reasons": []
+  },
+  "dk_lh_middletemporal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_middletemporal.glb",
+   "bytes": 735000,
+   "reasons": []
+  },
+  "dk_lh_paracentral": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_paracentral.glb",
+   "bytes": 332840,
+   "reasons": []
+  },
+  "dk_lh_parahippocampal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_parahippocampal.glb",
+   "bytes": 256412,
+   "reasons": []
+  },
+  "dk_lh_parsopercularis": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_parsopercularis.glb",
+   "bytes": 354268,
+   "reasons": []
+  },
+  "dk_lh_parsorbitalis": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_parsorbitalis.glb",
+   "bytes": 155080,
+   "reasons": []
+  },
+  "dk_lh_parstriangularis": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_parstriangularis.glb",
+   "bytes": 276312,
+   "reasons": []
+  },
+  "dk_lh_pericalcarine": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_pericalcarine.glb",
+   "bytes": 314272,
+   "reasons": []
+  },
+  "dk_lh_postcentral": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_postcentral.glb",
+   "bytes": 804088,
+   "reasons": []
+  },
+  "dk_lh_posteriorcingulate": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_posteriorcingulate.glb",
+   "bytes": 272068,
+   "reasons": []
+  },
+  "dk_lh_precentral": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_precentral.glb",
+   "bytes": 1021984,
+   "reasons": []
+  },
+  "dk_lh_precuneus": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_precuneus.glb",
+   "bytes": 713984,
+   "reasons": []
+  },
+  "dk_lh_rostralanteriorcingulate": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_rostralanteriorcingulate.glb",
+   "bytes": 238896,
+   "reasons": []
+  },
+  "dk_lh_rostralmiddlefrontal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_rostralmiddlefrontal.glb",
+   "bytes": 969784,
+   "reasons": []
+  },
+  "dk_lh_superiorfrontal": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_superiorfrontal.glb",
+   "bytes": 1271836,
+   "reasons": []
+  },
+  "dk_lh_superiorparietal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_superiorparietal.glb",
+   "bytes": 937400,
+   "reasons": []
+  },
+  "dk_lh_superiortemporal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_superiortemporal.glb",
+   "bytes": 741652,
+   "reasons": []
+  },
+  "dk_lh_supramarginal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_lh_supramarginal.glb",
+   "bytes": 767780,
+   "reasons": []
+  },
+  "dk_lh_temporalpole": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_temporalpole.glb",
+   "bytes": 138180,
+   "reasons": []
+  },
+  "dk_lh_transversetemporal": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_lh_transversetemporal.glb",
+   "bytes": 128812,
+   "reasons": []
+  },
+  "dk_lh_unknown": {
+   "status": "failed",
+   "kind": "reconstructed",
+   "reasons": [
+    "5776 interior points have zero cortical thickness (pial equals white), so there is no volume there"
+   ]
+  },
+  "dk_rh_bankssts": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_bankssts.glb",
+   "bytes": 246692,
+   "reasons": []
+  },
+  "dk_rh_caudalanteriorcingulate": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_rh_caudalanteriorcingulate.glb",
+   "bytes": 257204,
+   "reasons": []
+  },
+  "dk_rh_caudalmiddlefrontal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_caudalmiddlefrontal.glb",
+   "bytes": 619144,
+   "reasons": []
+  },
+  "dk_rh_cuneus": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_cuneus.glb",
+   "bytes": 326924,
+   "reasons": []
+  },
+  "dk_rh_entorhinal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_entorhinal.glb",
+   "bytes": 117100,
+   "reasons": []
+  },
+  "dk_rh_frontalpole": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_rh_frontalpole.glb",
+   "bytes": 80864,
+   "reasons": []
+  },
+  "dk_rh_fusiform": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_fusiform.glb",
+   "bytes": 657436,
+   "reasons": []
+  },
+  "dk_rh_inferiorparietal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_inferiorparietal.glb",
+   "bytes": 1033660,
+   "reasons": []
+  },
+  "dk_rh_inferiortemporal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_inferiortemporal.glb",
+   "bytes": 681672,
+   "reasons": []
+  },
+  "dk_rh_insula": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_insula.glb",
+   "bytes": 463872,
+   "reasons": []
+  },
+  "dk_rh_isthmuscingulate": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_isthmuscingulate.glb",
+   "bytes": 286488,
+   "reasons": []
+  },
+  "dk_rh_lateraloccipital": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_lateraloccipital.glb",
+   "bytes": 759988,
+   "reasons": []
+  },
+  "dk_rh_lateralorbitofrontal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_lateralorbitofrontal.glb",
+   "bytes": 623732,
+   "reasons": []
+  },
+  "dk_rh_lingual": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_lingual.glb",
+   "bytes": 710116,
+   "reasons": []
+  },
+  "dk_rh_medialorbitofrontal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_medialorbitofrontal.glb",
+   "bytes": 495180,
+   "reasons": []
+  },
+  "dk_rh_middletemporal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_middletemporal.glb",
+   "bytes": 763416,
+   "reasons": []
+  },
+  "dk_rh_paracentral": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_paracentral.glb",
+   "bytes": 379788,
+   "reasons": []
+  },
+  "dk_rh_parahippocampal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_parahippocampal.glb",
+   "bytes": 212684,
+   "reasons": []
+  },
+  "dk_rh_parsopercularis": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_parsopercularis.glb",
+   "bytes": 322392,
+   "reasons": []
+  },
+  "dk_rh_parsorbitalis": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_parsorbitalis.glb",
+   "bytes": 233824,
+   "reasons": []
+  },
+  "dk_rh_parstriangularis": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_parstriangularis.glb",
+   "bytes": 451900,
+   "reasons": []
+  },
+  "dk_rh_pericalcarine": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_pericalcarine.glb",
+   "bytes": 319360,
+   "reasons": []
+  },
+  "dk_rh_postcentral": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_rh_postcentral.glb",
+   "bytes": 809896,
+   "reasons": []
+  },
+  "dk_rh_posteriorcingulate": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_rh_posteriorcingulate.glb",
+   "bytes": 345420,
+   "reasons": []
+  },
+  "dk_rh_precentral": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_precentral.glb",
+   "bytes": 870996,
+   "reasons": []
+  },
+  "dk_rh_precuneus": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_precuneus.glb",
+   "bytes": 758192,
+   "reasons": []
+  },
+  "dk_rh_rostralanteriorcingulate": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_rostralanteriorcingulate.glb",
+   "bytes": 182636,
+   "reasons": []
+  },
+  "dk_rh_rostralmiddlefrontal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_rostralmiddlefrontal.glb",
+   "bytes": 1134788,
+   "reasons": []
+  },
+  "dk_rh_superiorfrontal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_superiorfrontal.glb",
+   "bytes": 1211744,
+   "reasons": []
+  },
+  "dk_rh_superiorparietal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_superiorparietal.glb",
+   "bytes": 961728,
+   "reasons": []
+  },
+  "dk_rh_superiortemporal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_superiortemporal.glb",
+   "bytes": 677188,
+   "reasons": []
+  },
+  "dk_rh_supramarginal": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_supramarginal.glb",
+   "bytes": 683800,
+   "reasons": []
+  },
+  "dk_rh_temporalpole": {
+   "status": "passed",
+   "kind": "reconstructed from repaired source",
+   "file": "isolation/dk_rh_temporalpole.glb",
+   "bytes": 125076,
+   "reasons": []
+  },
+  "dk_rh_transversetemporal": {
+   "status": "passed",
+   "kind": "reconstructed",
+   "file": "isolation/dk_rh_transversetemporal.glb",
+   "bytes": 132964,
+   "reasons": []
+  },
+  "dk_rh_unknown": {
+   "status": "failed",
+   "kind": "reconstructed",
+   "reasons": [
+    "5697 interior points have zero cortical thickness (pial equals white), so there is no volume there"
+   ]
+  },
+  "sub_3rd_ventricle": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_4th_ventricle": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_brain_stem": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_cc_anterior": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_cc_central": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_cc_mid_anterior": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_cc_mid_posterior": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_cc_posterior": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_accumbens_area": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_amygdala": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_caudate": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_cerebellum_cortex": {
+   "status": "passed",
+   "kind": "source mesh",
+   "file": "isolation/sub_left_cerebellum_cortex.glb",
+   "bytes": 1096740,
+   "reasons": []
+  },
+  "sub_left_cerebellum_white_matter": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_hippocampus": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_inf_lat_vent": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_lateral_ventricle": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_pallidum": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_putamen": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_thalamus_proper": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_left_ventraldc": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_accumbens_area": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_amygdala": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_caudate": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_cerebellum_cortex": {
+   "status": "passed",
+   "kind": "source mesh",
+   "file": "isolation/sub_right_cerebellum_cortex.glb",
+   "bytes": 997500,
+   "reasons": []
+  },
+  "sub_right_cerebellum_white_matter": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_hippocampus": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_inf_lat_vent": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_lateral_ventricle": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_pallidum": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_putamen": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_thalamus_proper": {
+   "status": "passed",
+   "kind": "original mesh",
+   "bytes": 0,
+   "reasons": []
+  },
+  "sub_right_ventraldc": {
+   "status": "passed",
+   "kind": "repaired source mesh",
+   "file": "isolation/sub_right_ventraldc.glb",
+   "bytes": 112564,
+   "reasons": []
+  }
+ }
+}

@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NeuraLens · Neuro.
 
-## Getting Started
+A scroll story that turns into an interactive neuroscience lab, with one 3D brain throughout. Educational only,
+not for clinical use.
 
-First, run the development server:
+- **Explorer**: 102 regions, lobes and structures, search, ghosting, isolation, cross-sections with MRI.
+- **Scenarios**: doomscrolling, deep focus, task switching and sleep loss, as explanatory stages.
+- **Experiments**: reaction time, Stroop, spatial memory and task switching. Scores stay in the browser.
+- **Research**: references (DOIs checked against Crossref) and limitations.
 
-```bash
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```powershell
+npm test
+npm run build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `engine/`: framework-agnostic Three.js renderer and view rules (no React dependency).
+- `components/experience.tsx`: scroll story (GSAP ScrollTrigger) and page layers.
+- `components/brain-stage.tsx`: the single canvas and camera. Browser-only.
+- `components/`: one file per lab module.
+- `lib/`: shared Zustand store, anatomy grouping, scenario and reference content, experiment scoring.
+- `public/assets/`, `public/draco/`: model, cross-section data and local Draco decoder.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`public/assets/isolation/` holds one closed volume per region, loaded only when it is isolated. To refresh the
+model from the prototype:
 
-## Learn More
+```powershell
+npm run sync:model
+```
 
-To learn more about Next.js, take a look at the following resources:
+The engine and assets come from the `brain_standalone` prototype; its asset build tools and QA reports stay there.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Licence
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Geometry derives from [Brain for Blender](https://brainder.org/brain-for-blender/) by A. Winkler,
+CC BY-SA 3.0 (`public/assets/LICENSE.txt`). Modified or redistributed versions keep the same licence.
