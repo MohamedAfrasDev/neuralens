@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { formatRoute, parseRoute } from '@/lib/route';
@@ -15,18 +15,50 @@ import { EvidenceLibrary } from './evidence-library';
 import { Explorer } from './explorer';
 import { ExplorerToolbar } from './explorer-toolbar';
 import { ScenarioLab } from './scenario-lab';
+import { Icon } from './icons';
 import { Story } from './story';
+import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 
 // WebGL only, so never rendered on the server.
 const BrainStage = dynamic(() => import('./brain-stage'), { ssr: false });
 
-const VIEWS: Record<Module, () => React.ReactNode> = {
+// Few visits open it, and it carries a lot of lesson text, so it arrives only when asked for.
+const LifestyleLab = dynamic(() => import('./lifestyle/lifestyle-lab'), {
+  ssr: false,
+  loading: () => <p role="status" className="glass w-fit p-4 text-[14px] lg:absolute lg:left-4 lg:top-16">Opening the Lifestyle Lab…</p>,
+});
+
+const VIEWS: Record<Module, React.ComponentType> = {
   explorer: Explorer,
   scenarios: ScenarioLab,
+  lifestyle: LifestyleLab,
   experiments: CognitiveLab,
   research: EvidenceLibrary,
   journal: JournalView,
 };
+
+/** Every section by name, for windows too narrow to show them in a row. */
+function SmallMenu({ current, go, wide }: { current: Module | null; go: (id: Module) => void; wide: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger className={`pointer-events-auto flex min-h-11 items-center gap-1.5 border border-anatomy/20 bg-panel px-3 text-[13px] ${wide ? 'min-[1360px]:hidden' : 'lg:hidden'}`}>
+        <span className="sr-only">Menu. </span>
+        {MODULES.find(([id]) => id === current)?.[1] ?? 'Menu'}
+        <Icon name="chevron" className="size-3.5" />
+      </PopoverTrigger>
+      <PopoverContent align="end" sideOffset={8} collisionPadding={8} className="w-60 p-1">
+        <nav aria-label="Main">
+          {MODULES.map(([id, , long]) => (
+            <button key={id} aria-current={current === id ? 'page' : undefined} className={`flex min-h-11 w-full items-center px-3 text-left text-[15px] hover:bg-anatomy/10 ${current === id ? 'font-semibold' : ''}`} onClick={() => { setOpen(false); go(id); }}>
+              {long}
+            </button>
+          ))}
+        </nav>
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 export function Experience() {
   const root = useRef<HTMLElement>(null);
@@ -38,6 +70,8 @@ export function Experience() {
   const View = VIEWS[current];
   const science = useLab((s) => s.science);
   const comparing = useLab((s) => s.module === 'scenarios' && s.mode === 'compare');
+  const comparingDays = useLab((s) => s.module === 'lifestyle' && s.lifePage === 'compare');
+  const go = (id: Module) => (lab ? useLab.getState().set({ module: id }) : enter(id));
 
   // One controller for the whole story: the scroll position becomes a chapter position, which the
   // stage turns into a camera, and which decides the chapter, the panel reveal and the lab.
@@ -150,15 +184,16 @@ export function Experience() {
         >
           NeuraLens.
         </button>
-        <nav aria-label="Main" className="pointer-events-auto flex min-w-0 gap-0.5 max-sm:gap-0 overflow-x-auto text-[12px] [scrollbar-width:none] md:gap-1 md:text-[13px]">
+        <SmallMenu current={lab ? current : null} go={go} wide={lab && current === 'explorer'} />
+        <nav aria-label="Main" className={`pointer-events-auto hidden min-w-0 gap-0.5 text-[13px] xl:gap-1 ${lab && current === 'explorer' ? 'min-[1360px]:flex' : 'lg:flex'}`}>
           {MODULES.map(([id, label, long]) => (
             <button
               key={id}
-              onClick={() => (lab ? useLab.getState().set({ module: id }) : enter(id))}
+              onClick={() => go(id)}
               aria-current={lab && current === id ? 'page' : undefined}
-              className={`px-2 py-1.5 transition-colors max-sm:px-[3px] max-sm:text-[11px] md:px-3 hover:text-anatomy ${
+              className={`min-h-11 whitespace-nowrap px-2 transition-colors hover:text-anatomy xl:px-3 ${
                 lab && current === id ? 'font-medium text-anatomy' : 'text-mute'
-              } ${!lab && (id === 'experiments' || id === 'journal') ? 'max-md:hidden' : ''}`}
+              }`}
             >
               {/* The explorer's toolbar shares this row, so the long names wait for a wider window there. */}
               <span className={lab && current === 'explorer' ? '2xl:hidden' : 'xl:hidden'}>{label}</span>
@@ -208,6 +243,8 @@ export function Experience() {
       >
         {comparing ? (
           <CompareView />
+        ) : comparingDays ? (
+          <LifestyleLab />
         ) : (
         <div
           key={current}

@@ -30,9 +30,10 @@ describe('content', () => {
     const covered = new Set(STRUCTURES.flatMap((s) => s.ids));
     expect([...meshIds].filter((id) => !covered.has(id) && !/unknown|ventraldc/.test(id))).toEqual([]);
   });
-  it('gives every study a DOI and states its design, population and limits', () => {
+  it('gives every study a DOI or a guidance page and states its design, population and limits', () => {
     for (const [id, st] of Object.entries(STUDIES)) {
-      expect(st.doi, id).toMatch(/^10\./);
+      if (st.url) expect(st.url, id).toMatch(/^https:\/\//);
+      else expect(st.doi, id).toMatch(/^10\./);
       for (const field of [st.design, st.population, st.findings, st.limitations]) expect(field.length, id).toBeGreaterThan(5);
     }
   });
@@ -456,7 +457,7 @@ describe('over-days arithmetic and reassigned time', () => {
     expect(moved).toEqual({ Rest: 120, Reading: 30 });
     expect(fit(150, moved).unallocated).toBe(0);
     expect(fit(60, moved).given.reduce((sum, g) => sum + g.minutes, 0)).toBe(60);
-    expect(reassign(150, {}, 'Family', -5).Family).toBe(0);
+    expect(reassign(150, {}, 'Social time', -5)['Social time']).toBe(0);
     expect(fit(150, {}).unallocated).toBe(150);
   });
 });

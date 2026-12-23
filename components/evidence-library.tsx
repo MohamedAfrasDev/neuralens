@@ -3,10 +3,18 @@
 import { useState } from 'react';
 import { CLAIMS } from '@/lib/claims';
 import { LIMITATIONS, REFERENCES, type Reference } from '@/lib/evidence';
+import { CHECKED } from '@/lib/lifestyle/evidence';
+import { CATEGORIES, topicsOf } from '@/lib/lifestyle/topics';
+import type { CategoryId } from '@/lib/lifestyle/types';
 import { SCENARIOS } from '@/lib/scenarios';
 import { ClaimNote } from './scenario-parts';
 
 const TOPICS = ['All', ...new Set(REFERENCES.map((r) => r.topic))] as ('All' | Reference['topic'])[];
+
+/** Every claim a category's lessons rest on, in the order they appear. */
+const claimsFor = (id: CategoryId) => [
+  ...new Set(topicsOf(id).flatMap((t) => [...t.mechanisms.map((m) => m.claim), ...(t.milestones ?? []).map((m) => m.claim), ...(t.claims ?? [])])),
+];
 
 export function EvidenceLibrary() {
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>('All');
@@ -53,6 +61,22 @@ export function EvidenceLibrary() {
             <div className="mt-2 space-y-2">
               {CLAIMS.filter((c) => c.scenarios.includes(s.id)).map((c) => (
                 <ClaimNote key={c.id} id={c.id} />
+              ))}
+            </div>
+          </details>
+        ))}
+      </section>
+      <section data-enter className="mt-6">
+        <h4 className="eyebrow">Lifestyle Lab claims</h4>
+        <p className="mt-1 text-[12px] text-mute">
+          Checked against the source by the makers of NeuraLens on {CHECKED}. Each entry says how much of the source was read.
+        </p>
+        {CATEGORIES.map((c) => (
+          <details key={c.id} className="border-b border-anatomy/10 py-2">
+            <summary className="cursor-pointer select-none text-[13.5px]">{c.name}</summary>
+            <div className="mt-2 space-y-2">
+              {claimsFor(c.id).map((id) => (
+                <ClaimNote key={id} id={id} />
               ))}
             </div>
           </details>

@@ -7,7 +7,8 @@ import { fit, PURPOSES, reassign, type Moved, type Purpose } from '@/lib/routine
 const COLOUR: Record<Purpose, string> = {
   Rest: 'bg-[#7c6ca8]',
   Reading: 'bg-[#2f7a6b]',
-  Family: 'bg-[#a2486b]',
+  'Social time': 'bg-[#a2486b]',
+  Movement: 'bg-[#35688f]',
   Hobbies: 'bg-[#8a6d1d]',
   'Study or work': 'bg-[#3f6d4d]',
   Other: 'bg-[#6b6558]',

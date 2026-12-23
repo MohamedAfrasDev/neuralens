@@ -3,7 +3,9 @@
 /** What one attempt measured. Every number on this screen came from the person's own responses. */
 import { useState } from 'react';
 import { useLab } from '@/lib/store';
-import type { Outcome } from '@/lib/experiment-guides';
+import type { ExperimentId, Outcome } from '@/lib/experiment-guides';
+import { useJournal } from '@/lib/journal';
+import { connectionFor, TOPICS } from '@/lib/lifestyle/topics';
 import { primary } from './experiment-tasks';
 
 const heading = 'eyebrow mb-1.5 mt-5';
@@ -103,7 +105,28 @@ function TrialPlot({ trials }: { trials: NonNullable<Outcome['trials']> }) {
   );
 }
 
-export function Results({ outcome, restart, next, save }: { outcome: Outcome; restart: () => void; next: () => void; save: () => void }) {
+/** What this task has to do with everyday life, and what earlier saved runs can and cannot show. */
+function Everyday({ id }: { id: ExperimentId }) {
+  const link = connectionFor(id);
+  const earlier = useJournal((s) => s.experiments).filter((e) => e.experiment === id && e.value);
+  if (!link) return null;
+  return (
+    <section aria-label="In everyday life" className="mt-3 border-t border-anatomy/20 pt-2">
+      <h4 className={heading}>In everyday life</h4>
+      <p className={body}>{link.why} {link.limit}</p>
+      <button className="chip mt-1.5 w-full" onClick={() => useLab.getState().set({ module: 'lifestyle', lifePage: link.category, lifeTopic: link.topic })}>
+        {TOPICS.find((t) => t.category === link.category && t.id === link.topic)?.name} in the Lifestyle Lab ›
+      </button>
+      {earlier.length > 0 && (
+        <p className="mt-2 text-[12.5px] leading-relaxed">
+          Your saved runs: {earlier.slice(-5).map((e) => `${Math.round(e.value!.ms)} ms`).join(', ')}. Runs differ because of practice, tiredness, your device and what is around you. They cannot show what your sleep or habits did.
+        </p>
+      )}
+    </section>
+  );
+}
+
+export function Results({ id, outcome, restart, next, save }: { id: ExperimentId; outcome: Outcome; restart: () => void; next: () => void; save: () => void }) {
   const [saved, setSaved] = useState(false);
   const science = useLab((s) => s.science);
   const longest = Math.max(...(outcome.rounds?.map((r) => r.ms) ?? [1]));
@@ -136,6 +159,8 @@ export function Results({ outcome, restart, next, save }: { outcome: Outcome; re
       {outcome.conditions && <Comparison conditions={outcome.conditions} />}
       {outcome.trials && <TrialPlot trials={outcome.trials} />}
       {trials !== undefined && <p className="mt-1 text-[12px] text-mute">{trials} trials completed.</p>}
+
+      <Everyday id={id} />
 
       <details open={science || undefined} className="mt-3 border-t border-anatomy/10">
         <summary className="flex min-h-11 cursor-pointer select-none items-center text-[13px] font-medium text-accent">See every number</summary>

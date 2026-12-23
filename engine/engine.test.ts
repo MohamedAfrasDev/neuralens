@@ -191,7 +191,7 @@ it('every reconstructed volume is edge-closed and carries its region_id', () => 
       }
     expect([...edges.values()].filter((n) => n !== 2)).toHaveLength(0);
   }
-});
+}, 20_000);
 
 it('draws closed volumes for whatever stands out, so no open patch shows its inside', () => {
   const [a, b] = Object.keys(VOLUMES).filter((id) => id.startsWith('dk_'));

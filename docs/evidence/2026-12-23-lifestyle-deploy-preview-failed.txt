@@ -1,0 +1,15 @@
+Deploying to App "neuralens"
+-> Uploading files
+OK Files uploaded in 9.1s
+
+DeploymentID 0hqtl3g1s6 created in Environment preview!
+  Visit:    https://preview-yvw3--neuralens-ys3ra4.amplify.app
+  Monitor:  https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/neuralens/deployments/preview/0hqtl3g1s6
+  -> Queued...
+  X Deployment failed. (StatusReasonCode: MIGRATION_FAILED) (2.9s)
+  The preview environment's active deployment is still 9cs9owdxaj. Database changes this deployment committed are not undone.
+Deployment ID: 0hqtl3g1s6
+Deployment failed: migration stack validation failed: migration '<account>59_learning_progress_and_saved_comparisons' already applied with a different checksum. The file changed after this environment applied it: restore it as it was applied, and put the change in a new migration. To try a schema change you may throw away, use a custom environment, which you can delete. (StatusReasonCode: MIGRATION_FAILED)
+
+For full details, run:
+  aws amplifygen3 logs get --log-type deployment --deployment-id 0hqtl3g1s6 --app neuralens --env preview

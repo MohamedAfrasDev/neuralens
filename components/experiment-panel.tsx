@@ -127,7 +127,7 @@ export function ExperimentPanel({ id }: { id: ExperimentId }) {
         </Workspace>
       )}
 
-      {step === 1 && outcome && <Results key={run} outcome={outcome} restart={restart} next={explain} save={() => save(outcome)} />}
+      {step === 1 && outcome && <Results key={run} id={id} outcome={outcome} restart={restart} next={explain} save={() => save(outcome)} />}
 
       {step === 2 && (
         <>

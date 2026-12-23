@@ -5,6 +5,8 @@ not for clinical use.
 
 - **Explorer**: 102 regions, lobes and structures, search, ghosting, isolation, cross-sections with MRI.
 - **Scenarios**: doomscrolling, deep focus, task switching and sleep loss, as explanatory stages.
+- **Lifestyle**: 38 lessons on moving, eating, drinking, sleeping, stress, learning, people and phones; a playable
+  24-hour day, a comparison of two days, a personal plan and private records. See [docs/LIFESTYLE-LAB.md](docs/LIFESTYLE-LAB.md).
 - **Experiments**: reaction time, Stroop, spatial memory and task switching. Scores stay in the browser.
 - **Research**: references (DOIs checked against Crossref) and limitations.
 
