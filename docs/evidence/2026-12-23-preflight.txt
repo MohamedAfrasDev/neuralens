@@ -1,0 +1,53 @@
+# Captured by running these commands before anything was installed or changed. Account ID and user name masked.
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-23T07:36:45Z
+
+$ aws --version
+aws-cli/2.38.1 Python/3.14.6 Windows/11 script-exe/AMD64
+
+$ node -v
+v22.23.5
+
+$ aws agent-toolkit list-installed-skills --region us-east-1
+{
+    "skills": []
+}
+
+
+$ aws agent-toolkit get-skill-metadata --skill-name aws-amplify --region us-east-1 --query {name:name,skillVersion:skillVersion,categories:categories}
+{
+    "name": "aws-amplify",
+    "skillVersion": "v3",
+    "categories": [
+        "aws-core"
+    ]
+}
+
+$ aws amplifygen3 app list
+
+aws: [ERROR]: An error occurred (ParamValidation): argument command: Found invalid choice 'amplifygen3'
+
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+
+$ aws sts get-caller-identity
+{
+    "UserId": "<redacted>",
+    "Account": "************",
+    "Arn": "arn:aws:iam::************:user/<redacted>"
+}
+
+$ aws amplify list-apps
+{
+    "apps": []
+}
+
+$ docker info --format {{.ServerVersion}}
+
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+

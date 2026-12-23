@@ -9,6 +9,7 @@ import { chapterAt, story } from '@/lib/story';
 import { MODULES, useLab, type Module } from '@/lib/store';
 import { CognitiveLab } from './cognitive-lab';
 import { CompareView } from './compare-view';
+import { AccountSync } from './account-panel';
 import { JournalView } from './journal-view';
 import { EvidenceLibrary } from './evidence-library';
 import { Explorer } from './explorer';
@@ -136,6 +137,7 @@ export function Experience() {
   return (
     <main ref={root} style={{ '--reveal': 0 } as React.CSSProperties}>
       <BrainStage />
+      <AccountSync />
 
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between gap-3 px-4 max-sm:gap-1 max-sm:px-1.5 md:px-8">
         <button

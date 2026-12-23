@@ -19,6 +19,7 @@ import { SCENARIOS, scenarioById, TASK_LABEL } from '@/lib/scenarios';
 import { useLab } from '@/lib/store';
 import { CumulativeChart } from './cumulative-chart';
 import { SceneCard } from './scene-card';
+import { SaveComparison } from './account-panel';
 import { Tracks } from './tracks';
 import { ClaimNote, ModeTabs, pickScenario } from './scenario-parts';
 import { Icon } from './icons';
@@ -200,6 +201,7 @@ export function CompareView() {
               </button>
             ))}
           </div>
+          <SaveComparison />
           <details className="relative ml-auto text-[12px]">
             <summary className="chip cursor-pointer list-none">Settings <Icon name="chevron" /></summary>
             <div className="glass absolute right-0 z-10 mt-1 w-72 space-y-2 !bg-panel p-3">

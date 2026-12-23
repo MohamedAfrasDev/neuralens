@@ -1,0 +1,3 @@
+# Not needed to build the site. .gitignore paths are already left out of the upload.
+docs/
+.playwright-mcp/

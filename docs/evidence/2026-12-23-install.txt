@@ -1,0 +1,18 @@
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-23T07:43:21Z
+
+$ aws --version
+aws-cli/2.44.7 Python/3.14.10 Windows/11 script-exe/AMD64
+
+$ aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code --region us-east-1
+  Installed aws-amplify (v3) to Claude Code — C:\Users\<user>/.claude/skills.
+
+$ aws agent-toolkit list-installed-skills --region us-east-1 --query skills[].[name,skillVersion]
+[
+    [
+        "aws-amplify",
+        null
+    ]
+]
+
+

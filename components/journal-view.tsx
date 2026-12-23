@@ -2,6 +2,7 @@
 
 /** An optional record kept in this browser. It shows only what was entered or measured here. */
 import { useState } from 'react';
+import { AccountPanel } from './account-panel';
 import { today, useJournal, type DayEntry } from '@/lib/journal';
 
 const FIELDS = [
@@ -51,9 +52,11 @@ export function JournalView() {
     <aside data-dock="right" className="rv-right glass scroll-thin shrink-0 p-5 lg:pointer-events-auto lg:absolute lg:bottom-4 lg:right-4 lg:top-16 lg:w-[min(520px,52vw)] lg:overflow-y-auto">
       <h2 data-enter className="eyebrow">Personal journal · Guest</h2>
       <p data-enter className="mt-2 text-[12.5px] leading-relaxed text-mute">
-        Optional and private. Entries stay in this browser: there is no account and nothing is uploaded or synced. Clearing your
+        Optional and private. Journal entries and experiment results stay in this browser and are never uploaded. Clearing your
         browser data removes them.
       </p>
+
+      <AccountPanel />
 
       <form
         data-enter

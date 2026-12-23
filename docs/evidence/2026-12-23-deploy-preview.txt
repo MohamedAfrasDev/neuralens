@@ -1,0 +1,148 @@
+$ aws amplifygen3 deploy --region ap-south-1 --logs
+2026-12-23T07:52:03Z
+Deploying to App "neuralens"
+-> App "neuralens" not found in account ************; creating it...
+-> Creating IAM roles for "neuralens"...
+Waiting for IAM role to become available...
+-> Uploading files
+OK Files uploaded in 9.4s
+
+DeploymentID 9cs9owdxaj created in Environment preview!
+  Visit:    URL Pending
+  Monitor:  https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/neuralens/deployments/preview/9cs9owdxaj
+The deployment URL will be shown once the deployment completes.
+  -> Queued...
+2026-12-23T07:53:23.772000Z - [auth] LOG: validated: providers=none; trusted origins=default (the branch's own origin); OAuth callbacks: none; email=on
+2026-12-23T07:53:23.812000Z - [migrate] LOG: statement: -- Optional accounts: which lessons were visited, and comparisons the person chose to save.\n-- Journal entries, notes and experiment results are never stored here.\n\ncreate table public.learning_progress (\n  owner_id    text primary key default auth.uid() references auth."user"(id) on delete cascade,\n  scenarios   text[] not null default '{}',\n  experiments text[] not null default '{}',\n  updated_at  timestamptz not null default now(),\n  constraint learning_progress_size check (\n    cardinality(scenarios) <= 32 and cardinality(experiments) <= 32\n    and octet_length(scenarios::text) <= 1000 and octet_length(experiments::text) <= 1000\n  )\n);\n\nalter table public.learning_progress enable row level security;\n\ncreate policy "progress_select_own" on public.learning_progress for select\n  to authenticated using ((select auth.uid()) = owner_id);\ncreate policy "progress_insert_own" on public.learning_progress for insert\n  to authenticated with check ((select auth.uid()) = owner_id);\ncreate policy "progress_update_own" on public.learning_progress for update\n  to authenticated using ((select auth.uid()) = owner_id)\n  with check ((select auth.uid()) = owner_id);\ncreate policy "progress_delete_own" on public.learning_progress for delete\n  to authenticated using ((select auth.uid()) = owner_id);\n\ngrant select, insert, update, delete on public.learning_progress to authenticated;\n\ncreate table public.saved_comparisons (\n  id          bigint generated always as identity primary key,\n  owner_id    text not null default auth.uid() references auth."user"(id) on delete cascade,\n  scenario_id text not null check (char_length(scenario_id) between 1 and 40),\n  name        text not null check (char_length(name) between 1 and 60),\n  inputs      jsonb not null,\n  paths       jsonb not null default '{}',\n  created_at  timestamptz not null default now(),\n  constraint saved_comparisons_shape check (\n    jsonb_typeof(inputs) = 'object' and jsonb_typeof(paths) = 'object'\n    and octet_length(inputs::text) <= 2000 and octet_length(paths::text) <= 4000\n  ),\n  -- A switch cost measured in the lab is an experiment result and must not be stored.\n  constraint saved_comparisons_no_measurement check (\n    not jsonb_path_exists(inputs, '$.**.measured')\n  )\n);\n\ncreate index saved_comparisons_owner_idx on public.saved_comparisons (owner_id);\n\nalter table public.saved_comparisons enable row level security;\n\ncreate policy "comparisons_select_own" on public.saved_comparisons for select\n  to authenticated using ((select auth.uid()) = owner_id);\ncreate policy "comparisons_insert_own" on public.saved_comparisons for insert\n  to authenticated with check ((select auth.uid()) = owner_id);\ncreate policy "comparisons_delete_own" on public.saved_comparisons for delete\n  to authenticated using ((select auth.uid()) = owner_id);\n\n-- A saved comparison is never edited. Only the content columns can be written.\ngrant select, delete on public.saved_comparisons to authenticated;\ngrant insert (scenario_id, name, inputs, paths) on public.saved_comparisons to authenticated;\n\ncreate function public.limit_saved_comparisons() returns trigger\nlanguage plpgsql set search_path = '' as $$\nbegin\n  if (select count(*) from public.saved_comparisons where owner_id = new.owner_id) >= 20 then\n    raise exception 'saved comparison limit reached' using errcode = 'check_violation';\n  end if;\n  return new;\nend;\n$$;\n\ncreate trigger saved_comparisons_limit before insert on public.saved_comparisons\n  for each row execute function public.limit_saved_comparisons();\n
+2026-12-23T07:53:23.847000Z - [migrate] NOTICE: amplify: row level security auto-enabled on public.learning_progress; add a policy or it returns no rows to anon/authenticated
+2026-12-23T07:53:23.847000Z - [migrate] NOTICE: amplify: row level security auto-enabled on public.learning_progress; add a policy or it returns no rows to anon/authenticated
+2026-12-23T07:53:23.895000Z - [migrate] NOTICE: amplify: row level security auto-enabled on public.saved_comparisons; add a policy or it returns no rows to anon/authenticated
+2026-12-23T07:53:23.895000Z - [migrate] NOTICE: amplify: row level security auto-enabled on public.saved_comparisons; add a policy or it returns no rows to anon/authenticated
+  -> In progress...
+  OK Migrations applied in 23s (1 applied)
+2026-12-23T07:53:48.085945Z - > npm ci
+2026-12-23T07:53:49.441336Z - npm warn ERESOLVE overriding peer dependency
+2026-12-23T07:53:49.441952Z - npm warn While resolving: eslint-plugin-import@2.32.0
+2026-12-23T07:53:49.441958Z - npm warn Found: eslint@10.17.0
+2026-12-23T07:53:49.441959Z - npm warn node_modules/eslint
+2026-12-23T07:53:49.441961Z - npm warn   dev eslint@"^10" from the root project
+2026-12-23T07:53:49.441962Z - npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-12-23T07:53:49.441963Z - npm warn
+2026-12-23T07:53:49.441964Z - npm warn Could not resolve dependency:
+2026-12-23T07:53:49.441965Z - npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-12-23T07:53:49.441966Z - npm warn node_modules/eslint-plugin-import
+2026-12-23T07:53:49.441967Z - npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+2026-12-23T07:53:49.441968Z - npm warn   node_modules/eslint-config-next
+2026-12-23T07:53:49.441969Z - npm warn   1 more (eslint-import-resolver-typescript)
+2026-12-23T07:53:49.441970Z - npm warn
+2026-12-23T07:53:49.441971Z - npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-23T07:53:49.441972Z - npm warn node_modules/eslint
+2026-12-23T07:53:49.441973Z - npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-12-23T07:53:49.441974Z - npm warn   node_modules/eslint-plugin-import
+2026-12-23T07:53:49.441975Z - npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+2026-12-23T07:53:49.441976Z - npm warn     node_modules/eslint-config-next
+2026-12-23T07:53:49.441978Z - npm warn     1 more (eslint-import-resolver-typescript)
+2026-12-23T07:53:49.465026Z - npm warn ERESOLVE overriding peer dependency
+2026-12-23T07:53:49.465348Z - npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+2026-12-23T07:53:49.465398Z - npm warn Found: eslint@10.17.0
+2026-12-23T07:53:49.465430Z - npm warn node_modules/eslint
+2026-12-23T07:53:49.465447Z - npm warn   dev eslint@"^10" from the root project
+2026-12-23T07:53:49.465450Z - npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-12-23T07:53:49.465452Z - npm warn
+2026-12-23T07:53:49.465454Z - npm warn Could not resolve dependency:
+2026-12-23T07:53:49.465456Z - npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-12-23T07:53:49.465457Z - npm warn node_modules/eslint-plugin-jsx-a11y
+2026-12-23T07:53:49.465459Z - npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+2026-12-23T07:53:49.465460Z - npm warn   node_modules/eslint-config-next
+2026-12-23T07:53:49.465461Z - npm warn
+2026-12-23T07:53:49.465462Z - npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-23T07:53:49.465463Z - npm warn node_modules/eslint
+2026-12-23T07:53:49.465464Z - npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-12-23T07:53:49.465465Z - npm warn   node_modules/eslint-plugin-jsx-a11y
+2026-12-23T07:53:49.465466Z - npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+2026-12-23T07:53:49.465467Z - npm warn     node_modules/eslint-config-next
+2026-12-23T07:53:49.486533Z - npm warn ERESOLVE overriding peer dependency
+2026-12-23T07:53:49.486848Z - npm warn While resolving: eslint-plugin-react@7.37.5
+2026-12-23T07:53:49.486854Z - npm warn Found: eslint@10.17.0
+2026-12-23T07:53:49.486857Z - npm warn node_modules/eslint
+2026-12-23T07:53:49.486858Z - npm warn   dev eslint@"^10" from the root project
+2026-12-23T07:53:49.486860Z - npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-12-23T07:53:49.486861Z - npm warn
+2026-12-23T07:53:49.486863Z - npm warn Could not resolve dependency:
+2026-12-23T07:53:49.486865Z - npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-12-23T07:53:49.486866Z - npm warn node_modules/eslint-plugin-react
+2026-12-23T07:53:49.486867Z - npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+2026-12-23T07:53:49.486868Z - npm warn   node_modules/eslint-config-next
+2026-12-23T07:53:49.486869Z - npm warn
+2026-12-23T07:53:49.486870Z - npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-23T07:53:49.486872Z - npm warn node_modules/eslint
+2026-12-23T07:53:49.486873Z - npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-12-23T07:53:49.486874Z - npm warn   node_modules/eslint-plugin-react
+2026-12-23T07:53:49.486876Z - npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+2026-12-23T07:53:49.486877Z - npm warn     node_modules/eslint-config-next
+2026-12-23T07:53:55.735302Z - added 525 packages in 7s
+2026-12-23T07:53:58.937526Z - > npx @aws-amplifygen3/adapter-nextjs
+2026-12-23T07:53:59.808103Z - npm warn exec The following package was not found and will be installed: @aws-amplifygen3/adapter-nextjs@1.1.1
+2026-12-23T07:54:04.815560Z - App directory: /tmp/build-agent/eafbec0b-0ec9-4555-85a1-378752424c46/extracted
+2026-12-23T07:54:04.815829Z - Next.js version : 16.5.3
+2026-12-23T07:54:04.816219Z - ┌──────────────────────────────────┐
+2026-12-23T07:54:04.816224Z - │ OpenNext — Running Next.js build │
+2026-12-23T07:54:04.816226Z - └──────────────────────────────────┘
+2026-12-23T07:54:04.882193Z - > neuralens@0.1.0 build
+2026-12-23T07:54:04.882202Z - > next build
+2026-12-23T07:54:05.064243Z - [1m[38;2;173;127;168m▲ Next.js 16.5.3[39m[22m (Turbopack)
+2026-12-23T07:54:05.167574Z - [37m[1m [22m[39m Applying modifyConfig from amplify-nextjs-adapter
+2026-12-23T07:54:05.169360Z - [32m[1m✓[22m[39m Running next.config.ts took 105ms
+2026-12-23T07:54:05.193985Z - [35m[1mAttention[22m[39m: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-23T07:54:05.193995Z - This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-23T07:54:05.194003Z - You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-23T07:54:05.194004Z - [36mhttps://nextjs.org/telemetry[39m
+2026-12-23T07:54:05.204772Z - - Cache Components enabled
+2026-12-23T07:54:05.205156Z - - Partial Prefetching enabled
+2026-12-23T07:54:05.205162Z - - Experiments (use with caution):
+2026-12-23T07:54:05.205165Z -   [1m✓[22m agentFeedback
+2026-12-23T07:54:05.220925Z - [37m[1m [22m[39m Creating an optimized production build ...
+2026-12-23T07:54:08.738231Z - [32m[1m✓[22m[39m Compiled successfully in 3.5s
+2026-12-23T07:54:08.740669Z - [37m[1m [22m[39m Running TypeScript ...
+2026-12-23T07:54:12.532103Z - [37m[1m [22m[39m Finished TypeScript in 3.8s ...
+2026-12-23T07:54:12.534362Z - [37m[1m [22m[39m Collecting page data using 3 workers ...
+2026-12-23T07:54:12.748563Z - [37m[1m [22m[39m Generating static pages using 3 workers (0/4) ...
+2026-12-23T07:54:12.795735Z - [37m[1m [22m[39m Generating static pages using 3 workers (1/4) 
+2026-12-23T07:54:12.899949Z - [37m[1m [22m[39m Generating static pages using 3 workers (2/4) 
+2026-12-23T07:54:12.899996Z - [37m[1m [22m[39m Generating static pages using 3 workers (3/4) 
+2026-12-23T07:54:12.900235Z - [32m[1m✓[22m[39m Generating static pages using 3 workers (4/4) in 152ms
+2026-12-23T07:54:12.902765Z - [37m[1m [22m[39m Finalizing page optimization ...
+2026-12-23T07:54:12.923925Z - [37m[1m [22m[39m Running onBuildComplete from amplify-nextjs-adapter
+2026-12-23T07:54:12.925505Z - [nextjs] Build complete. Next.js 16.5.3, build ID: YBpqA8iKe2m2aW4gElMv_
+2026-12-23T07:54:12.927491Z - [nextjs] Accepted native server trace at /tmp/build-agent/eafbec0b-0ec9-4555-85a1-378752424c46/extracted/.next/next-server.js.nft.json.
+2026-12-23T07:54:12.927510Z - [nextjs] Validating source filepaths...
+2026-12-23T07:54:12.929797Z - [nextjs] Processing static assets...
+2026-12-23T07:54:12.938635Z - [nextjs] Copied 40 static asset(s) to /tmp/build-agent/eafbec0b-0ec9-4555-85a1-378752424c46/extracted/.amplify/static
+2026-12-23T07:54:13.040857Z - [nextjs] Copied public/ assets to /tmp/build-agent/eafbec0b-0ec9-4555-85a1-378752424c46/extracted/.amplify/static
+2026-12-23T07:54:13.040910Z - [nextjs] Generating compute bundle...
+2026-12-23T07:54:13.266418Z - [nextjs] Compute bundle generated at /tmp/build-agent/eafbec0b-0ec9-4555-85a1-378752424c46/extracted/.amplify/compute/default
+2026-12-23T07:54:13.268423Z - [nextjs] Validating compute entrypoint closure...
+2026-12-23T07:54:13.268837Z - [nextjs] Validating bundle sizes...
+2026-12-23T07:54:13.276071Z - [nextjs] Generating hosting manifest...
+2026-12-23T07:54:13.298243Z - [nextjs] Validating output filepaths...
+2026-12-23T07:54:13.307237Z - [nextjs] Build complete. Amplify deployment artifacts ready at /tmp/build-agent/eafbec0b-0ec9-4555-85a1-378752424c46/extracted/.amplify
+2026-12-23T07:54:13.390010Z - [4mRoute (app)[24m
+2026-12-23T07:54:13.390018Z - ┌ ○ /
+2026-12-23T07:54:13.390020Z - └ ○ /_not-found
+2026-12-23T07:54:13.390116Z - ○  (Static)  prerendered as static content
+2026-12-23T07:54:13.411318Z - Next.js build complete.
+  OK Built in 26s
+  OK Deployed in 10s
+  OK Deployment succeeded! (1m 02s)
+
+DeploymentID 9cs9owdxaj created in Environment preview!
+  Visit:    https://preview-yvw3--neuralens-ys3ra4.amplify.app
+  Monitor:  https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/neuralens/deployments/preview/9cs9owdxaj
+A new URL can take up to a minute to reach every edge location, so the first visitors may see intermittent errors. No action is needed.
+OK Backend READY on branch source-upload: 1 migration applied (************59_learning_progress_and_saved_comparisons); /health answers 200 after 1s
+OK https://preview-yvw3--neuralens-ys3ra4.amplify.app answers 200 after 4s
+
+Using an AI coding agent? Install the Amplify Gen 3 skill so the agent knows the Gen 3 commands and config:
+  aws agent-toolkit add-skill --skill-name aws-amplify
+exit=0
+2026-12-23T07:54:41Z

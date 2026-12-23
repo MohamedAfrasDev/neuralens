@@ -1,0 +1,47 @@
+# Preview, 2026-12-23T12:22:17Z. Two temporary users, created for this run and deleted after it.
+$ aws amplifygen3 backend user create --env preview --region ap-south-1 --email check-a@example.com --email-verified   # password on stdin
+OK Created sign-in user check-a@example.com (<user id>) in environment 'preview' of app 'neuralens'
+$ aws amplifygen3 backend user create --env preview --region ap-south-1 --email check-b@example.com --email-verified   # password on stdin
+OK Created sign-in user check-b@example.com (<user id>) in environment 'preview' of app 'neuralens'
+
+$ node tools/check-access.mjs
+PASS  owner can save progress
+PASS  owner can update progress
+PASS  owner can save a comparison
+PASS  other user reads no progress
+PASS  other user reads no comparisons
+PASS  other user cannot update progress
+PASS  other user cannot delete a comparison
+PASS  other user cannot write as the owner
+PASS  other user cannot create progress for the owner
+PASS  owner still has the comparison
+PASS  anonymous cannot read progress
+PASS  anonymous cannot read comparisons
+PASS  anonymous cannot write
+PASS  database refuses a lab measurement
+PASS  database refuses an over-long name
+PASS  database stops at 20 comparisons
+All access checks passed
+exit=0
+
+# Leave one row in each table for user A, to check that deleting the account removes them
+rows written: true
+$ aws amplifygen3 db query "select (select count(*) from public.learning_progress) as progress, (select count(*) from public.saved_comparisons) as comparisons" --env preview --region ap-south-1
+Docker is not running or not installed. The deployed database commands run psql in a container.
+Hint: Start Docker, which runs psql. Install Docker (https://docs.docker.com/get-docker/), then start Docker Desktop, or the Docker daemon on Linux. Or install Finch (https://runfinch.com/docs/getting-started/installation/) and re-run with AWS_AMPLIFY_CONTAINER_RUNTIME=finch, or set "containerRuntime": "finch" in amplify.local.json. Or pass --psql (or AWS_AMPLIFY_PSQL_BIN) with a psql 16+ on this machine.
+$ aws amplifygen3 backend user delete --env preview --region ap-south-1 --email check-a@example.com --yes
+OK Deleted sign-in user check-a@example.com (<user id>) from environment 'preview' of app 'neuralens'
+$ aws amplifygen3 backend user delete --env preview --region ap-south-1 --email check-b@example.com --yes
+OK Deleted sign-in user check-b@example.com (<user id>) from environment 'preview' of app 'neuralens'
+$ aws amplifygen3 db query "select (select count(*) from public.learning_progress) as progress, (select count(*) from public.saved_comparisons) as comparisons" --env preview --region ap-south-1
+Docker is not running or not installed. The deployed database commands run psql in a container.
+Hint: Start Docker, which runs psql. Install Docker (https://docs.docker.com/get-docker/), then start Docker Desktop, or the Docker daemon on Linux. Or install Finch (https://runfinch.com/docs/getting-started/installation/) and re-run with AWS_AMPLIFY_CONTAINER_RUNTIME=finch, or set "containerRuntime": "finch" in amplify.local.json. Or pass --psql (or AWS_AMPLIFY_PSQL_BIN) with a psql 16+ on this machine.
+$ aws amplifygen3 backend user list --env preview --region ap-south-1
+No sign-in users in environment 'preview' of app 'neuralens'.
+
+# Re-run after starting Docker, 2026-12-23T12:23:05Z: rows left after both users were deleted
+$ aws amplifygen3 db query "select (select count(*) from public.learning_progress) as progress, (select count(*) from public.saved_comparisons) as comparisons" --env preview --region ap-south-1
+progress  comparisons
+--------  -----------
+0         0          
+(1 row)

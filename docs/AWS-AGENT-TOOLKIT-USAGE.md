@@ -1,0 +1,81 @@
+# AWS Agent Toolkit usage
+
+A record of what was actually done. Agent: Claude Code. Raw output is in [`evidence/`](evidence/).
+
+NeuraLens was built before any AWS work. Nothing in the existing application was made with the Amplify skill.
+The skill was used only for the hosting, backend and optional-account work below.
+
+## 2026-12-23: before installation
+
+| Check | Result |
+|---|---|
+| `aws-amplify` skill installed | **No.** `list-installed-skills` returned an empty list. |
+| Skill in the toolkit catalogue | `aws-amplify`, version `v3`. |
+| AWS CLI | 2.38.1. `aws amplifygen3` answered `invalid choice`. |
+| Credentials, Node.js | Valid IAM user; Node 22.23.5. |
+| Existing tests and build | 90 tests passed; `next build` succeeded. |
+
+Evidence: `2026-12-23-preflight.txt`, `-baseline-test.txt`, `-baseline-build.txt`.
+
+While planning, the skill's files were read from the catalogue with `aws agent-toolkit get-skill-file`, before
+it was installed.
+
+## 2026-12-23: installation (approved by the owner)
+
+```
+winget upgrade --id Amazon.AWSCLI -e                       # 2.38.1 -> 2.44.7
+aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code --region us-east-1
+aws agent-toolkit list-installed-skills --region us-east-1
+```
+
+Installed to `~/.claude/skills/aws-amplify`. It did not appear in the running session's skill list at first;
+it did later in the same session, and was then loaded through Claude Code's Skill tool.
+Evidence: `2026-12-23-install.txt`.
+
+## How the skill shaped the work
+
+| Skill file | What came from it |
+|---|---|
+| `SKILL.md` | Gen 3, not Gen 2 (`amplify.jsonc`, `aws amplifygen3`); wait for approval before production |
+| `getting-started.md` | Next.js adapter, Node and Next version requirements |
+| `backend-start.md`, `backend-local-*.md` | Local stack first, then `deploy` to preview |
+| `backend-migrations-create.md`, `backend-auth-grants-rls.md` | Table, grant and owner-only policy pattern |
+| `backend-page-with-login.md`, `backend-sdk-*.md` | Inlining the backend URL and publishable key; browser client |
+| `backend-auth-signup-email.md`, `-config.md`, `-users.md` | Verification, password length, email limit, test users |
+| `backend-deploy.md`, `deployment-deploy.md`, `core-app.md` | Deployment behaviour and upload rules |
+
+## Commands run through the skill
+
+```
+aws amplifygen3 local init --type fullstack --app neuralens --skip-install
+aws amplifygen3 local migration create --description "learning progress and saved comparisons"
+aws amplifygen3 local run
+aws amplifygen3 local backend user create | delete
+aws amplifygen3 local db lint --level warning
+aws amplifygen3 local stop
+aws amplifygen3 deploy --region ap-south-1 --logs
+aws amplifygen3 migration list --env preview --region ap-south-1
+aws amplifygen3 db lint --env preview --region ap-south-1
+aws amplifygen3 backend info -e preview --region ap-south-1
+aws amplifygen3 env get --env production --region ap-south-1
+aws amplifygen3 deploy -e production --region ap-south-1 --logs   # after the owner's approval
+aws amplifygen3 migration list | db lint | backend info   # production
+aws amplifygen3 backend user create | delete | list --env preview --region ap-south-1
+aws amplifygen3 db query "select count(*) ..." --env preview --region ap-south-1
+npm install @aws-amplifygen3/backend-client-js
+```
+
+The CLI sends anonymous usage data by default. It was turned off with `AWS_AMPLIFY_TELEMETRY=0` for every command
+after the first `app list`; no persistent setting was changed.
+
+One departure: `local init` would have added four SDK packages. `--skip-install` was used and only the browser
+client installed.
+
+## Features implemented using the skill
+
+Amplify Gen 3 hosting configuration, the database migration, optional accounts, saved comparisons and progress
+sync. See [AWS-AMPLIFY-INTEGRATION.md](AWS-AMPLIFY-INTEGRATION.md). The skill gave guidance; the code was written
+by Claude Code.
+
+Evidence files mask 12-digit numbers as account IDs, and the Windows user name. This also masks the first digits of the migration's timestamp
+in the deployment log.

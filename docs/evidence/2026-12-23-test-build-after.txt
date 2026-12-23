@@ -1,0 +1,49 @@
+
+> neuralens@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 D:/Portfolio Projects/neuralens
+
+
+ Test Files  4 passed (4)
+      Tests  96 passed (96)
+   Start at  13:21:35
+   Duration  2.71s (tests 85%, import 9%, transform 6%, worker 1%)
+
+tsc: ok
+
+> neuralens@0.1.0 lint
+> eslint
+
+lint: ok
+
+> neuralens@0.1.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+✓ Running next.config.ts took 40ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  ✓ agentFeedback
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1297ms
+  Running TypeScript ...
+  Finished TypeScript in 3.0s ...
+  Collecting page data using 5 workers ...
+  Generating static pages using 5 workers (0/4) ...
+  Generating static pages using 5 workers (1/4) 
+  Generating static pages using 5 workers (2/4) 
+  Generating static pages using 5 workers (3/4) 
+✓ Generating static pages using 5 workers (4/4) in 328ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+

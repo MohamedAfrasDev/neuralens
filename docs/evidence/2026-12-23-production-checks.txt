@@ -1,0 +1,30 @@
+# Production checks, 2026-12-23T12:29:07Z. No credentials, cookies or tokens sent to the site.
+$ node preview.mjs https://neuralens-ys3ra4.amplify.app <repo>
+public files identical to the repository: 86/86 (47.3 MB)
+GET / without credentials: 200, cache-control: s-maxage=31536000
+linked scripts and styles: 11
+
+# Anonymous requests to the production backend
+GET /rest/learning_progress -> 401
+GET /rest/saved_comparisons -> 401
+POST /rest/saved_comparisons -> 401
+preflight from https://neuralens-ys3ra4.amplify.app -> allow-origin: https://neuralens-ys3ra4.amplify.app
+preflight from https://example.org -> allow-origin: 
+
+$ aws amplifygen3 migration list --env production --region ap-south-1
+Migrations for environment 'production' of app 'neuralens': 1 applied, 0 pending
+  Latest migration run: SUCCEEDED (deployment n3ri9p4k11)
+
+  MIGRATION                                               STATUS   APPLIED AT                  DEPLOYMENT
+  20261223074459_learning_progress_and_saved_comparisons  applied  2026-12-23 17:57 UTC+05:30  n3ri9p4k11
+$ aws amplifygen3 db lint --env production --region ap-south-1
+Warning: plpgsql_check extension not installed; skipping plpgsql function checks (catalog and security checks still run)
+(0 rows)
+$ aws amplifygen3 env get --env production --region ap-south-1
+URL:         https://neuralens-ys3ra4.amplify.app
+  Status:    SUCCEEDED
+  Permissions:       Scoped
+                       "appName": "NeuraLens",
+                       "emailAndPassword": {
+                         "minPasswordLength": 12,
+                         "requireEmailVerification": true

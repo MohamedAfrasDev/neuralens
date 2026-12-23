@@ -1,0 +1,22 @@
+$ node tools/check-access.mjs   # local stack, two verified test users
+PASS  owner can save progress
+PASS  owner can update progress
+PASS  owner can save a comparison
+PASS  other user reads no progress
+PASS  other user reads no comparisons
+PASS  other user cannot update progress
+PASS  other user cannot delete a comparison
+PASS  other user cannot write as the owner
+PASS  other user cannot create progress for the owner
+PASS  owner still has the comparison
+PASS  anonymous cannot read progress
+PASS  anonymous cannot read comparisons
+PASS  anonymous cannot write
+PASS  database refuses a lab measurement
+PASS  database refuses an over-long name
+PASS  database stops at 20 comparisons
+All access checks passed
+exit=0
+
+$ aws amplifygen3 local db lint --level warning
+[]

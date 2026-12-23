@@ -1,0 +1,29 @@
+# Preview checks, 2026-12-23T07:54:55Z
+$ node preview.mjs <preview-url> <repo>
+public files identical to the repository: 86/86 (47.3 MB)
+GET / without credentials: 200, cache-control: s-maxage=31536000
+linked scripts and styles: 11
+
+$ aws amplifygen3 migration list --env preview --region ap-south-1
+Migrations for environment 'preview' of app 'neuralens': 1 applied, 0 pending
+  Latest migration run: SUCCEEDED (deployment 9cs9owdxaj)
+
+  MIGRATION                                               STATUS   APPLIED AT                  DEPLOYMENT
+  20261223074459_learning_progress_and_saved_comparisons  applied  2026-12-23 13:23 UTC+05:30  9cs9owdxaj
+
+$ aws amplifygen3 db lint --env preview --region ap-south-1
+Warning: plpgsql_check extension not installed; skipping plpgsql function checks (catalog and security checks still run)
+(0 rows)
+
+# Anonymous requests to the preview backend (publishable key only)
+GET /rest/learning_progress -> 401
+GET /rest/saved_comparisons -> 401
+POST /rest/saved_comparisons -> 401
+GET /health -> 200
+preflight from https://preview-yvw3--neuralens-ys3ra4.amplify.app -> allow-origin: https://preview-yvw3--neuralens-ys3ra4.amplify.app
+preflight from https://example.org -> allow-origin: 
+
+# Compressed download sizes (bytes)
+page, scripts, styles (15 files): 746454
+brain model, region list, Draco decoder: 4024663
+cross-section data, only when used: 5203505
