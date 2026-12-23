@@ -5,21 +5,22 @@ import { duration } from '@/lib/compare';
 import { segments } from '@/lib/graph';
 import { chapters } from '@/lib/plain';
 import type { Scenario, Task } from '@/lib/scenarios';
+import { Icon, type IconName } from './icons';
 
 export type Activity = 'focus' | 'return' | 'phone' | 'message' | 'break' | 'evening' | 'sleep' | 'test' | 'done' | 'free';
 
 /** Activity colours are pale fills with an icon; the two paths keep their own strong colours. */
-export const ACTIVITY: Record<Activity, { label: string; icon: string; colour: string }> = {
-  focus: { label: 'Studying or working', icon: '📘', colour: 'bg-[#d5e6da]' },
-  return: { label: 'Returning to work', icon: '↩️', colour: 'bg-[#e8efc9]' },
-  phone: { label: 'On the phone', icon: '📱', colour: 'bg-[#f2cdb8]' },
-  message: { label: 'Messages', icon: '💬', colour: 'bg-[#f5e2ad]' },
-  break: { label: 'Planned break', icon: '☕', colour: 'bg-[#dcd3ee]' },
-  evening: { label: 'Evening', icon: '🌙', colour: 'bg-[#e4e0d6]' },
-  sleep: { label: 'Sleep', icon: '🛏️', colour: 'bg-[#d5d9e8]' },
-  test: { label: 'Attention task', icon: '🎯', colour: 'bg-[#f0d6e4]' },
-  done: { label: 'Completed', icon: '✓', colour: 'bg-panel border border-anatomy/25' },
-  free: { label: 'Unallocated', icon: '◌', colour: 'bg-[repeating-linear-gradient(45deg,#e8e5df_0_4px,#fff_4px_8px)]' },
+export const ACTIVITY: Record<Activity, { label: string; icon: IconName; colour: string }> = {
+  focus: { label: 'Studying or working', icon: 'book', colour: 'bg-[#d5e6da]' },
+  return: { label: 'Returning to work', icon: 'return', colour: 'bg-[#e8efc9]' },
+  phone: { label: 'On the phone', icon: 'phone', colour: 'bg-[#f2cdb8]' },
+  message: { label: 'Messages', icon: 'message', colour: 'bg-[#f5e2ad]' },
+  break: { label: 'Planned break', icon: 'cup', colour: 'bg-[#dcd3ee]' },
+  evening: { label: 'Evening', icon: 'moon', colour: 'bg-[#e4e0d6]' },
+  sleep: { label: 'Sleep', icon: 'bed', colour: 'bg-[#d5d9e8]' },
+  test: { label: 'Attention task', icon: 'target', colour: 'bg-[#f0d6e4]' },
+  done: { label: 'Completed', icon: 'check', colour: 'bg-panel border border-anatomy/25' },
+  free: { label: 'Unallocated', icon: 'blank', colour: 'bg-[repeating-linear-gradient(45deg,#e8e5df_0_4px,#fff_4px_8px)]' },
 };
 
 export const activityOf = (task: Task, chapter: string): Activity =>
@@ -58,7 +59,7 @@ export function Tracks({ scenario, paths, position, max, after, onSeek }: Props)
       <div className="grid grid-cols-[1.75rem_1fr] items-center gap-x-2 gap-y-1">
         {rows.map(({ side, blocks }) => (
           <div key={side} className="contents">
-            <span className={`grid size-7 place-items-center rounded-full text-[13px] font-semibold text-white ${side === 'a' ? 'bg-[#8a5a0a]' : 'bg-[#11687f]'}`}>{side.toUpperCase()}</span>
+            <span className={`grid size-7 place-items-center font-serif text-[15px] italic text-white ${side === 'a' ? 'bg-[#8c3f1f]' : 'bg-[#1d4b57]'}`}>{side.toUpperCase()}</span>
             <ol className="relative h-11" aria-label={`Events in path ${side.toUpperCase()}`}>
               {blocks.map((b) => {
                 const now = position >= b.start && (position < b.end || (position >= max && b.end === max));
@@ -72,7 +73,7 @@ export function Tracks({ scenario, paths, position, max, after, onSeek }: Props)
                       title={about}
                       className={`size-full overflow-hidden text-ellipsis whitespace-nowrap rounded px-1 text-left text-[12px] text-anatomy ${ACTIVITY[b.activity].colour} ${now ? 'font-semibold outline-2 -outline-offset-2 outline-anatomy' : ''}`}
                     >
-                      <span aria-hidden>{ACTIVITY[b.activity].icon}</span>
+                      <Icon name={ACTIVITY[b.activity].icon} />
                       {(b.end - b.start) / max > 0.13 && ` ${b.title}`}
                     </button>
                   </li>
@@ -94,7 +95,9 @@ export function Tracks({ scenario, paths, position, max, after, onSeek }: Props)
       <ul aria-label="What the colours mean" className="mt-1.5 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[12px]">
         {[...used].map((id) => (
           <li key={id} className="flex items-center gap-1">
-            <span aria-hidden className={`grid size-5 place-items-center rounded text-[11px] ${ACTIVITY[id].colour}`}>{ACTIVITY[id].icon}</span>
+            <span aria-hidden className={`grid size-5 place-items-center rounded ${ACTIVITY[id].colour}`}>
+              <Icon name={ACTIVITY[id].icon} />
+            </span>
             {ACTIVITY[id].label}
           </li>
         ))}

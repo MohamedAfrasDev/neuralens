@@ -17,12 +17,12 @@ export function CameraBar() {
   const engine = useLab((s) => s.engine);
   const look = (direction: ViewDirection) =>
     window.dispatchEvent(new CustomEvent('brain:look', { detail: viewPose(direction) }));
-  const button = 'shrink-0 rounded-full px-2 py-1.5 hover:bg-anatomy/10 xl:px-2.5';
-  const square = 'size-8 shrink-0 rounded-full text-base leading-none hover:bg-anatomy/10';
+  const button = 'shrink-0 px-2 py-1.5 hover:bg-anatomy/10 xl:px-2.5';
+  const square = 'size-8 shrink-0 text-base leading-none hover:bg-anatomy/10';
 
   return (
     <div data-enter className="rv-up order-first flex shrink-0 justify-center lg:pointer-events-none lg:absolute lg:bottom-4 lg:left-64 lg:right-76 xl:left-72 xl:right-84">
-      <div role="toolbar" aria-label="Camera" className="glass flex max-w-full flex-wrap items-center justify-center !rounded-3xl p-1 lg:flex-nowrap lg:!rounded-full text-[11.5px] xl:text-[12.5px] lg:pointer-events-auto">
+      <div role="toolbar" aria-label="Camera" className="glass flex max-w-full flex-wrap items-center justify-center p-1 lg:flex-nowrap text-[11.5px] xl:text-[12.5px] lg:pointer-events-auto">
         <button className={square} aria-label="Zoom out" title="Zoom out" onClick={() => engine?.dolly(1.2)}>
           −
         </button>

@@ -1,4 +1,4 @@
-# NeuraLens · Neuro.
+# NeuraLens
 
 A scroll story that turns into an interactive neuroscience lab, with one 3D brain throughout. Educational only,
 not for clinical use.

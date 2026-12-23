@@ -1,3 +1,15 @@
+# Visual restyle
+
+Direction: a printed anatomy monograph. Warm paper on a stone wall, hairline rules, square corners, serif running heads, Schibsted Grotesk for text, burnt sienna and petrol as the only pigments.
+
+- Removed: blur and glass panels, pill shapes, boxed cards, side stripes, spaced uppercase labels, emoji, arrows on buttons and the pulsing scroll cue.
+- Added: `components/icons.tsx`, a small set of line icons.
+- The highlight and atlas colours are muted, and Research now shows the plain anatomical brain.
+- Screenshots: `screenshots/round4-*.jpg`, at 1366x768 and 390x844.
+- Checked: 75 unit tests, type check, lint and build pass; no horizontal overflow and no axe violations on the screens captured, except target size on the phone-width Compare timeline, where short events are 8 to 14 px wide. Back, Next and the time slider reach the same steps.
+
+---
+
 # Plain-language and accessibility round
 
 Goal: a story simple enough to aim at a six-year-old, with the science one switch away. That is a design target. **No child or other user has tried it**, and nothing here shows it is suitable or validated for children.

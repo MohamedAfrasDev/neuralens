@@ -2,6 +2,7 @@
 
 /** Speaks educational text with the browser's own voice, only when asked. */
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { Icon } from './icons';
 
 const supported = () => 'speechSynthesis' in window;
 const never = () => () => {};
@@ -35,7 +36,7 @@ export function ReadAloud({ text }: { text: string }) {
     <div className="flex gap-1.5" role="group" aria-label="Read aloud">
       {state === 'idle' ? (
         <button className="chip" onClick={speak}>
-          <span aria-hidden>🔈</span> Read aloud
+          <Icon name="speaker" /> Read aloud
         </button>
       ) : (
         <>
@@ -47,7 +48,7 @@ export function ReadAloud({ text }: { text: string }) {
               setState(state === 'paused' ? 'speaking' : 'paused');
             }}
           >
-            {state === 'paused' ? '▶ Resume' : '❚❚ Pause'}
+            <Icon name={state === 'paused' ? 'play' : 'pause'} /> {state === 'paused' ? 'Resume' : 'Pause'}
           </button>
           <button
             className="chip"
@@ -56,7 +57,7 @@ export function ReadAloud({ text }: { text: string }) {
               setState('idle');
             }}
           >
-            ■ Stop
+            <Icon name="stop" /> Stop
           </button>
         </>
       )}

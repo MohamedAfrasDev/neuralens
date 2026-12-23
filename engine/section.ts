@@ -77,7 +77,7 @@ export function baseColor(id: string, parcels: string[]): number {
   if (parcel >= 0) {
     // Same hue for the same parcel on both sides.
     const hue = ((parcel % (parcels.length / 2)) * PARCEL_HUE_STEP) % 1;
-    return new THREE.Color().setHSL(hue, 0.36, 0.6, THREE.LinearSRGBColorSpace).getHex(THREE.LinearSRGBColorSpace);
+    return new THREE.Color().setHSL(hue, 0.22, 0.58, THREE.LinearSRGBColorSpace).getHex(THREE.LinearSRGBColorSpace);
   }
   return STRUCTURE_COLORS[id.replace(/^sub_(left_|right_)?/, '')] ?? 0xaaaaaa;
 }

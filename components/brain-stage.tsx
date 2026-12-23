@@ -118,7 +118,7 @@ export default function BrainStage() {
     }
     if (module === 'scenarios' && mode === 'compare') return base;
     if (experimenting) return labBrain ? { ...base, cortexOpacity: 0.15, highlightIds: labBrain.primary, supportIds: labBrain.supporting } : base;
-    return module === 'research' ? { ...base, surfaceStyle: 'atlas' } : base;
+    return base;
   }, [lab, module, view, node, labBrain, understanding, experimenting, mode, cortex, inspectId, activeLink]);
 
   const science = useLab((s) => s.science);
@@ -406,7 +406,7 @@ export default function BrainStage() {
     <>
       <div
         ref={host}
-        className={`fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#d3d8e1_0%,#a3acbe_82%)] ${
+        className={`fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#e4e2dc_0%,#c6c3bb_88%)] ${
           lab ? '' : 'pointer-events-none'
         }`}
       />
@@ -420,9 +420,9 @@ export default function BrainStage() {
             }}
             className="absolute left-0 top-0 opacity-0 transition-opacity"
           >
-            <span className="absolute -left-1 -top-1 size-2 rounded-full bg-[#c07f18] shadow-[0_0_14px_#c07f18]" />
-            <span className="absolute left-0 top-0 h-px w-7 origin-left bg-select/70" />
-            <span className="glass absolute left-7 -top-3 whitespace-nowrap !rounded-full px-3 py-1 text-[11.5px]">
+            <span className="absolute -left-[3px] -top-[3px] size-1.5 rounded-full bg-anatomy" />
+            <span className="absolute left-0 top-0 h-px w-7 origin-left bg-anatomy/60" />
+            <span className="glass absolute left-7 -top-3.5 whitespace-nowrap px-2.5 py-0.5 font-serif text-[14px] italic">
               {id}
             </span>
           </div>

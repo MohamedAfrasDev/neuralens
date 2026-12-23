@@ -96,8 +96,8 @@ const VIEW_DIRECTIONS: Record<ViewDirection, [number, number, number]> = {
 
 const IVORY = new THREE.Color(0xe7decc);
 const IVORY_DEEP = new THREE.Color(0xd6c3a4);
-const SELECTED = new THREE.Color(0xd68a1f);
-const HOVER = new THREE.Color(0x2e9bb8);
+const SELECTED = new THREE.Color(0x9a4a30);
+const HOVER = new THREE.Color(0x3d7d8a);
 /** Faded context. Ivory at low opacity would vanish into the light page. */
 const GHOST = new THREE.Color(0x34425c);
 
@@ -122,13 +122,13 @@ export interface CompareSpec {
 
 const SIDES: Side[] = ['a', 'b'];
 /** Amber and teal tell the two routines apart. Neither means healthy or damaged. */
-const SIDE_COLOR: Record<Side, THREE.Color> = { a: new THREE.Color(0xd68a1f), b: new THREE.Color(0x17879f) };
+const SIDE_COLOR: Record<Side, THREE.Color> = { a: new THREE.Color(0x9a4a30), b: new THREE.Color(0x2b6d7a) };
 /** A third colour, so a picked region is not mistaken for either routine. */
 const PICKED = new THREE.Color(0x6a4c93);
 /** The comparison slots are small, so each brain is drawn a little closer. */
 const COMPARE_RANGE = 0.84;
 /** Muted amber for regions that play a supporting part. */
-const SUPPORT = new THREE.Color(0xdcbb8b);
+const SUPPORT = new THREE.Color(0xc59c86);
 
 interface SidePose {
   direction: THREE.Vector3;
@@ -273,7 +273,7 @@ export class BrainEngine {
 
     this.planeOutline = new THREE.LineLoop(
       new THREE.BufferGeometry(),
-      new THREE.LineBasicMaterial({ color: 0x11687f, transparent: true, opacity: 0.35 }),
+      new THREE.LineBasicMaterial({ color: 0x1d4b57, transparent: true, opacity: 0.35 }),
     );
     this.planeOutline.visible = false;
     this.planeOutline.renderOrder = 3;

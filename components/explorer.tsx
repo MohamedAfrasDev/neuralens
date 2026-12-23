@@ -243,7 +243,7 @@ function Details({ ids, about }: { ids: string[]; about?: string }) {
           <h4 className={heading}>Parts and what they do</h4>
           <ul className="space-y-3">
             {labels.map((label) => (
-              <li key={label} className="border-l-2 border-select pl-3">
+              <li key={label} className="border-t border-anatomy/15 pt-2">
                 <button className="text-left font-medium hover:text-accent" onClick={() => chooseRegion(ids.find((id) => labelOf(id) === label)!)}>
                   {describeRegion(label).name}
                 </button>

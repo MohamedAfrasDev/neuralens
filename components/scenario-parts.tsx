@@ -16,13 +16,13 @@ export function ModeTabs() {
   const mode = useLab((s) => s.mode);
   const set = useLab((s) => s.set);
   return (
-    <div className="flex gap-1 rounded-full bg-anatomy/5 p-1" role="group" aria-label="Scenario mode">
+    <div className="flex border-b border-anatomy/15" role="group" aria-label="Scenario mode">
       {MODES.map(([id, label]) => (
         <button
           key={id}
           aria-pressed={mode === id}
           onClick={() => set({ mode: id, inspectId: null, activeLink: null, timeline: stopPlayback() })}
-          className={`min-h-11 flex-1 rounded-full px-3 text-[13px] ${mode === id ? 'bg-anatomy text-ink' : 'text-mute hover:text-anatomy'}`}
+          className={`-mb-px min-h-11 flex-1 border-b-2 px-3 font-serif text-[17px] ${mode === id ? 'border-anatomy text-anatomy' : 'border-transparent text-mute hover:text-anatomy'}`}
         >
           {label}
         </button>
@@ -59,7 +59,7 @@ export function ClaimNote({ id, hideText = false }: { id: string; hideText?: boo
           {EVIDENCE_LABEL[claim.type]} · {s.authors.split(/[,&]/)[0].trim()} {s.year}
         </span>
       </summary>
-      <div className="mt-1.5 rounded-lg border border-accent/25 bg-panel p-2.5">
+      <div className="mt-1.5 border-t border-anatomy/15 pt-2">
         <p className="font-serif text-[13.5px] leading-snug">{s.title}</p>
         <p className="mt-0.5 text-[11px] text-mute">
           {s.authors} · {s.year} · {s.journal}

@@ -1,13 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* A printed anatomy monograph: paper, ink, hairlines, and two pigments. */
 @theme {
-  --color-ink: #f3f1ec;
-  --color-panel: #ffffff;
-  --color-anatomy: #1c2330;
-  --color-accent: #11687f;
-  --color-select: #8a5a0a;
-  --color-mute: #475061;
+  --color-ink: #f4f2ed;
+  --color-panel: #fbfaf7;
+  --color-anatomy: #17191d;
+  --color-accent: #1d4b57;
+  --color-select: #8c3f1f;
+  --color-mute: #4c4b46;
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 3px;
+  --radius-3xl: 3px;
 }
 
 @theme inline {
@@ -15,7 +23,7 @@
   --color-popover: var(--color-panel);
   --color-popover-foreground: var(--color-anatomy);
   --color-muted-foreground: var(--color-mute);
-  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, serif;
 }
 
@@ -36,6 +44,20 @@ button:not(:disabled) {
 
 nav[aria-label="Main"] button {
   min-height: 44px;
+}
+
+nav[aria-label="Main"] button[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: rgb(140 63 31 / 0.18);
 }
 
 summary {
@@ -60,36 +82,35 @@ input[type="checkbox"] {
 
 @layer components {
   .glass {
-    border: 1px solid rgb(28 35 48 / 0.1);
-    border-radius: 14px;
-    background: rgb(255 255 255 / 0.84);
-    box-shadow: 0 10px 34px rgb(28 35 48 / 0.08);
-    backdrop-filter: blur(14px);
+    border: 1px solid rgb(23 25 29 / 0.14);
+    border-radius: 2px;
+    background: rgb(251 250 247 / 0.97);
   }
+  /* A running head, as in a book. */
   .eyebrow {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-style: italic;
     color: var(--color-mute);
   }
   .chip {
     min-height: 44px;
-    border: 1px solid rgb(28 35 48 / 0.16);
-    border-radius: 8px;
-    padding: 5px 10px;
-    font-size: 12.5px;
-    transition: background-color 0.2s, border-color 0.2s;
+    border: 1px solid rgb(23 25 29 / 0.2);
+    border-radius: 2px;
+    padding: 5px 12px;
+    font-size: 13px;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
   }
   .chip:hover:not(:disabled) {
-    background: rgb(28 35 48 / 0.06);
+    border-color: var(--color-anatomy);
   }
   .chip[aria-pressed="true"] {
-    border-color: var(--color-accent);
-    background: rgb(17 104 127 / 0.12);
+    border-color: var(--color-anatomy);
+    background: var(--color-anatomy);
+    color: var(--color-ink);
   }
   .chip:disabled {
-    opacity: 0.45;
+    opacity: 0.4;
   }
   .scroll-thin {
     scrollbar-width: thin;

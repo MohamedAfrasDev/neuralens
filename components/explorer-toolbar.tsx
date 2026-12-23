@@ -6,6 +6,7 @@ import { viewPose, type ViewDirection } from '@/engine/BrainEngine';
 import { DEFAULT_STATE, PRESETS, clipPlane, type ClipAxis, type ClipState, type PresetName, type Quality, type TransparencyMode } from '@/engine/state';
 import { useLab } from '@/lib/store';
 import { Diagnostics } from './diagnostics';
+import { Icon } from './icons';
 
 const AXES: (ClipAxis | null)[] = [null, 'sagittal', 'coronal', 'axial'];
 const CLIP_ENDS: Record<ClipAxis, [string, string]> = {
@@ -40,7 +41,7 @@ export function ExplorerToolbar() {
     <div
       role="toolbar"
       aria-label="Visualization controls"
-      className="glass pointer-events-auto fixed right-2 top-[3.6rem] z-30 flex max-w-[calc(100vw-1rem)] gap-0.5 !rounded-full p-1 text-[11.5px] lg:right-4 lg:top-3 xl:text-[12.5px]"
+      className="glass pointer-events-auto fixed right-2 top-[3.6rem] z-30 flex max-w-[calc(100vw-1rem)] gap-0.5 p-1 text-[11.5px] lg:right-4 lg:top-3 xl:text-[12.5px]"
     >
       <Menu title="Visualization">
         <div className="grid grid-cols-3 gap-1.5">
@@ -143,18 +144,16 @@ export function ExplorerToolbar() {
 function Menu({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Popover>
-      <PopoverTrigger className="group flex items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-1.5 hover:bg-anatomy/10 data-[state=open]:bg-anatomy data-[state=open]:text-ink sm:px-2.5">
+      <PopoverTrigger className="group flex items-center gap-1 whitespace-nowrap px-1.5 py-1.5 hover:bg-anatomy/10 data-[state=open]:bg-anatomy data-[state=open]:text-ink sm:px-2.5">
         {title}
-        <span aria-hidden className="transition-transform group-data-[state=open]:rotate-180">
-          ▾
-        </span>
+        <Icon name="chevron" className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
       </PopoverTrigger>
       <PopoverContent
         align="end"
         sideOffset={10}
         collisionPadding={8}
         aria-label={title}
-        className="scroll-thin max-h-(--radix-popover-content-available-height) overflow-y-auto rounded-2xl shadow-xl"
+        className="scroll-thin max-h-(--radix-popover-content-available-height) overflow-y-auto"
       >
         {children}
       </PopoverContent>

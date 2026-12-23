@@ -111,12 +111,12 @@ export function Experience() {
 
       <BrainStage />
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between gap-3 px-4 max-sm:gap-1 max-sm:px-2 md:px-8">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between gap-3 px-4 max-sm:gap-1 max-sm:px-1.5 md:px-8">
         <button
           className={`pointer-events-auto font-serif text-2xl italic tracking-tight ${lab ? 'max-sm:sr-only' : ''}`}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
-          Neuro.
+          NeuraLens.
         </button>
         <nav aria-label="Main" className="pointer-events-auto flex min-w-0 gap-0.5 max-sm:gap-0 overflow-x-auto text-[12px] [scrollbar-width:none] md:gap-1 md:text-[13px]">
           {MODULES.map(([id, label]) => (
@@ -124,8 +124,8 @@ export function Experience() {
               key={id}
               onClick={() => (lab ? useLab.getState().set({ module: id }) : enter(id))}
               aria-current={lab && current === id ? 'page' : undefined}
-              className={`rounded-full px-2 py-1.5 transition-colors max-sm:px-[3px] max-sm:text-[11px] md:px-3 hover:text-anatomy ${
-                lab && current === id ? 'bg-anatomy/10 text-anatomy' : 'text-mute'
+              className={`px-2 py-1.5 transition-colors max-sm:px-[3px] max-sm:text-[11px] md:px-3 hover:text-anatomy ${
+                lab && current === id ? 'font-medium text-anatomy' : 'text-mute'
               } ${!lab && (id === 'experiments' || id === 'journal') ? 'max-md:hidden' : ''}`}
             >
               {!lab && id === 'explorer' ? 'Explore' : label}
@@ -137,16 +137,17 @@ export function Experience() {
             role="switch"
             aria-checked={science}
             onClick={() => useLab.getState().set({ science: !science })}
-            className="pointer-events-auto flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-anatomy/20 bg-panel/80 px-3 text-[13px] max-sm:gap-1 max-sm:px-2"
+            className="pointer-events-auto flex min-h-11 shrink-0 items-center gap-2 border border-anatomy/20 bg-panel px-3 text-[13px] max-sm:gap-1 max-sm:px-2"
           >
-            <span aria-hidden>🔬</span>
-            <span className="max-sm:sr-only">Science mode</span>
-            <span className={`rounded-full px-1.5 text-[11px] ${science ? 'bg-accent text-white' : 'bg-anatomy/10'}`}>{science ? 'On' : 'Off'}</span>
+            <span>
+              Science<span className="max-sm:sr-only"> mode</span>
+            </span>
+            <span className={`font-serif italic ${science ? 'text-accent' : 'text-mute'}`}>{science ? 'on' : 'off'}</span>
           </button>
         )}
         <button
           onClick={() => enter('explorer')}
-          className={`pointer-events-auto whitespace-nowrap rounded-full bg-anatomy px-4 py-2 text-[13px] font-medium text-ink transition-opacity max-sm:hidden ${
+          className={`pointer-events-auto whitespace-nowrap bg-anatomy px-4 py-2 text-[13px] font-medium text-ink transition-opacity max-sm:hidden ${
             lab ? (current === 'explorer' ? 'invisible' : 'hidden') : ''
           }`}
         >
@@ -165,7 +166,7 @@ export function Experience() {
           Explore the neuroscience behind your everyday thoughts, habits and decisions.
         </p>
       </section>
-      <p data-cue className="eyebrow pointer-events-none fixed inset-x-0 bottom-5 z-10 text-center motion-safe:animate-pulse">
+      <p data-cue className="eyebrow pointer-events-none fixed inset-x-0 bottom-5 z-10 text-center">
         {error ? '' : ready ? 'Scroll to explore' : `${status}…`}
       </p>
 
@@ -176,7 +177,7 @@ export function Experience() {
         <div
           key={n}
           data-line={n}
-          className="pointer-events-none invisible fixed inset-x-0 bottom-[9vh] z-10 px-6 text-center [text-shadow:0_2px_24px_#f3f1ec]"
+          className="pointer-events-none invisible fixed inset-x-0 bottom-[9vh] z-10 px-6 text-center [text-shadow:0_2px_24px_#f4f2ed]"
         >
           <p className="font-serif text-[clamp(1.8rem,3.6vw,3.2rem)] font-light">{title}</p>
           <p className="mt-2 text-sm text-mute">{text}</p>

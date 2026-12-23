@@ -87,7 +87,7 @@ export function JournalView() {
           Observation (optional)
           <textarea rows={2} maxLength={500} value={draft.note ?? ''} onChange={(e) => setDraft({ ...draft, note: e.target.value })} className="mt-1 w-full rounded-md border border-anatomy/15 px-2 py-1" />
         </label>
-        <button type="submit" className="w-full rounded-full bg-anatomy py-2 text-[13px] font-medium text-ink">
+        <button type="submit" className="w-full bg-anatomy py-2 text-[13px] font-medium text-ink">
           Save day
         </button>
       </form>

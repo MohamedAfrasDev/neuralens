@@ -6,7 +6,7 @@ import { validity, type Block, type Record_, type Trial } from '@/lib/trials';
 
 const BLANK_MS = 450;
 const FEEDBACK_MS = 700;
-const primary = 'mt-3 w-full rounded-full bg-anatomy py-2.5 text-[13px] font-medium text-ink';
+const primary = 'mt-3 w-full bg-anatomy py-2.5 text-[13px] font-medium text-ink hover:bg-accent';
 const panel = 'grid h-52 w-full select-none place-items-center rounded-xl border border-anatomy/10 bg-ink/70 px-4 text-center';
 
 type Phase = 'intro' | 'sum' | 'blank' | 'stimulus' | 'feedback' | 'paused';

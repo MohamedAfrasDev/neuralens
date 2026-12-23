@@ -76,12 +76,12 @@ function TrialPlot({ trials }: { trials: NonNullable<Outcome['trials']> }) {
   const timed = trials.filter((t) => t.ms !== null && !t.excluded);
   if (!timed.length) return null;
   const top = Math.max(...timed.map((t) => t.ms!));
-  const colour = (condition: string) => (condition === 'Switch' || condition === 'Conflicting' || condition === 'After interruption' ? '#8a5a0a' : '#11687f');
+  const colour = (condition: string) => (condition === 'Switch' || condition === 'Conflicting' || condition === 'After interruption' ? '#8c3f1f' : '#1d4b57');
   return (
     <div>
       <h4 className={heading}>Trial by trial</h4>
       <svg viewBox="0 0 320 90" className="w-full" role="img" aria-label={`${timed.length} response times, the slowest ${top} milliseconds. The table below lists them.`}>
-        <line x1="0" x2="320" y1="84" y2="84" stroke="#1c2330" strokeOpacity="0.2" />
+        <line x1="0" x2="320" y1="84" y2="84" stroke="#17191d" strokeOpacity="0.2" />
         {trials.map((t, i) => {
           if (t.ms === null || t.excluded) return null;
           const x = 5 + (i / Math.max(1, trials.length - 1)) * 310;
@@ -96,7 +96,7 @@ function TrialPlot({ trials }: { trials: NonNullable<Outcome['trials']> }) {
             </path>
           );
         })}
-        <text x="0" y="8" fontSize="8" fill="#475061">{`${top} ms`}</text>
+        <text x="0" y="8" fontSize="8" fill="#4c4b46">{`${top} ms`}</text>
       </svg>
       <p className="text-[11px] text-mute">Dots are correct answers (amber: switch or harder condition; teal: others). Red crosses are errors.</p>
     </div>
@@ -112,22 +112,22 @@ export function Results({ outcome, restart, next, save }: { outcome: Outcome; re
   return (
     <div role="status">
       <h4 className={heading}>Measured in this attempt</h4>
-      <div className="rounded-xl border border-accent/30 bg-panel p-4 text-center">
+      <div className="border-y border-anatomy/25 py-4 text-center">
         <p className="text-[12px] text-mute">{outcome.stats[0][0]}</p>
         <p className="font-serif text-4xl tabular-nums">{outcome.stats[0][1]}</p>
       </div>
       <p className={`mt-3 ${body}`}>{outcome.summary}</p>
       {outcome.cautions?.map((c) => (
-        <p key={c} className="mt-1.5 rounded-lg border border-select/30 bg-select/10 px-3 py-2 text-[12px] leading-relaxed">
+        <p key={c} className="mt-1.5 border-t border-select/50 pt-2 text-select text-[12px] leading-relaxed">
           {c}
         </p>
       ))}
       <button className={primary} onClick={next}>
-        Explore the brain behind this task →
+        Explore the brain behind this task
       </button>
       <dl className="mt-3 grid grid-cols-2 gap-1.5">
         {outcome.stats.slice(1).map(([label, value]) => (
-          <div key={label} className="rounded-xl border border-anatomy/10 bg-ink/70 p-3">
+          <div key={label} className="border-t border-anatomy/15 pt-2">
             <dt className="text-[11.5px] text-mute">{label}</dt>
             <dd className="font-serif text-2xl tabular-nums">{value}</dd>
           </div>
@@ -227,7 +227,7 @@ export function Results({ outcome, restart, next, save }: { outcome: Outcome; re
         {outcome.note} Times are estimated from the frame the browser prepared, not the moment your screen lit, and your screen and input device. Compare only your own runs on the same machine; these are not clinical norms.
       </p>
       <button
-        className="chip mt-3 w-full !rounded-full"
+        className="chip mt-3 w-full"
         disabled={saved}
         onClick={() => {
           save();
@@ -237,7 +237,7 @@ export function Results({ outcome, restart, next, save }: { outcome: Outcome; re
         {saved ? 'Saved to your journal' : 'Save to my journal (this browser only)'}
       </button>
       <div className="flex gap-2">
-        <button className="chip mt-3 !rounded-full px-4" onClick={restart}>
+        <button className="chip mt-3 px-4" onClick={restart}>
           Try again
         </button>
       </div>

@@ -12,7 +12,7 @@ interface TaskProps {
 }
 
 const big = 'grid h-52 w-full select-none place-items-center rounded-xl border border-anatomy/10 bg-ink/70 text-center';
-export const primary = 'mt-3 w-full rounded-full bg-anatomy py-2.5 text-[13px] font-medium text-ink';
+export const primary = 'mt-3 w-full bg-anatomy py-2.5 text-[13px] font-medium text-ink hover:bg-accent';
 const ms = (value: number | null) => (value === null ? '–' : `${Math.round(value)} ms`);
 
 /** Calls `handler` for the listed keys while mounted. */
@@ -223,7 +223,7 @@ function Memory({ onDone }: TaskProps) {
             aria-label={`Square ${i + 1}${lit === i ? ', lit' : ''}`}
             onClick={() => tap(i)}
             className={`aspect-square rounded-lg border border-anatomy/10 transition-colors active:bg-accent/60 ${
-              lit === i ? 'bg-select shadow-[0_0_24px_#c07f18]' : 'bg-ink/70'
+              lit === i ? 'bg-select shadow-[0_0_24px_#8c3f1f]' : 'bg-ink/70'
             }`}
           />
         ))}

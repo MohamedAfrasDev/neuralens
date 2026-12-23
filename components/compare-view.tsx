@@ -21,13 +21,14 @@ import { CumulativeChart } from './cumulative-chart';
 import { SceneCard } from './scene-card';
 import { Tracks } from './tracks';
 import { ClaimNote, ModeTabs, pickScenario } from './scenario-parts';
+import { Icon } from './icons';
 
 const SIDES: PatternId[] = ['a', 'b'];
-const DOT: Record<PatternId, string> = { a: 'bg-[#8a5a0a]', b: 'bg-[#11687f]' };
+const DOT: Record<PatternId, string> = { a: 'bg-[#8c3f1f]', b: 'bg-[#1d4b57]' };
 const SEGMENT: Record<Segment['id'], string> = {
   sleep: 'bg-[#8d97b0]',
   study: 'bg-[#4f7d5c]',
-  scroll: 'bg-[#b35c2e]',
+  scroll: 'bg-[#8c3f1f]',
   other: 'bg-[#b7ac98]',
   free: 'bg-[repeating-linear-gradient(45deg,#e8e5df_0_4px,#fff_4px_8px)]',
 };
@@ -200,7 +201,7 @@ export function CompareView() {
             ))}
           </div>
           <details className="relative ml-auto text-[12px]">
-            <summary className="chip cursor-pointer list-none">Settings ▾</summary>
+            <summary className="chip cursor-pointer list-none">Settings <Icon name="chevron" /></summary>
             <div className="glass absolute right-0 z-10 mt-1 w-72 space-y-2 !bg-panel p-3">
               {session && (
                 <label className="flex items-center gap-2">
@@ -248,7 +249,7 @@ export function CompareView() {
                     {error && <p className="px-4 text-center text-[14px]">Would be lit: {at.node.primary.map((id) => AREAS[id].tag).join(', ')}.</p>}
                   </div>
                   <p className={`${card} px-3 py-1.5 text-center text-[13px]`} aria-live="polite">
-                    {at.over ? <strong>✓ Session completed</strong> : plainStep(scenarioId, at.node.id).headline}
+                    {at.over ? <strong>Session completed</strong> : plainStep(scenarioId, at.node.id).headline}
                   </p>
                 </section>
               );
@@ -285,7 +286,7 @@ export function CompareView() {
                   <div className="mt-1 flex flex-wrap justify-center gap-1" role="group" aria-label="Brain system">
                     {(Object.keys(SYSTEMS) as SystemId[]).map((id) => (
                       <button key={id} className="chip" aria-pressed={system === id} onClick={() => set({ system: system === id ? null : id })}>
-                        <span aria-hidden>{SYSTEMS[id].icon}</span> {SYSTEMS[id].label}
+                        {SYSTEMS[id].label}
                       </button>
                     ))}
                   </div>
@@ -332,8 +333,8 @@ export function CompareView() {
             </>
           )}
           <div className="mt-1.5 flex flex-wrap items-center justify-center gap-2">
-            <button className="size-11 rounded-full bg-anatomy text-ink" aria-label={timeline.playing ? 'Pause' : 'Play'} onClick={() => move({ playing: !timeline.playing, position: position >= max ? 0 : position })}>
-              {timeline.playing ? '❚❚' : '▶'}
+            <button className="grid size-11 place-items-center bg-anatomy text-ink" aria-label={timeline.playing ? 'Pause' : 'Play'} onClick={() => move({ playing: !timeline.playing, position: position >= max ? 0 : position })}>
+              <Icon name={timeline.playing ? 'pause' : 'play'} className="size-4" />
             </button>
             <button className="chip" onClick={() => move({ position: before(), playing: false })}>
               ‹ {session ? 'Back' : 'Day before'}
@@ -510,11 +511,11 @@ export function CompareView() {
           <div className="flex flex-wrap items-center gap-2">
             {scenario.experiment && (
               <button className="chip" onClick={() => set({ mode: 'experiment', inspectId: null })}>
-                Try the related experiment →
+                Try the related experiment
               </button>
             )}
             <button className="chip" onClick={() => set({ mode: 'understand', inspectId: null })}>
-              Walk a path yourself →
+              Walk a path yourself
             </button>
           </div>
           <details className="mt-2 text-[12px]">

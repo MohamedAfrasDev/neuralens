@@ -58,7 +58,7 @@ export function EvidenceLibrary() {
           </details>
         ))}
       </section>
-      <section data-enter className="mt-4 rounded-xl border border-select/30 p-4">
+      <section data-enter className="mt-4 border-y border-select/40 py-4">
         <h4 className="eyebrow !text-select">Limitations</h4>
         <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[13px] leading-relaxed">
           {LIMITATIONS.map((l) => (

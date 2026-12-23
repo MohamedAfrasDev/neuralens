@@ -154,7 +154,7 @@ export const SCENARIOS: Scenario[] = [
       b: { label: 'Waiting until a break', path: ['study', 'notify', 'defer', 'break', 'done'] },
     },
     experiment: 'switching',
-    experimentNote: 'Neuro does not measure doomscrolling. This task measures something narrower that moving between studying and a phone involves: how your responses on a simple task differ just after its rule changes.',
+    experimentNote: 'NeuraLens does not measure doomscrolling. This task measures something narrower that moving between studying and a phone involves: how your responses on a simple task differ just after its rule changes.',
     strategies: [
       { title: 'Turn off notifications you do not need', why: 'An alert can disrupt a task even if you never open it.', claim: 'notification' },
       { title: 'Choose times to check the news', why: 'A set time replaces cue-driven checking with a decision.', claim: 'habit' },

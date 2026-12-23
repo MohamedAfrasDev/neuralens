@@ -135,7 +135,7 @@ export function ExperimentPanel({ id }: { id: ExperimentId }) {
           <h4 className="mt-5 font-serif text-xl font-light">Try one thing</h4>
           <ul className={`mt-1 space-y-2 ${body}`}>
             {guide.apply.map((line) => (
-              <li key={line} className="border-l-2 border-accent/60 pl-3">
+              <li key={line} className="border-t border-anatomy/10 pt-2">
                 {line}
               </li>
             ))}
@@ -147,7 +147,7 @@ export function ExperimentPanel({ id }: { id: ExperimentId }) {
               set({ module: 'scenarios', mode: 'understand' });
             }}
           >
-            See it in the “{scenarioById(guide.scenario).name}” story →
+            See it in the “{scenarioById(guide.scenario).name}” story
           </button>
           <div className="mt-2 flex gap-2">
             <button className="chip flex-1" onClick={restart}>
@@ -208,7 +208,7 @@ function Brain({ guide, outcome, revealed, onReveal }: { guide: Guide; outcome?:
   return (
     <>
       {outcome && (
-        <p className="mt-4 flex items-baseline justify-between gap-2 rounded-xl border border-anatomy/10 bg-ink/70 px-3 py-2">
+        <p className="mt-4 flex items-baseline justify-between gap-2 border-y border-anatomy/15 py-2">
           <span className="text-[11.5px] text-mute">You measured · {outcome.stats[0][0]}</span>
           <span className="font-serif text-xl tabular-nums">{outcome.stats[0][1]}</span>
         </p>
@@ -222,7 +222,7 @@ function Brain({ guide, outcome, revealed, onReveal }: { guide: Guide; outcome?:
         {guide.regions.map((r, i) => (
           <li
             key={r.name}
-            className={`rounded-xl border p-3 transition-opacity duration-500 ${i === revealed ? 'border-select/50 bg-select/10' : 'border-anatomy/10'} ${i > revealed ? 'opacity-45' : ''}`}
+            className={`border-t py-2.5 transition-opacity duration-500 ${i === revealed ? 'border-select' : 'border-anatomy/15'} ${i > revealed ? 'opacity-45' : ''}`}
           >
             <button className="w-full text-left text-[13.5px] font-medium" aria-current={i === revealed ? 'step' : undefined} onClick={() => onReveal(i)}>
               {i + 1}. {r.name}
@@ -231,7 +231,7 @@ function Brain({ guide, outcome, revealed, onReveal }: { guide: Guide; outcome?:
               <>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-mute">{r.role}</p>
                 {r.relations?.map((id) => (
-                  <p key={id} className="mt-1 border-l-2 border-accent/60 pl-2 text-[12px] leading-relaxed">
+                  <p key={id} className="mt-1 text-[12px] leading-relaxed">
                     <span className="font-medium">{RELATIONS[id].label}.</span> {RELATIONS[id].meaning}{' '}
                     <span className="text-mute">A conceptual relationship, not a traced pathway.</span>
                   </p>

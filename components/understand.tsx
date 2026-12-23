@@ -16,6 +16,7 @@ import { useLab } from '@/lib/store';
 import { ReadAloud } from './read-aloud';
 import { SceneCard } from './scene-card';
 import { ClaimNote, ModeTabs, ScenarioPicker } from './scenario-parts';
+import { Icon } from './icons';
 
 const STEP_SECONDS = 8;
 const CORTEX = 0.14;
@@ -74,7 +75,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
   const areas = [...node.primary.map((id) => [id, true] as const), ...node.supporting.map((id) => [id, false] as const)];
   const spoken = `${step.headline}. ${step.simple} ${node.primary.map((id) => AREAS[id].role).join(' ')}`;
   const stat = (value: string, label: string) => (
-    <div className="rounded-xl border border-anatomy/10 bg-panel px-3 py-2">
+    <div className="border-t border-anatomy/15 pt-1.5">
       <dd className="font-serif text-2xl tabular-nums leading-tight">{value}</dd>
       <dt className="text-[12px] text-mute">{label}</dt>
     </div>
@@ -126,7 +127,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
         <div className="border-t border-anatomy/10 p-3">
           {ended ? (
             <div className="space-y-1.5">
-              <button className="min-h-12 w-full rounded-full bg-anatomy px-5 text-[15px] font-medium text-ink hover:bg-accent" onClick={compare}>
+              <button className="min-h-12 w-full bg-anatomy px-5 text-[15px] font-medium text-ink hover:bg-accent" onClick={compare}>
                 Compare with another choice
               </button>
               <div className="flex flex-wrap justify-center gap-x-4 text-[13px] text-accent">
@@ -147,7 +148,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
               <div className="space-y-1.5">
                 {node.choices.map((c, i) => (
                   <button key={c.label} className="chip w-full !text-left !text-[14px]" onClick={() => take(i)}>
-                    {c.label} <span aria-hidden>→</span>
+                    {c.label}
                   </button>
                 ))}
               </div>
@@ -182,12 +183,11 @@ export function Understand({ scenario }: { scenario: Scenario }) {
                 <li key={c.steps[0]} className="flex items-center gap-1">
                   {i > 0 && <span aria-hidden className="text-mute">›</span>}
                   <button
-                    className={`min-h-11 rounded-full border px-3 text-[12.5px] ${here ? 'border-select bg-select/15 font-semibold' : 'border-anatomy/15 text-mute'}`}
+                    className={`min-h-11 border-b-2 px-2 text-[13px] ${here ? 'border-select font-semibold' : 'border-transparent text-mute hover:text-anatomy'}`}
                     aria-current={here ? 'step' : undefined}
                     aria-expanded={many ? open === i : undefined}
                     onClick={() => (many ? setOpen(open === i ? null : i) : back(c.steps[0]))}
                   >
-                    {here && <span aria-hidden>● </span>}
                     {c.title}
                     {many && ` · ${c.steps.length} steps`}
                   </button>
@@ -196,8 +196,8 @@ export function Understand({ scenario }: { scenario: Scenario }) {
             })}
           </ol>
           <div className="mt-1.5 flex items-center justify-center gap-1.5">
-            <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause story' : 'Play story'} disabled={ended} className="size-11 rounded-full bg-anatomy text-ink disabled:opacity-40">
-              {playing && !ended ? '❚❚' : '▶'}
+            <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause story' : 'Play story'} disabled={ended} className="grid size-11 place-items-center bg-anatomy text-ink disabled:opacity-40">
+              <Icon name={playing && !ended ? 'pause' : 'play'} className="size-4" />
             </button>
             <button className="chip" disabled={path.length === 1} onClick={() => back(path.length - 2)}>
               ‹ Back
@@ -219,7 +219,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
           {areas.map(([id, main]) => (
             <li key={id}>
               <button
-                className={`w-full rounded-lg border-l-4 bg-panel/60 px-2.5 py-1.5 text-left ${main ? 'border-[#b8781c]' : 'border-dotted border-[#b8781c]'}`}
+                className="w-full border-t border-anatomy/15 py-2 text-left"
                 onClick={() => set({ inspectId: structure(id).ids[0] })}
               >
                 <span className="block text-[14px] font-semibold">
@@ -233,7 +233,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
           ))}
         </ul>
         {inspected?.info && (
-          <div className="mt-2 rounded-xl border border-anatomy/10 p-2.5" aria-live="polite">
+          <div className="mt-2 border-t border-anatomy/15 pt-2.5" aria-live="polite">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[13px] font-medium">{inspected.name}</p>
               <button className="min-h-11 text-[12px] text-accent underline" onClick={() => set({ inspectId: null })}>

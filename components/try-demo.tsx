@@ -1,5 +1,6 @@
 /** A picture of what you will do, and one sentence saying it. */
 import type { ExperimentId } from '@/lib/experiment-guides';
+import { Icon } from './icons';
 
 const box = 'grid h-16 min-w-16 place-items-center rounded-xl border border-anatomy/20 bg-panel px-3 font-serif text-2xl';
 const arrow = (
@@ -18,7 +19,9 @@ export const DEMOS: Record<ExperimentId, { question: string; say: string; pictur
         {arrow}
         <span className={`${box} !bg-accent text-white`}>Now!</span>
         {arrow}
-        <span className={box}>👆</span>
+        <span className={box}>
+          <Icon name="pointer" className="size-7" />
+        </span>
       </>
     ),
   },
