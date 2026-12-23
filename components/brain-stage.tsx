@@ -61,7 +61,7 @@ export default function BrainStage() {
   const story = useRef({ p: 0, px: 0, py: 0 });
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
 
-  const { module, lab, view, scenarioId, stage, structureId, experimentStructures, regions, report } = useLab();
+  const { module, lab, view, scenarioId, stage, structureId, labRegion, regions, report } = useLab();
 
   const scenario = SCENARIOS.find((s) => s.id === scenarioId)!;
   const step = scenario.stages[stage];
@@ -71,19 +71,26 @@ export default function BrainStage() {
     if (module === 'explorer') return view;
     const base = { ...DEFAULT_STATE, quality: view.quality };
     if (module === 'scenarios') return { ...base, cortexOpacity: 0.12, highlightIds: idsOf(...step.structures) };
-    if (module === 'experiments') return { ...base, cortexOpacity: 0.22, highlightIds: idsOf(...experimentStructures) };
+    if (module === 'experiments') return labRegion ? { ...base, cortexOpacity: 0.15, highlightIds: labRegion.ids } : base;
     return { ...base, surfaceStyle: 'atlas' };
-  }, [lab, module, view, step, experimentStructures]);
+  }, [lab, module, view, step, labRegion]);
 
-  const callouts = !lab
+  const marked = (id: string) => structure(id);
+  const callouts: { name: string; ids: string[] }[] = !lab
     ? []
     : module === 'scenarios'
-      ? step.structures
+      ? step.structures.map(marked)
       : module === 'experiments'
-        ? experimentStructures
+        ? labRegion
+          ? [labRegion]
+          : []
         : module === 'explorer' && structureId && view.highlightIds.length && !view.clip.axis
-          ? [structureId]
+          ? [marked(structureId)]
           : [];
+  const targets = useRef(new Map<string, string[]>());
+  useEffect(() => {
+    targets.current = new Map(callouts.map((c) => [c.name, c.ids]));
+  });
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -260,7 +267,7 @@ export default function BrainStage() {
       const side = engine.getPose().azimuth <= 0 ? /_(lh|left)_/ : /_(rh|right)_/;
       const placed: number[] = [];
       for (const [id, node] of labels.current) {
-        const all = structure(id).ids;
+        const all = targets.current.get(id) ?? [];
         const near = all.filter((x) => side.test(x));
         const pool = near.length ? near : all;
         const point = engine.anchor(pool[Math.min(1, pool.length - 1)]);
@@ -295,7 +302,7 @@ export default function BrainStage() {
         }`}
       />
       <div aria-hidden className="pointer-events-none fixed inset-0 z-[5] overflow-hidden">
-        {callouts.map((id) => (
+        {callouts.map(({ name: id }) => (
           <div
             key={id}
             ref={(node) => {
@@ -307,7 +314,7 @@ export default function BrainStage() {
             <span className="absolute -left-1 -top-1 size-2 rounded-full bg-[#c07f18] shadow-[0_0_14px_#c07f18]" />
             <span className="absolute left-0 top-0 h-px w-7 origin-left bg-select/70" />
             <span className="glass absolute left-7 -top-3 whitespace-nowrap !rounded-full px-3 py-1 text-[11.5px]">
-              {structure(id).name}
+              {id}
             </span>
           </div>
         ))}

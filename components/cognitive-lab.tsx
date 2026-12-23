@@ -1,289 +1,225 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { structure } from '@/lib/anatomy';
-import { COLOURS, sequence, stroopTrials, summarise, switchTrials, median, type Result, type StroopTrial, type SwitchTrial } from '@/lib/experiments';
+/** Each experiment as a lesson: introduction, task, your results, the research, everyday use. */
+import { useEffect, useRef, useState } from 'react';
+import { GUIDES, type ExperimentId, type Guide, type Outcome } from '@/lib/experiment-guides';
+import type { Source } from '@/lib/part-info';
 import { useLab } from '@/lib/store';
+import { TASKS, primary } from './experiment-tasks';
 
-const EXPERIMENTS = [
-  { id: 'reaction', name: 'Reaction time', about: 'Press as soon as the panel lights up. Five rounds.', structures: ['parietal', 'frontal'], Run: Reaction },
-  { id: 'attention', name: 'Attention', about: 'The Stroop task: name the ink colour and ignore the word. 20 rounds.', structures: ['acc', 'prefrontal'], Run: Stroop },
-  { id: 'memory', name: 'Memory', about: 'Watch the squares light up, then repeat the order. It grows until you miss.', structures: ['prefrontal', 'parietal', 'hippocampus'], Run: Memory },
-  { id: 'switching', name: 'Task switching', about: 'The rule changes from trial to trial. 24 rounds.', structures: ['prefrontal', 'parietal'], Run: Switching },
-];
+const STEPS = ['Introduction', 'Experiment', 'Results', 'Brain', 'Apply'] as const;
+const heading = 'eyebrow mb-1.5 mt-5';
+const body = 'text-[13.5px] leading-relaxed';
 
 export function CognitiveLab() {
   const set = useLab((s) => s.set);
-  const [id, setId] = useState('reaction');
+  const [id, setId] = useState<ExperimentId>('reaction');
+  const [step, setStep] = useState(0);
   const [run, setRun] = useState(0);
-  const current = EXPERIMENTS.find((e) => e.id === id)!;
+  const [region, setRegion] = useState(0);
+  const outcomes = useLab((s) => s.outcomes);
+  const panel = useRef<HTMLElement>(null);
+  const guide = GUIDES.find((g) => g.id === id)!;
+  const outcome = outcomes[id];
+  const Task = TASKS[id];
 
-  useEffect(() => set({ experimentStructures: current.structures }), [current, set]);
+  // The brain is only marked while the step that explains the mark is open.
+  useEffect(() => set({ labRegion: step === 3 ? guide.regions[region] : null }), [guide, step, region, set]);
+  useEffect(() => () => set({ labRegion: null }), [set]);
+  useEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0;
+  }, [id, step]);
+
+  const restart = () => {
+    setRun((r) => r + 1);
+    setStep(1);
+  };
 
   return (
-    <aside className="rv-right glass scroll-thin shrink-0 p-5 lg:pointer-events-auto lg:absolute lg:bottom-4 lg:right-4 lg:top-16 lg:w-[min(440px,48vw)] lg:overflow-y-auto">
+    <aside ref={panel} className="rv-right glass scroll-thin shrink-0 p-5 lg:pointer-events-auto lg:absolute lg:bottom-4 lg:right-4 lg:top-16 lg:w-[min(440px,48vw)] lg:overflow-y-auto">
       <h2 data-enter className="eyebrow">Cognitive Lab</h2>
       <div data-enter className="mt-3 grid grid-cols-2 gap-1.5 lg:grid-cols-4" role="group" aria-label="Choose an experiment">
-        {EXPERIMENTS.map((e) => (
-          <button key={e.id} className="chip" aria-pressed={e.id === id} onClick={() => setId(e.id)}>
-            {e.name}
+        {GUIDES.map((g) => (
+          <button
+            key={g.id}
+            className="chip"
+            aria-pressed={g.id === id}
+            onClick={() => {
+              setId(g.id);
+              setStep(0);
+              setRegion(0);
+            }}
+          >
+            {g.name}
           </button>
         ))}
       </div>
-      <p data-enter className="mt-4 text-[13.5px] leading-relaxed">{current.about}</p>
-      <div data-enter className="mt-4">
-        <current.Run key={`${id}-${run}`} restart={() => setRun((r) => r + 1)} />
-      </div>
-      <p data-enter className="mt-5 border-t border-anatomy/10 pt-3 text-[11.5px] leading-relaxed text-mute">
-        Highlighted: {current.structures.map((s) => structure(s).name.toLowerCase()).join(', ')}. These are areas research
-        associates with this kind of task, not a reading of your brain. Scores are for curiosity, not diagnosis, and stay in
-        your browser.
-      </p>
+
+      <ol data-enter className="mt-4 flex justify-between border-b border-anatomy/10 text-[11.5px]">
+        {STEPS.map((label, i) => (
+          <li key={label}>
+            <button
+              className={`-mb-px border-b-2 px-0.5 pb-2 disabled:opacity-40 ${i === step ? 'border-accent font-medium' : 'border-transparent text-mute hover:text-anatomy'}`}
+              aria-current={i === step ? 'step' : undefined}
+              disabled={i === 2 && !outcome}
+              onClick={() => setStep(i)}
+            >
+              <span className="mr-0.5 tabular-nums max-sm:hidden">{i + 1}.</span>
+              {label}
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      {step === 0 && (
+        <>
+          <h3 className="mt-4 font-serif text-2xl font-light leading-tight">{guide.question}</h3>
+          <h4 className={heading}>What it demonstrates</h4>
+          <p className={body}>{guide.demonstrates}</p>
+          <h4 className={heading}>What you will do</h4>
+          <p className={body}>{guide.task}</p>
+          <h4 className={heading}>What gets measured</h4>
+          <p className={body}>{guide.measures}</p>
+          <p className="mt-4 text-[11.5px] leading-relaxed text-mute">
+            This records only your responses. It does not measure brain activity or diagnose anything, and nothing leaves your browser.
+          </p>
+          <button className={primary} onClick={() => setStep(1)}>
+            Start the experiment
+          </button>
+        </>
+      )}
+
+      {step === 1 && (
+        <div className="mt-4">
+          <p className="mb-3 text-[13px] leading-relaxed text-mute">{guide.task}</p>
+          <Task
+            key={`${id}-${run}`}
+            onDone={(result) => {
+              set({ outcomes: { ...outcomes, [id]: result } });
+              setRun((r) => r + 1);
+              setStep(2);
+            }}
+          />
+        </div>
+      )}
+
+      {step === 2 && outcome && <Results outcome={outcome} restart={restart} next={() => setStep(3)} />}
+
+      {step === 3 && (
+        <Brain guide={guide} region={region} onRegion={setRegion} next={() => setStep(4)} />
+      )}
+
+      {step === 4 && (
+        <>
+          <h4 className={heading}>In everyday life</h4>
+          <ul className={`space-y-2 ${body}`}>
+            {guide.apply.map((line) => (
+              <li key={line} className="border-l-2 border-accent/60 pl-3">
+                {line}
+              </li>
+            ))}
+          </ul>
+          <h4 className={heading}>What this does not show</h4>
+          <p className={`${body} text-mute`}>{guide.limit}</p>
+          <button className={primary} onClick={restart}>
+            {outcome ? 'Run it again' : 'Try the experiment'}
+          </button>
+        </>
+      )}
     </aside>
   );
 }
 
-const big = 'grid h-52 w-full select-none place-items-center rounded-xl border border-anatomy/10 bg-ink/70 text-center';
-const start = 'mt-3 w-full rounded-full bg-anatomy py-2.5 text-[13px] font-medium text-ink';
-
-/** Calls `handler` for the listed keys while mounted. */
-function useKeys(keys: string[], handler: (index: number) => void) {
-  const latest = useRef(handler);
-  useEffect(() => {
-    latest.current = handler;
-  });
-  const list = keys.join(',');
-  useEffect(() => {
-    const abort = new AbortController();
-    window.addEventListener(
-      'keydown',
-      (e) => {
-        const index = list.split(',').indexOf(e.key.toLowerCase());
-        if (index >= 0 && !e.repeat) latest.current(index);
-      },
-      { signal: abort.signal },
-    );
-    return () => abort.abort();
-  }, [list]);
-}
-
-function Score({ rows, note, restart }: { rows: [string, string][]; note: string; restart: () => void }) {
+function Results({ outcome, restart, next }: { outcome: Outcome; restart: () => void; next: () => void }) {
+  const longest = Math.max(...(outcome.rounds?.map((r) => r.ms) ?? [1]));
+  const colour = { plain: 'bg-accent', hard: 'bg-select', wrong: 'bg-anatomy/25' };
   return (
     <div role="status">
-      <dl className="grid grid-cols-[1fr_auto] gap-y-2 rounded-xl border border-select/30 bg-ink/70 p-4 text-[13px]">
-        {rows.map(([label, value]) => (
-          <div key={label} className="contents">
-            <dt className="text-mute">{label}</dt>
-            <dd className="text-right font-serif text-xl tabular-nums text-select">{value}</dd>
+      <h4 className={heading}>Measured in this attempt</h4>
+      <dl className="grid grid-cols-2 gap-1.5">
+        {outcome.stats.map(([label, value]) => (
+          <div key={label} className="rounded-xl border border-anatomy/10 bg-ink/70 p-3">
+            <dt className="text-[11.5px] text-mute">{label}</dt>
+            <dd className="font-serif text-2xl tabular-nums">{value}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-3 text-[12.5px] leading-relaxed text-mute">{note}</p>
-      <button className={start} onClick={restart}>Try again</button>
+      <p className={`mt-3 ${body}`}>{outcome.summary}</p>
+      {outcome.rounds && (
+        <>
+          <h4 className={heading}>Each round</h4>
+          <div
+            role="img"
+            aria-label={`Response times by round in milliseconds: ${outcome.rounds.map((r) => `${Math.round(r.ms)}${r.kind === 'wrong' ? ' (wrong)' : ''}`).join(', ')}`}
+            className="flex h-24 items-end gap-0.5 border-b border-anatomy/20"
+          >
+            {outcome.rounds.map((r, i) => (
+              <span
+                key={i}
+                title={`Round ${i + 1}: ${Math.round(r.ms)} ms${r.kind === 'wrong' ? ', wrong' : ''}`}
+                className={`max-w-8 flex-1 rounded-t-sm ${colour[r.kind]}`}
+                style={{ height: `${Math.max(3, (r.ms / longest) * 100)}%` }}
+              />
+            ))}
+          </div>
+          <p className="mt-1.5 text-[11.5px] text-mute">
+            Taller is slower; the tallest is {Math.round(longest)} ms.
+            {outcome.hardLabel && ` Teal: other rounds. Amber: ${outcome.hardLabel.toLowerCase()}. Grey: wrong answer.`}
+          </p>
+        </>
+      )}
+      <p className="mt-3 text-[11.5px] leading-relaxed text-mute">
+        Times include your screen and input device. Compare only your own runs on the same machine; these are not clinical norms.
+      </p>
+      <div className="flex gap-2">
+        <button className="chip mt-3 !rounded-full px-4" onClick={restart}>
+          Try again
+        </button>
+        <button className={primary} onClick={next}>
+          What is the brain doing?
+        </button>
+      </div>
     </div>
   );
 }
 
-const ms = (value: number | null) => (value === null ? '–' : `${Math.round(value)} ms`);
+const Cite = ({ source }: { source: Source }) => (
+  <a className="text-accent underline underline-offset-2" href={`https://doi.org/${source.doi}`} target="_blank" rel="noreferrer" title={`${source.title}. ${source.journal}.`}>
+    {source.cite}
+  </a>
+);
 
-function Reaction({ restart }: { restart: () => void }) {
-  const [phase, setPhase] = useState<'idle' | 'wait' | 'go' | 'early' | 'done'>('idle');
-  const [times, setTimes] = useState<number[]>([]);
-  const shown = useRef(0);
-
-  useEffect(() => {
-    if (phase === 'wait') {
-      const timer = setTimeout(() => setPhase('go'), 1200 + Math.random() * 2300);
-      return () => clearTimeout(timer);
-    }
-    if (phase === 'go') {
-      const frame = requestAnimationFrame(() => (shown.current = performance.now()));
-      return () => cancelAnimationFrame(frame);
-    }
-  }, [phase]);
-
-  const press = () => {
-    if (phase === 'go') {
-      const next = [...times, performance.now() - shown.current];
-      setTimes(next);
-      setPhase(next.length === 5 ? 'done' : 'wait');
-    } else if (phase === 'wait') setPhase('early');
-    else if (phase !== 'done') setPhase('wait');
-  };
-  useKeys([' '], press);
-
-  if (phase === 'done')
-    return (
-      <Score
-        restart={restart}
-        rows={[['Median', ms(median(times))], ['Fastest', ms(Math.min(...times))]]}
-        note="Reaction time includes your screen and input device, so compare only your own runs on the same machine."
-      />
-    );
-
-  return (
-    <button onPointerDown={press} className={`${big} ${phase === 'go' ? '!bg-accent text-ink' : ''}`}>
-      <span className="font-serif text-2xl">
-        {phase === 'idle' && 'Tap or press space to start'}
-        {phase === 'wait' && 'Wait for the light…'}
-        {phase === 'go' && 'Now!'}
-        {phase === 'early' && 'Too soon. Tap to retry'}
-        <span className="mt-2 block font-sans text-xs opacity-70">{times.length} of 5</span>
-      </span>
-    </button>
-  );
-}
-
-/** Steps through a list of trials, timing each answer from the frame it appeared. */
-function useTrials<T>(make: () => T[]) {
-  const [trials, setTrials] = useState<T[]>([]);
-  const [results, setResults] = useState<Result[]>([]);
-  const shown = useRef(0);
-  const index = results.length;
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => (shown.current = performance.now()));
-    return () => cancelAnimationFrame(frame);
-  }, [index, trials]);
-  return {
-    trial: trials[index] as T | undefined,
-    index,
-    total: trials.length,
-    results,
-    begin: () => setTrials(make()),
-    answer: (correct: boolean, hard: boolean) =>
-      setResults((r) => [...r, { ms: performance.now() - shown.current, correct, hard }]),
-  };
-}
-
-function Stroop({ restart }: { restart: () => void }) {
-  const t = useTrials<StroopTrial>(() => stroopTrials(20));
-  const choose = (i: number) => t.trial && t.answer(i === t.trial.ink, t.trial.word !== t.trial.ink);
-  useKeys(['1', '2', '3', '4'], choose);
-
-  if (!t.total) return <button className={start} onClick={t.begin}>Start</button>;
-  if (!t.trial) {
-    const s = summarise(t.results);
-    return (
-      <Score
-        restart={restart}
-        rows={[['Matching word', ms(s.easy)], ['Conflicting word', ms(s.hard)], ['Interference', ms(s.cost)], ['Accuracy', `${Math.round(s.accuracy * 100)}%`]]}
-        note="Most people are slower when the word and ink disagree. That gap is the Stroop interference effect."
-      />
-    );
-  }
+function Brain({ guide, region, onRegion, next }: { guide: Guide; region: number; onRegion: (i: number) => void; next: () => void }) {
   return (
     <>
-      <div className={big}>
-        <span className="font-serif text-6xl" style={{ color: COLOURS[t.trial.ink].hex }}>{COLOURS[t.trial.word].name}</span>
-        <span className="text-xs text-mute">{t.index + 1} of {t.total} · choose the ink colour</span>
-      </div>
-      <div className="mt-2 grid grid-cols-4 gap-1.5">
-        {COLOURS.map((c, i) => (
-          <button key={c.name} className="chip !min-h-11" onClick={() => choose(i)}>
-            {c.name}
-            <span className="block text-[10px] text-mute">{i + 1}</span>
-          </button>
-        ))}
-      </div>
-    </>
-  );
-}
-
-function Switching({ restart }: { restart: () => void }) {
-  const t = useTrials<SwitchTrial>(() => switchTrials(24));
-  const choose = (i: number) => t.trial && t.answer(i === t.trial.answer, t.trial.switched);
-  useKeys(['f', 'j'], choose);
-
-  if (!t.total)
-    return (
-      <>
-        <p className="text-[13px] leading-relaxed text-mute">
-          When the screen says <strong className="text-anatomy">Number</strong>: odd is left, even is right. When it says{' '}
-          <strong className="text-anatomy">Letter</strong>: vowel is left, consonant is right. Keys F and J.
-        </p>
-        <button className={start} onClick={t.begin}>Start</button>
-      </>
-    );
-  if (!t.trial) {
-    const s = summarise(t.results);
-    return (
-      <Score
-        restart={restart}
-        rows={[['Same rule', ms(s.easy)], ['Rule switched', ms(s.hard)], ['Switch cost', ms(s.cost)], ['Accuracy', `${Math.round(s.accuracy * 100)}%`]]}
-        note="The extra time after a change of rule is called the switch cost."
-      />
-    );
-  }
-  const number = t.trial.rule === 'number';
-  return (
-    <>
-      <div className={big}>
-        <span className="eyebrow !text-accent">{number ? 'Number' : 'Letter'}</span>
-        <span className="font-serif text-6xl">{t.trial.digit} {t.trial.letter}</span>
-        <span className="text-xs text-mute">{t.index + 1} of {t.total}</span>
-      </div>
-      <div className="mt-2 grid grid-cols-2 gap-1.5">
-        <button className="chip !min-h-12" onClick={() => choose(0)}>{number ? 'Odd' : 'Vowel'} · F</button>
-        <button className="chip !min-h-12" onClick={() => choose(1)}>{number ? 'Even' : 'Consonant'} · J</button>
-      </div>
-    </>
-  );
-}
-
-function Memory({ restart }: { restart: () => void }) {
-  const [order, setOrder] = useState<number[]>([]);
-  const [shownStep, setShownStep] = useState(0);
-  const [entered, setEntered] = useState(0);
-  const [over, setOver] = useState(false);
-  // Each square takes two ticks: lit, then dark.
-  const watching = shownStep < order.length * 2;
-  const lit = watching && shownStep % 2 === 0 ? order[shownStep / 2] : -1;
-
-  useEffect(() => {
-    if (!watching) return;
-    const timer = setTimeout(() => setShownStep((s) => s + 1), shownStep % 2 === 0 ? 560 : 220);
-    return () => clearTimeout(timer);
-  }, [watching, shownStep]);
-
-  const next = useCallback((length: number) => {
-    setOrder(sequence(length, 9));
-    setShownStep(0);
-    setEntered(0);
-  }, []);
-
-  function tap(cell: number) {
-    if (watching || over) return;
-    if (order[entered] !== cell) setOver(true);
-    else if (entered + 1 === order.length) next(order.length + 1);
-    else setEntered(entered + 1);
-  }
-
-  if (!order.length) return <button className={start} onClick={() => next(3)}>Start</button>;
-  if (over)
-    return (
-      <Score
-        restart={restart}
-        rows={[['Longest sequence', order.length > 3 ? String(order.length - 1) : 'Under 3']]}
-        note="This is a simple spatial span task, a way of probing short-term memory for locations."
-      />
-    );
-  return (
-    <>
-      <div className="mx-auto grid max-w-64 grid-cols-3 gap-2">
-        {Array.from({ length: 9 }, (_, i) => (
-          <button
-            key={i}
-            aria-label={`Square ${i + 1}${lit === i ? ', lit' : ''}`}
-            onClick={() => tap(i)}
-            className={`aspect-square rounded-lg border border-anatomy/10 transition-colors active:bg-accent/60 ${
-              lit === i ? 'bg-select shadow-[0_0_24px_#c07f18]' : 'bg-ink/70'
-            }`}
-          />
-        ))}
-      </div>
-      <p role="status" className="mt-3 text-center text-[13px] text-mute">
-        {watching ? 'Watch…' : `Your turn · ${entered} of ${order.length}`}
+      <p className="mt-4 rounded-lg bg-anatomy/5 p-3 text-[12px] leading-relaxed">
+        <strong>Illustration, not your brain activity.</strong> Choose an area to see where it is and why research links it to this
+        task. Many other areas take part.
       </p>
+      <div className="mt-3 space-y-1.5" role="group" aria-label="Choose a brain area">
+        {guide.regions.map((r, i) => (
+          <div key={r.name} className={`rounded-xl border p-3 ${i === region ? 'border-select/50 bg-select/10' : 'border-anatomy/10'}`}>
+            <button className="w-full text-left text-[13.5px] font-medium" aria-pressed={i === region} onClick={() => onRegion(i)}>
+              {r.name}
+            </button>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-mute">{r.role}</p>
+            <p className="mt-1 text-[11.5px]">
+              <Cite source={r.source} />
+            </p>
+          </div>
+        ))}
+      </div>
+      <h4 className={heading}>What research found</h4>
+      <ul className="space-y-2 text-[13px] leading-relaxed">
+        {guide.research.map((item) => (
+          <li key={item.finding}>
+            {item.finding} <Cite source={item.source} />
+          </li>
+        ))}
+      </ul>
+      <button className={primary} onClick={next}>
+        Apply what you learned
+      </button>
     </>
   );
 }

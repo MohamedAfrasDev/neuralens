@@ -2,6 +2,7 @@
 import { create } from 'zustand';
 import type { RegionInfo, ViewState } from '@/engine/state';
 import { DEFAULT_STATE } from '@/engine/state';
+import type { ExperimentId, Outcome } from '@/lib/experiment-guides';
 import type { BrainEngine, LoadReport, SectionStatus } from '@/engine/BrainEngine';
 
 export type Module = 'explorer' | 'scenarios' | 'experiments' | 'research';
@@ -22,8 +23,10 @@ interface Store {
   structureId: string | null;
   scenarioId: string;
   stage: number;
-  /** Structures lit while an experiment is open. */
-  experimentStructures: string[];
+  /** The one area being explained in the Cognitive Lab, or nothing marked. */
+  labRegion: { name: string; ids: string[] } | null;
+  /** Latest result of each experiment, kept until the page is closed. */
+  outcomes: Partial<Record<ExperimentId, Outcome>>;
   /** The live renderer, for the few things that are commands and not state. */
   engine: BrainEngine | null;
   regions: RegionInfo[];
@@ -44,7 +47,8 @@ export const useLab = create<Store>()((set) => ({
   structureId: null,
   scenarioId: 'doomscrolling',
   stage: 0,
-  experimentStructures: ['prefrontal', 'parietal'],
+  labRegion: null,
+  outcomes: {},
   engine: null,
   regions: [],
   report: null,

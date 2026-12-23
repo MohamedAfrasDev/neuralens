@@ -5,6 +5,7 @@ import { resolveAppearance, DEFAULT_STATE } from '../engine/state';
 import { describeRegion } from '../engine/regions';
 import { STRUCTURES } from './anatomy';
 import { REFERENCES } from './evidence';
+import { GUIDES } from './experiment-guides';
 import { sequence, stroopTrials, summarise, switchTrials } from './experiments';
 import { SCENARIOS } from './scenarios';
 
@@ -38,6 +39,12 @@ describe('highlighting', () => {
 });
 
 describe('experiments', () => {
+  it('explains every marked area with real meshes and a source', () => {
+    for (const region of GUIDES.flatMap((g) => g.regions)) {
+      expect(region.ids.filter((id) => !meshIds.has(id)), region.name).toEqual([]);
+      expect(region.source.doi, region.name).toMatch(/^10\./);
+    }
+  });
   it('balances Stroop trials', () => {
     const trials = stroopTrials(20);
     expect(trials.filter((t) => t.word === t.ink)).toHaveLength(10);
