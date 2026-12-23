@@ -10,6 +10,8 @@ import { CLAIMS, STUDIES } from './claims';
 import { SCENARIOS } from './scenarios';
 import { change, COMPARISONS, blockMinutes, defaults, duration } from './compare';
 import { choose, headline, measures, nodeAt, nodeById, pathMinutes, rewind, segments, tally, validPath } from './graph';
+import { AREAS, chapters, LINKS, plainStep, STEPS } from './plain';
+import { fit, reassign } from './routine';
 import { framing, freeArea, placeLabels, type Box } from './layout';
 import { ANCHORS, RELATIONS } from './relations';
 import { parseRoute, formatRoute } from './route';
@@ -410,5 +412,51 @@ describe('layout', () => {
     for (const b of boxes) expect(b.right).toBeLessThanOrEqual(area.right);
     const [p, q] = boxes;
     expect(p.left < q.right && p.right > q.left && p.top < q.bottom && p.bottom > q.top).toBe(false);
+  });
+});
+
+describe('plain language', () => {
+  it('covers every moment with a short sentence, and every area and link', () => {
+    for (const sc of SCENARIOS) {
+      expect(Object.keys(STEPS[sc.id]).sort()).toEqual(sc.nodes.map((n) => n.id).sort());
+      for (const n of sc.nodes) {
+        const step = plainStep(sc.id, n.id);
+        expect(step.simple.split(/\s+/).length, `${sc.id}/${n.id}`).toBeLessThanOrEqual(35);
+        if (n.choices.length > 1) expect(step.ask, `${sc.id}/${n.id}`).toBeTruthy();
+        for (const id of [...n.primary, ...n.supporting]) expect(AREAS[id], id).toBeTruthy();
+        for (const id of n.relations) expect(LINKS[id], id).toBeTruthy();
+      }
+    }
+  });
+  it('groups repeated steps into one stop without losing any', () => {
+    const doom = SCENARIOS[0];
+    const path = doom.patterns.a.path;
+    const stops = chapters(doom, path);
+    expect(stops.find((c) => c.title === 'Scrolling')!.steps).toHaveLength(3);
+    expect(stops.flatMap((c) => c.steps)).toEqual(path.map((_, i) => i));
+  });
+});
+
+describe('over-days arithmetic and reassigned time', () => {
+  const { a, b } = defaults('doomscrolling');
+  const doom = COMPARISONS.doomscrolling;
+
+  it('starts at nothing and adds one day at a time', () => {
+    expect([doom.series.value(a, 0), doom.series.value(a, 1)]).toEqual([0, 3]);
+  });
+  it('counts 840 against 140 checks over 14 days', () => {
+    const checks = (v: typeof a) => doom.metrics(v, 14).find((m) => m.label === 'Notification checks')!.value;
+    expect([checks(a), checks(b)]).toEqual(['840', '140']);
+    expect(doom.also!(a, b, 14)).toEqual(['700 fewer phone checks in B']);
+    expect(doom.difference(a, b, 14)).toBe('35 h less scrolling in B');
+  });
+  it('never hands out more than the freed time', () => {
+    let moved = reassign(150, {}, 'Rest', 120);
+    moved = reassign(150, moved, 'Reading', 120);
+    expect(moved).toEqual({ Rest: 120, Reading: 30 });
+    expect(fit(150, moved).unallocated).toBe(0);
+    expect(fit(60, moved).given.reduce((sum, g) => sum + g.minutes, 0)).toBe(60);
+    expect(reassign(150, {}, 'Family', -5).Family).toBe(0);
+    expect(fit(150, {}).unallocated).toBe(150);
   });
 });

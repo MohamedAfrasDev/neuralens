@@ -33,6 +33,7 @@ export function Experience() {
   const status = useLab((s) => s.status);
   const error = useLab((s) => s.error);
   const View = VIEWS[current];
+  const science = useLab((s) => s.science);
   const comparing = useLab((s) => s.module === 'scenarios' && s.mode === 'compare');
 
   useEffect(() => {
@@ -110,20 +111,20 @@ export function Experience() {
 
       <BrainStage />
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between gap-3 px-4 md:px-8">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between gap-3 px-4 max-sm:gap-1 max-sm:px-2 md:px-8">
         <button
-          className="pointer-events-auto font-serif text-2xl italic tracking-tight"
+          className={`pointer-events-auto font-serif text-2xl italic tracking-tight ${lab ? 'max-sm:sr-only' : ''}`}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
           Neuro.
         </button>
-        <nav aria-label="Main" className="pointer-events-auto flex min-w-0 gap-0.5 overflow-x-auto text-[12px] [scrollbar-width:none] md:gap-1 md:text-[13px]">
+        <nav aria-label="Main" className="pointer-events-auto flex min-w-0 gap-0.5 max-sm:gap-0 overflow-x-auto text-[12px] [scrollbar-width:none] md:gap-1 md:text-[13px]">
           {MODULES.map(([id, label]) => (
             <button
               key={id}
               onClick={() => (lab ? useLab.getState().set({ module: id }) : enter(id))}
               aria-current={lab && current === id ? 'page' : undefined}
-              className={`rounded-full px-2 py-1.5 transition-colors md:px-3 hover:text-anatomy ${
+              className={`rounded-full px-2 py-1.5 transition-colors max-sm:px-[3px] max-sm:text-[11px] md:px-3 hover:text-anatomy ${
                 lab && current === id ? 'bg-anatomy/10 text-anatomy' : 'text-mute'
               } ${!lab && (id === 'experiments' || id === 'journal') ? 'max-md:hidden' : ''}`}
             >
@@ -131,10 +132,22 @@ export function Experience() {
             </button>
           ))}
         </nav>
+        {lab && current !== 'explorer' && (
+          <button
+            role="switch"
+            aria-checked={science}
+            onClick={() => useLab.getState().set({ science: !science })}
+            className="pointer-events-auto flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-anatomy/20 bg-panel/80 px-3 text-[13px] max-sm:gap-1 max-sm:px-2"
+          >
+            <span aria-hidden>🔬</span>
+            <span className="max-sm:sr-only">Science mode</span>
+            <span className={`rounded-full px-1.5 text-[11px] ${science ? 'bg-accent text-white' : 'bg-anatomy/10'}`}>{science ? 'On' : 'Off'}</span>
+          </button>
+        )}
         <button
           onClick={() => enter('explorer')}
           className={`pointer-events-auto whitespace-nowrap rounded-full bg-anatomy px-4 py-2 text-[13px] font-medium text-ink transition-opacity max-sm:hidden ${
-            lab ? 'invisible opacity-0' : ''
+            lab ? (current === 'explorer' ? 'invisible' : 'hidden') : ''
           }`}
         >
           Explore brain
@@ -171,8 +184,9 @@ export function Experience() {
       ))}
 
       {error && (
-        <p role="alert" className="fixed inset-x-0 top-1/2 z-40 px-6 text-center text-[#b3261e]">
-          {error}
+        <p role="alert" className="glass fixed bottom-2 left-1/2 z-40 w-max max-w-[92vw] -translate-x-1/2 px-4 py-2 text-center text-[13px]">
+          The 3D brain picture cannot be shown on this device. Everything it shows is also written out in words.
+          <span className="block text-[11.5px] text-mute">{error}</span>
         </p>
       )}
 
@@ -189,7 +203,7 @@ export function Experience() {
         ) : (
         <div
           key={current}
-          className={`rv-up scroll-thin absolute inset-x-0 bottom-0 flex h-[50%] flex-col gap-3 overflow-y-auto overflow-x-hidden p-3 lg:contents ${
+          className={`rv-up scroll-thin absolute inset-x-0 bottom-0 flex h-[50%] flex-col gap-3 [@media(max-height:520px)]:h-[75%] overflow-y-auto overflow-x-hidden p-3 lg:contents ${
             lab ? 'pointer-events-auto' : ''
           }`}
         >

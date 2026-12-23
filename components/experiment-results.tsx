@@ -2,6 +2,7 @@
 
 /** What one attempt measured. Every number on this screen came from the person's own responses. */
 import { useState } from 'react';
+import { useLab } from '@/lib/store';
 import type { Outcome } from '@/lib/experiment-guides';
 import { primary } from './experiment-tasks';
 
@@ -104,6 +105,7 @@ function TrialPlot({ trials }: { trials: NonNullable<Outcome['trials']> }) {
 
 export function Results({ outcome, restart, next, save }: { outcome: Outcome; restart: () => void; next: () => void; save: () => void }) {
   const [saved, setSaved] = useState(false);
+  const science = useLab((s) => s.science);
   const longest = Math.max(...(outcome.rounds?.map((r) => r.ms) ?? [1]));
   const colour = { plain: 'bg-accent', hard: 'bg-select', wrong: 'bg-anatomy/25' };
   const trials = outcome.conditions ? undefined : outcome.rounds?.length;
@@ -135,6 +137,8 @@ export function Results({ outcome, restart, next, save }: { outcome: Outcome; re
       {outcome.trials && <TrialPlot trials={outcome.trials} />}
       {trials !== undefined && <p className="mt-1 text-[12px] text-mute">{trials} trials completed.</p>}
 
+      <details open={science || undefined} className="mt-3 border-t border-anatomy/10">
+        <summary className="flex min-h-11 cursor-pointer select-none items-center text-[13px] font-medium text-accent">See every number</summary>
       {outcome.conditions && (
         <>
           <h4 className={heading}>By condition</h4>
@@ -218,6 +222,7 @@ export function Results({ outcome, restart, next, save }: { outcome: Outcome; re
           </div>
         </details>
       )}
+      </details>
       <p className="mt-3 text-[11.5px] leading-relaxed text-mute">
         {outcome.note} Times are estimated from the frame the browser prepared, not the moment your screen lit, and your screen and input device. Compare only your own runs on the same machine; these are not clinical norms.
       </p>

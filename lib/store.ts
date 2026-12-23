@@ -5,6 +5,8 @@ import { DEFAULT_STATE } from '@/engine/state';
 import type { PatternId, TimelineView, Values } from '@/lib/compare';
 import type { ExperimentId, Outcome } from '@/lib/experiment-guides';
 import type { RelationId } from '@/lib/relations';
+import type { Moved } from '@/lib/routine';
+import type { SystemId } from '@/lib/systems';
 import type { BrainEngine, LoadReport, SectionStatus } from '@/engine/BrainEngine';
 
 export type Module = 'explorer' | 'scenarios' | 'experiments' | 'research' | 'journal';
@@ -44,6 +46,12 @@ interface Store {
   mode: ScenarioMode;
   /** Region picked while reading a scenario. */
   inspectId: string | null;
+  /** Brain system picked beside a routine over days. */
+  system: SystemId | null;
+  /** Freed time the person has given a purpose, per scenario. */
+  moved: Record<string, Moved>;
+  /** Adds anatomical names, mechanisms and research to every screen. Plain words stay the default. */
+  science: boolean;
   network: boolean;
   activeLink: RelationId | null;
   /** Cortex opacity in the scenario views. */
@@ -82,6 +90,9 @@ export const useLab = create<Store>()((set) => ({
   testing: false,
   mode: 'understand',
   inspectId: null,
+  system: null,
+  moved: {},
+  science: false,
   network: true,
   activeLink: null,
   cortex: 0.14,

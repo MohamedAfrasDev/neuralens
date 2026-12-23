@@ -1,6 +1,6 @@
 'use client';
 
-/** One experiment as a lesson: introduction, task, your results, the research, everyday use. */
+/** One experiment in three moves: try it, see what happened, understand the brain behind it. */
 import { useEffect, useState } from 'react';
 import { GUIDES, type ExperimentId, type Guide, type Outcome } from '@/lib/experiment-guides';
 import { scenarioById } from '@/lib/scenarios';
@@ -10,42 +10,49 @@ import type { Source } from '@/lib/part-info';
 import { useLab, type LabBrain } from '@/lib/store';
 import { TASKS, primary } from './experiment-tasks';
 import { Results } from './experiment-results';
+import { ReadAloud } from './read-aloud';
+import { DEMOS } from './try-demo';
 import { Workspace } from './workspace';
 import { RELATIONS } from '@/lib/relations';
 
-const STEPS = ['Introduction', 'Experiment', 'Results', 'Brain', 'Apply'] as const;
-const heading = 'eyebrow mb-1.5 mt-5';
+const STEPS = ['Try it', 'See results', 'The brain'] as const;
 const body = 'text-[13.5px] leading-relaxed';
+const summary = 'flex min-h-11 cursor-pointer select-none items-center text-[13px] font-medium text-accent';
 
 export function ExperimentPanel({ id }: { id: ExperimentId }) {
   const set = useLab((s) => s.set);
   const [step, setStep] = useState(0);
+  /** The task is on screen, full size. */
+  const [running, setRunning] = useState(false);
+  const science = useLab((s) => s.science);
   const [run, setRun] = useState(0);
   const [revealed, setRevealed] = useState(0);
   const outcomes = useLab((s) => s.outcomes);
   const guide = GUIDES.find((g) => g.id === id)!;
   const outcome = outcomes[id];
   const Task = TASKS[id];
+  const demo = DEMOS[id];
 
   // The introduction shows every system involved; the Brain step brings them in one at a time.
   useEffect(() => {
-    set({ labBrain: step === 0 ? overview(guide) : step === 3 ? upTo(guide, revealed) : null, activeLink: null });
+    set({ labBrain: step === 0 ? overview(guide) : step === 2 ? upTo(guide, revealed) : null, activeLink: null });
   }, [guide, step, revealed, set]);
   useEffect(() => () => set({ labBrain: null }), [set]);
   useEffect(() => {
-    if (step !== 3 || revealed >= guide.regions.length - 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (step !== 2 || revealed >= guide.regions.length - 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = setTimeout(() => setRevealed((r) => r + 1), 3000);
     return () => clearTimeout(timer);
   }, [step, revealed, guide]);
 
   const restart = () => {
     setRun((r) => r + 1);
-    setStep(1);
+    setStep(0);
+    setRunning(true);
   };
   const explain = () => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setRevealed(still ? guide.regions.length - 1 : 0);
-    setStep(3);
+    setStep(2);
   };
 
   function save(result: Outcome) {
@@ -54,16 +61,16 @@ export function ExperimentPanel({ id }: { id: ExperimentId }) {
 
   return (
     <>
-      <ol className="mt-4 flex justify-between border-b border-anatomy/10 text-[11.5px]">
+      <ol className="mt-3 grid grid-cols-3 gap-1">
         {STEPS.map((label, i) => (
           <li key={label}>
             <button
-              className={`-mb-px border-b-2 px-0.5 pb-2 disabled:opacity-40 ${i === step ? 'border-accent font-medium' : 'border-transparent text-mute hover:text-anatomy'}`}
+              className={`min-h-11 w-full border-b-2 text-[13px] disabled:opacity-40 ${i === step ? 'border-accent font-semibold' : 'border-anatomy/10 text-mute hover:text-anatomy'}`}
               aria-current={i === step ? 'step' : undefined}
-              disabled={i === 2 && !outcome}
-              onClick={() => (i === 3 ? explain() : setStep(i))}
+              disabled={i === 1 && !outcome}
+              onClick={() => (i === 2 ? explain() : setStep(i))}
             >
-              <span className="mr-0.5 tabular-nums max-sm:hidden">{i + 1}.</span>
+              <span className="mr-1 tabular-nums">{i + 1}.</span>
               {label}
             </button>
           </li>
@@ -72,62 +79,67 @@ export function ExperimentPanel({ id }: { id: ExperimentId }) {
 
       {step === 0 && (
         <>
-          <h3 className="mt-4 font-serif text-2xl font-light leading-tight">{guide.question}</h3>
-          <p className={`mt-2 ${body}`}>{guide.demonstrates}</p>
-          <dl className="mt-3 space-y-2 text-[13px] leading-relaxed">
-            {(
-              [
-                ['You will', guide.task],
-                ['Measured', guide.measures],
-                ['Time', guide.minutes],
-              ] as const
-            ).map(([label, value]) => (
-              <div key={label} className="grid grid-cols-[5rem_1fr] gap-2">
-                <dt className="eyebrow !text-[10px] leading-5">{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <button className={primary} onClick={() => setStep(1)}>
-            Start the experiment
+          <h3 className="mt-4 font-serif text-[1.75rem] font-light leading-tight">{demo.question}</h3>
+          <div aria-hidden className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            {demo.picture}
+          </div>
+          <p className="mt-3 text-center text-[16px] leading-relaxed">{demo.say}</p>
+          <button className={primary} onClick={() => setRunning(true)}>
+            Start
           </button>
-          <p className="mt-2 text-[11.5px] leading-relaxed text-mute">
-            {guide.limit} Only your responses are recorded, and nothing is saved unless you choose to.
-          </p>
+          <p className="mt-2 text-[12px] leading-relaxed text-mute">This is an activity, not a test of how clever or healthy you are. Nothing is saved unless you choose to.</p>
+          <div className="mt-2 flex justify-center">
+            <ReadAloud text={`${demo.question} ${demo.say}`} />
+          </div>
+          <details className="mt-2 border-t border-anatomy/10" open={science || undefined}>
+            <summary className={summary}>How this works</summary>
+            <dl className="space-y-2 text-[13px] leading-relaxed">
+              {(
+                [
+                  ['Shows', guide.demonstrates],
+                  ['You will', guide.task],
+                  ['Measured', guide.measures],
+                  ['Time', guide.minutes],
+                  ['Limits', guide.limit],
+                ] as const
+              ).map(([label, value]) => (
+                <div key={label}>
+                  <dt className="inline font-semibold">{label}: </dt>
+                  <dd className="inline">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
         </>
       )}
 
-      {step === 1 && (
-        <Workspace title={guide.name} onBack={() => setStep(0)}>
+      {running && (
+        <Workspace title={guide.name} onBack={() => setRunning(false)}>
           <Task
             key={`${id}-${run}`}
             onDone={(result) => {
               set({ outcomes: { ...useLab.getState().outcomes, [id]: result } });
               setRun((r) => r + 1);
-              setStep(2);
+              setRunning(false);
+              setStep(1);
             }}
           />
         </Workspace>
       )}
 
-      {step === 2 && outcome && <Results key={run} outcome={outcome} restart={restart} next={explain} save={() => save(outcome)} />}
+      {step === 1 && outcome && <Results key={run} outcome={outcome} restart={restart} next={explain} save={() => save(outcome)} />}
 
-      {step === 3 && <Brain guide={guide} outcome={outcome} revealed={revealed} onReveal={setRevealed} next={() => setStep(4)} />}
-
-      {step === 4 && (
+      {step === 2 && (
         <>
-          <h4 className={heading}>What it demonstrates</h4>
-          <p className={body}>{guide.demonstrates}</p>
-          <h4 className={heading}>In everyday life</h4>
-          <ul className={`space-y-2 ${body}`}>
+          <Brain guide={guide} outcome={outcome} revealed={revealed} onReveal={setRevealed} />
+          <h4 className="mt-5 font-serif text-xl font-light">Try one thing</h4>
+          <ul className={`mt-1 space-y-2 ${body}`}>
             {guide.apply.map((line) => (
               <li key={line} className="border-l-2 border-accent/60 pl-3">
                 {line}
               </li>
             ))}
           </ul>
-          <h4 className={heading}>What this does not show</h4>
-          <p className={`${body} text-mute`}>{guide.limit}</p>
           <button
             className={primary}
             onClick={() => {
@@ -135,11 +147,11 @@ export function ExperimentPanel({ id }: { id: ExperimentId }) {
               set({ module: 'scenarios', mode: 'understand' });
             }}
           >
-            See it in the “{scenarioById(guide.scenario).name}” scenario →
+            See it in the “{scenarioById(guide.scenario).name}” story →
           </button>
           <div className="mt-2 flex gap-2">
             <button className="chip flex-1" onClick={restart}>
-              {outcome ? 'Run it again' : 'Try the experiment'}
+              {outcome ? 'Run it again' : 'Try the activity'}
             </button>
             {outcome && <SaveButton save={() => save(outcome)} />}
           </div>
@@ -191,7 +203,8 @@ const Cite = ({ source }: { source: Source }) => (
   </a>
 );
 
-function Brain({ guide, outcome, revealed, onReveal, next }: { guide: Guide; outcome?: Outcome; revealed: number; onReveal: (i: number) => void; next: () => void }) {
+function Brain({ guide, outcome, revealed, onReveal }: { guide: Guide; outcome?: Outcome; revealed: number; onReveal: (i: number) => void }) {
+  const science = useLab((s) => s.science);
   return (
     <>
       {outcome && (
@@ -223,27 +236,32 @@ function Brain({ guide, outcome, revealed, onReveal, next }: { guide: Guide; out
                     <span className="text-mute">A conceptual relationship, not a traced pathway.</span>
                   </p>
                 ))}
-                <p className="mt-1 text-[11.5px]">
-                  <Cite source={r.source} />
-                </p>
+                {science && (
+                  <p className="mt-1 text-[12px]">
+                    <Cite source={r.source} />
+                  </p>
+                )}
               </>
             )}
           </li>
         ))}
       </ol>
-      <h4 className={heading}>What research found</h4>
-      <ul className="space-y-2 text-[13px] leading-relaxed">
-        {guide.research.map((item) => (
-          <li key={item.finding}>
-            {item.finding} <Cite source={item.source} />
-          </li>
-        ))}
-      </ul>
-      <h4 className={heading}>In everyday life</h4>
-      <p className="border-l-2 border-accent/60 pl-3 text-[13px] leading-relaxed">{guide.apply[0]}</p>
-      <button className={primary} onClick={next}>
-        Apply what you learned
-      </button>
+      <details className="mt-3 border-t border-anatomy/10" open={science || undefined}>
+        <summary className={summary}>Learn the science</summary>
+        <ul className="space-y-2 text-[13px] leading-relaxed">
+          {guide.research.map((item) => (
+            <li key={item.finding}>
+              {item.finding} <Cite source={item.source} />
+            </li>
+          ))}
+          {!science &&
+            guide.regions.map((r) => (
+              <li key={r.name}>
+                {r.name}: <Cite source={r.source} />
+              </li>
+            ))}
+        </ul>
+      </details>
     </>
   );
 }

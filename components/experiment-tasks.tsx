@@ -109,8 +109,8 @@ function Reaction({ onDone }: TaskProps) {
   if (goal === null)
     return (
       <div className="grid grid-cols-2 gap-1.5">
-        <button className={primary} onClick={() => setGoal(5)}>Quick · 5 trials</button>
-        <button className={primary} onClick={() => setGoal(20)}>Extended · 20 trials</button>
+        <button className={primary} onClick={() => setGoal(5)}>Quick demonstration · 5 tries</button>
+        <button className={primary} onClick={() => setGoal(20)}>Full activity · 20 tries</button>
       </div>
     );
 

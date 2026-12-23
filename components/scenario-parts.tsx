@@ -22,7 +22,7 @@ export function ModeTabs() {
           key={id}
           aria-pressed={mode === id}
           onClick={() => set({ mode: id, inspectId: null, activeLink: null, timeline: stopPlayback() })}
-          className={`flex-1 rounded-full px-3 py-1.5 text-[12px] ${mode === id ? 'bg-anatomy text-ink' : 'text-mute hover:text-anatomy'}`}
+          className={`min-h-11 flex-1 rounded-full px-3 text-[13px] ${mode === id ? 'bg-anatomy text-ink' : 'text-mute hover:text-anatomy'}`}
         >
           {label}
         </button>
@@ -39,7 +39,7 @@ export function ScenarioPicker() {
   return (
     <div className="grid grid-cols-2 gap-1" role="group" aria-label="Choose a scenario">
       {SCENARIOS.map((s) => (
-        <button key={s.id} className="chip !min-h-0 !py-1.5" aria-pressed={s.id === scenarioId} onClick={() => pickScenario(s.id)}>
+        <button key={s.id} className="chip !py-1" aria-pressed={s.id === scenarioId} onClick={() => pickScenario(s.id)}>
           {s.name}
         </button>
       ))}

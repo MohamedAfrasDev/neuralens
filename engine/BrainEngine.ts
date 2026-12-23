@@ -199,8 +199,8 @@ export class BrainEngine {
   onRender: () => void = () => {};
   /** Stops drawing altogether while true. */
   paused = false;
-  /** Highlighted regions gently pulse. Off for reduced motion. */
-  pulse = true;
+  /** New connecting lines draw themselves in. Off for reduced motion. */
+  animate = true;
   private atlasIds: string[] = [];
 
   private readonly renderer: THREE.WebGLRenderer;
@@ -1194,17 +1194,7 @@ export class BrainEngine {
     if (this.benchmarking || this.paused) return;
     // update() would pull a scripted camera back inside the orbit limits.
     if (this.controls.enabled) this.controls.update();
-    if (this.pulse && this.state.highlightIds.length) {
-      const glow = 0.1 + 0.14 * (0.5 + 0.5 * Math.sin(performance.now() / 420));
-      for (const id of this.state.highlightIds) {
-        const region = this.regions.get(id);
-        if (region) region.mesh.material.emissiveIntensity = glow;
-        const volume = this.volumes.get(id);
-        if (volume) volume.material.emissiveIntensity = glow;
-      }
-      this.invalidate();
-    }
-    if (this.network.update(performance.now() / 1000, this.pulse)) this.invalidate();
+    if (this.network.update(performance.now() / 1000, this.animate)) this.invalidate();
     if (this.compare) {
       // The slots can move (page scroll, panel resize) without anything in the scene changing.
       const key = SIDES.map((s) => Object.values(this.compare!.slots[s]?.getBoundingClientRect().toJSON() ?? {}).join(',')).join(';');

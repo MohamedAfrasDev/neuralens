@@ -150,8 +150,8 @@ export const SCENARIOS: Scenario[] = [
         doc('Chapter 4: Memory', ['Summary notes written', 'End of block'])),
     ],
     patterns: {
-      a: { label: 'Check now and browse', path: ['study', 'notify', 'glance', 'feed', 'updates', 'feed', 'decide', 'return', 'done'] },
-      b: { label: 'Defer to a planned break', path: ['study', 'notify', 'defer', 'break', 'done'] },
+      a: { label: 'Checking the phone now', path: ['study', 'notify', 'glance', 'feed', 'updates', 'feed', 'decide', 'return', 'done'] },
+      b: { label: 'Waiting until a break', path: ['study', 'notify', 'defer', 'break', 'done'] },
     },
     experiment: 'switching',
     experimentNote: 'Neuro does not measure doomscrolling. This task measures something narrower that moving between studying and a phone involves: how your responses on a simple task differ just after its rule changes.',

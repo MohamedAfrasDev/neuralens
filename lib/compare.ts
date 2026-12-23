@@ -16,6 +16,8 @@ export interface Param {
   step: number;
   a: number;
   b: number;
+  /** The everyday question the control answers. */
+  ask?: string;
   /** One value for both patterns. */
   shared?: boolean;
 }
@@ -30,6 +32,8 @@ export interface Metric {
 export interface Comparison {
   labels: Record<PatternId, string>;
   params: Param[];
+  /** Further differences worth saying out loud. */
+  also?: (a: Values, b: Values, day: number) => string[];
   /** Totals after `day` whole days. */
   metrics: (v: Values, day: number) => Metric[];
   difference: (a: Values, b: Values, day: number) => string;
@@ -101,11 +105,11 @@ export const COMPARISONS: Record<string, Comparison> = {
   doomscrolling: {
     labels: { a: 'Existing habit', b: 'Intentional use' },
     params: [
-      p('scroll', 'Scrolling per day', 'min', 0, 960, 15, 180, 30),
-      p('checks', 'Planned notification checks', '', 0, 200, 5, 60, 10),
-      p('focus', 'Scheduled study or work', 'min', 0, 960, 15, 240, 240),
-      p('sleep', 'Sleep', 'min', 0, 960, 15, 420, 420),
-      p('other', 'Other activities', 'min', 0, 960, 15, 300, 300),
+      { ...p('scroll', 'Scrolling per day', 'min', 0, 960, 15, 180, 30), ask: 'How long do you scroll each day?' },
+      { ...p('checks', 'Planned notification checks', '', 0, 200, 5, 60, 10), ask: 'How many times do you check your phone?' },
+      { ...p('focus', 'Scheduled study or work', 'min', 0, 960, 15, 240, 240), ask: 'How long do you plan to study or work?' },
+      { ...p('sleep', 'Sleep', 'min', 0, 960, 15, 420, 420), ask: 'How long do you sleep?' },
+      { ...p('other', 'Other activities', 'min', 0, 960, 15, 300, 300), ask: 'How long do other things take?' },
     ],
     metrics: (v, day) => [
       { label: 'Scrolling time', value: duration(v.scroll * day) },
@@ -119,6 +123,10 @@ export const COMPARISONS: Record<string, Comparison> = {
       'The brain is the same on every day: no study supports drawing a day-by-day biological change.',
     ],
     reference: ['ventral-striatum', 'insula', 'prefrontal', 'acc'],
+    also: (a, b, day) => {
+      const checks = (a.checks - b.checks) * day;
+      return [`${Math.abs(checks)} ${checks >= 0 ? 'fewer' : 'more'} phone checks in B`];
+    },
     day: { keys: ['sleep', 'focus', 'scroll', 'other'], minutes: (v) => ({ sleep: v.sleep, study: v.focus, scroll: v.scroll, other: v.other }) },
     endpoints: [{ day: 14, claim: 'mobile-rct' }],
     series: { label: 'Scrolling time, added up', unit: 'h', value: (v, day) => (v.scroll * day) / 60 },

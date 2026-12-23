@@ -54,7 +54,10 @@ export function CumulativeChart({ series, values, labels, day, onDay }: {
             </text>
           </g>
         ))}
-        {DAY_MARKS.map((d) => (
+        <text x={x(0)} y={H - 8} textAnchor="middle" fontSize="11" fill="#475061">
+          Start
+        </text>
+        {DAY_MARKS.filter((d) => d > 1).map((d) => (
           <text key={d} x={x(d)} y={H - 8} textAnchor={d === MAX_DAYS ? 'end' : 'middle'} fontSize="11" fill="#475061">
             Day {d}
           </text>

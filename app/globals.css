@@ -34,6 +34,14 @@ button:not(:disabled) {
   cursor: pointer;
 }
 
+nav[aria-label="Main"] button {
+  min-height: 44px;
+}
+
+summary {
+  min-height: 24px;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
@@ -66,7 +74,7 @@ input[type="checkbox"] {
     color: var(--color-mute);
   }
   .chip {
-    min-height: 34px;
+    min-height: 44px;
     border: 1px solid rgb(28 35 48 / 0.16);
     border-radius: 8px;
     padding: 5px 10px;
@@ -116,4 +124,16 @@ input[type="checkbox"] {
 
 @keyframes drop {
   from { opacity: 0; transform: translateY(-10px); }
+}
+
+/* People who ask for less motion get none: nothing slides, grows or fades. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

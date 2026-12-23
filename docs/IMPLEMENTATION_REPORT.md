@@ -1,3 +1,95 @@
+# Plain-language and accessibility round
+
+Goal: a story simple enough to aim at a six-year-old, with the science one switch away. That is a design target. **No child or other user has tried it**, and nothing here shows it is suitable or validated for children.
+
+## 1. Initial UX audit (build `7eb233d`)
+
+| View at 1366×768 | Controls under 44 px | axe violations |
+| --- | --- | --- |
+| Understand | 36 of 37 | none |
+| Compare | 46 of 46 | target-size ×3 |
+| Task switching | 17 of 17 | none |
+| Explorer | 58 of 58 | none |
+| Research | 88 of 90 | none |
+
+Also found: default screens led with technical names and "Stage n of 5" labels; research text sat beside the story; repeated events made the timeline long; Compare was dense; experiments had five steps before the point was clear; highlighted regions pulsed and a dot travelled along each connecting line, which redraws continuously and can read as a signal with a direction.
+
+## 2. What changed
+
+- **Science mode** (header switch, off by default) adds anatomical names, research and method detail. Qualifications stay visible with it off.
+- **Understand** is a story: headline, under 35 words, an illustrated moment, one question. Areas and relationships have plain names. The timeline groups repeated events into chapters. The ending summarises time and offers one main next step, Compare, carrying the walked path.
+- **Compare** states the main difference first, labels finished paths, separates "up to now" from "whole story", and offers two time bases.
+- **Over days** has sliders with editable numbers, 1–30 day shortcuts, selectable brain systems on one unchanging brain, and "Where could your time go instead?", which updates the 24-hour bar.
+- **Experiments** have three phases: Try it, See results, The brain. Method and full tables are expandable.
+- **Access:** 44 px minimum on the main controls, Read aloud (never automatic), reduced-motion rule, a message and word equivalents when WebGL fails, shorter phone header, choice placed above the illustration on phones.
+- **Rendering:** pulse and travelling dot removed.
+
+## 3. Component architecture
+
+- `lib/plain.ts` — every plain-language string (steps, areas, relationships, endings) and chapter grouping.
+- `lib/systems.ts` — the selectable brain systems.
+- `components/understand.tsx` — the story view; `scenario-lab.tsx` now only chooses between it and the experiment.
+- `components/read-aloud.tsx`, `time-planner.tsx`, `try-demo.tsx` — speech, freed-time planner, experiment introductions.
+- `lib/store.ts` — `science`, `system` and `moved` state.
+
+## 4. Before and after
+
+Before: `screenshots/round2-*.jpg`. After: `screenshots/round3-*.jpg` (the understand, compare, experiment, phone, zoom, science-mode and no-WebGL views).
+
+## 5. Functional checks
+
+75 unit tests pass, with new ones for plain-language coverage, chapter grouping, 0 and 1 day, 840 vs 140 checks, a 35 h difference over 14 days and allocation limits. Type check, lint and production build pass.
+
+Exercised in a browser with one-off Playwright scripts (not committed; the project has no end-to-end suite):
+
+- Two paths through each of the four scenarios to the ending and into Compare. Not every branch.
+- Back, revisiting a grouped event, Restart, Compare playback and Restart, day shortcuts, the time planner.
+- All five experiments open and close their full-screen activity. Only the reaction demonstration was completed through results and the brain step.
+
+## 6. Accessibility checks
+
+- axe (WCAG 2.0–2.2 A and AA rules): no violations on Understand, Compare, Task switching, Journal and Research at 1920×1080, 1440×900, 1366×768, 768×1024, 390×844 and 683×384. Explorer had target-size violations in the first pass; none after the header fix, rechecked at 1366×768, 390×844 and 375×812.
+- No horizontal page overflow at those sizes.
+- Keyboard only: a whole doomscrolling story to Compare; the first 24 tab stops all showed a focus ring; focus did not leave the experiment dialog.
+- Reduced motion emulated: no running animations on the experiment screen.
+- WebGL blocked by overriding `getContext`: story and Compare usable, no page errors.
+- Read aloud: silent until pressed, then Pause and Stop. The audio itself was not listened to.
+
+Controls still under 44 px (1366×768, after): Understand 5 of 30, Compare 18 of 48, Task switching 3 of 18, Explorer 53 of 58, Research 78 of 91. So the 44 px preference is **not** met everywhere.
+
+This is not a claim of WCAG 2.2 AA conformance. No screen reader was used, and 200% zoom was approximated with a 683×384 viewport.
+
+## 7. Performance
+
+Frames drawn in 120 animation frames on this development machine:
+
+| View | Drawn while still | Median / p95 frame interval |
+| --- | --- | --- |
+| Story (before removing pulse) | 120 | 8.3 / 8.4 ms |
+| Story (after) | 0 | 8.4 / 16.5 ms |
+| Story after three steps | 0 | 8.4 / 16.2 ms |
+| Explorer | 0 | 8.4 / 16.4 ms |
+| Compare | 0 | 8.4 / 16.4 ms |
+| Experiment activity | 0 | 8.3 / 8.9 ms |
+
+No low-end or physical mobile device was measured.
+
+## 8. Remaining limitations
+
+- The plain wording simplifies what brain areas do and has not been reviewed by a domain expert.
+- Explorer, Research and Journal were not rewritten; Science mode does not apply to them.
+- At 1366×768 the Compare play controls sit just below the fold.
+- At 200% zoom the brain picture is very small.
+- The memory system view says no research in the app links these routines to memory change.
+- No AWS Amplify configuration exists yet.
+
+## 9. Modified files
+
+New: `components/{understand,read-aloud,time-planner,try-demo}.tsx`, `lib/{plain,systems}.ts`.
+Changed: `app/globals.css`, `components/{brain-stage,compare-view,cumulative-chart,experience,experiment-panel,experiment-results,experiment-tasks,scenario-lab,scenario-parts,tracks}.tsx`, `engine/{BrainEngine,network}.ts`, `lib/{compare,routine,scenarios,store}.ts`, `lib/lib.test.ts`.
+
+---
+
 # Refinement round for the hackathon submission
 
 Date: 23 December 2026. The previous round's report follows below.

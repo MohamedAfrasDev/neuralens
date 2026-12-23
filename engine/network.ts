@@ -19,9 +19,7 @@ const SEGMENTS = 40;
 const REVEAL_SECONDS = 0.7;
 
 interface Drawn {
-  curve: THREE.QuadraticBezierCurve3;
   geometry: LineGeometry;
-  dot: THREE.Mesh;
 }
 
 export class NetworkView {
@@ -79,7 +77,7 @@ export class NetworkView {
         ball(point, active ? 0.0045 : 0.0035, 0xffffff, strength, 7);
         ball(point, active ? 0.0031 : 0.0023, color, strength, 8);
       }
-      this.drawn.push({ curve, geometry, dot: ball(from, 0.002, color, strength, 9) });
+      this.drawn.push({ geometry });
     }
   }
 
@@ -96,21 +94,16 @@ export class NetworkView {
     for (const { mesh, radius } of this.balls) mesh.scale.setScalar(radius * distance);
   }
 
-  /** Grows new curves and, when `flow` is on, moves a marker along each. Returns whether anything changed. */
-  update(now: number, flow: boolean): boolean {
+  /** Grows new curves until they are complete, then holds still: they show a relationship, not a signal. */
+  update(now: number, animate: boolean): boolean {
     if (!this.drawn.length) return false;
     // Without motion, curves appear complete.
-    const grown = flow ? Math.min(1, (now - this.started) / REVEAL_SECONDS) : 1;
+    const grown = animate ? Math.min(1, (now - this.started) / REVEAL_SECONDS) : 1;
     let changed = false;
-    for (const [i, { curve, geometry, dot }] of this.drawn.entries()) {
+    for (const { geometry } of this.drawn) {
       const count = Math.floor(grown * SEGMENTS);
       if (geometry.instanceCount !== count) {
         geometry.instanceCount = count;
-        changed = true;
-      }
-      dot.visible = flow && grown === 1;
-      if (dot.visible) {
-        curve.getPoint((now * 0.18 + i * 0.37) % 1, dot.position);
         changed = true;
       }
     }

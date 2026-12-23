@@ -10,6 +10,8 @@ import { DEFAULT_STATE, isolatedVolume, type ClipAxis, type ViewState } from '@/
 import { idsOf, structure } from '@/lib/anatomy';
 import { COMPARISONS } from '@/lib/compare';
 import { current, nodeAt, validPath } from '@/lib/graph';
+import { AREAS } from '@/lib/plain';
+import { SYSTEMS } from '@/lib/systems';
 import { framing, freeArea, placeLabels, type Dock } from '@/lib/layout';
 import { ANCHORS, RELATIONS } from '@/lib/relations';
 import { labelOf } from '@/lib/part-info';
@@ -52,7 +54,7 @@ function explorerFraming(width: number, height: number, isolated: boolean) {
 /** The window minus whatever panels are marked as covering it. Offsets ignore entrance animations. */
 function openArea(width: number, height: number) {
   // Below this width the panels are a sheet over the lower half of the screen.
-  if (width < 1024) return { left: 0, top: 56, right: width, bottom: height * 0.5 };
+  if (width < 1024) return { left: 0, top: 56, right: width, bottom: height * (height <= 520 ? 0.25 : 0.5) };
   const panels = [...document.querySelectorAll<HTMLElement>('[data-dock]')].map((el) => ({
     dock: el.dataset.dock as Dock,
     box: { left: el.offsetLeft, top: el.offsetTop, right: el.offsetLeft + el.offsetWidth, bottom: el.offsetTop + el.offsetHeight },
@@ -75,7 +77,7 @@ export default function BrainStage() {
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
 
   const { module, lab, view, scenarioId, structureId, labBrain, regions, report, testing } = useLab();
-  const { mode, inspectId, network, activeLink, cortex, timeline, slots, paths, ownPatterns } = useLab();
+  const { mode, inspectId, network, activeLink, cortex, timeline, slots, paths, ownPatterns, system } = useLab();
 
   const scenario = scenarioById(scenarioId);
   const node = current(scenario, validPath(scenario, paths[scenarioId]));
@@ -91,12 +93,12 @@ export default function BrainStage() {
   const sessionB = moment('b');
   const marks = useMemo(() => {
     const of = (id: string) => {
-      if (timeline.view === 'days') return { primary: idsOf(...COMPARISONS[scenarioId].reference), supporting: [] };
+      if (timeline.view === 'days') return { primary: idsOf(...(system ? SYSTEMS[system].ids : COMPARISONS[scenarioId].reference)), supporting: [] };
       const at = scenario.nodes.find((n) => n.id === id)!;
       return { primary: idsOf(...at.primary), supporting: idsOf(...at.supporting) };
     };
     return { a: of(sessionA), b: of(sessionB) };
-  }, [scenario, scenarioId, timeline.view, sessionA, sessionB]);
+  }, [scenario, scenarioId, timeline.view, sessionA, sessionB, system]);
   // The relationships on screen: the current moment's in a scenario, the step's in the lab.
   const relations = understanding && network ? node.relations : experimenting ? (labBrain?.relations ?? []) : [];
   const relationKey = relations.join(',');
@@ -119,6 +121,7 @@ export default function BrainStage() {
     return module === 'research' ? { ...base, surfaceStyle: 'atlas' } : base;
   }, [lab, module, view, node, labBrain, understanding, experimenting, mode, cortex, inspectId, activeLink]);
 
+  const science = useLab((s) => s.science);
   const marked = (id: string) => structure(id);
   const callouts: { name: string; ids: string[] }[] = !lab
     ? []
@@ -126,7 +129,8 @@ export default function BrainStage() {
       ? [
           // The selected region comes first, so it wins the space.
           ...(inspectId ? [{ name: regions.find((r) => r.id === inspectId)?.name ?? labelOf(inspectId), ids: [inspectId] }] : []),
-          ...node.primary.map(marked),
+          // Plain words by default; anatomical names in science mode.
+          ...node.primary.map((id) => (science ? marked(id) : { name: AREAS[id].tag, ids: marked(id).ids })),
         ]
       : experimenting
         ? (labBrain?.labels ?? [])
@@ -151,7 +155,7 @@ export default function BrainStage() {
     engineRef.current = engine;
     set({ engine });
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    engine.pulse = !reduced;
+    engine.animate = !reduced;
     engine.setInteractive(false);
     engine.onHover = (id, x, y) => setHover(id ? { id, x, y } : null);
     engine.onSection = (status, message) => set({ section: { status, message } });
