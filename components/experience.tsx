@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { formatRoute, parseRoute } from '@/lib/route';
+import { chapterAt, story } from '@/lib/story';
 import { MODULES, useLab, type Module } from '@/lib/store';
 import { CognitiveLab } from './cognitive-lab';
 import { CompareView } from './compare-view';
@@ -13,6 +14,7 @@ import { EvidenceLibrary } from './evidence-library';
 import { Explorer } from './explorer';
 import { ExplorerToolbar } from './explorer-toolbar';
 import { ScenarioLab } from './scenario-lab';
+import { Story } from './story';
 
 // WebGL only, so never rendered on the server.
 const BrainStage = dynamic(() => import('./brain-stage'), { ssr: false });
@@ -36,27 +38,51 @@ export function Experience() {
   const science = useLab((s) => s.science);
   const comparing = useLab((s) => s.module === 'scenarios' && s.mode === 'compare');
 
+  // One controller for the whole story: the scroll position becomes a chapter position, which the
+  // stage turns into a camera, and which decides the chapter, the panel reveal and the lab.
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const state = { p: 0 };
+    let anchors: number[] = [0];
+    let max = 1;
+    const measure = () => {
+      const height = window.innerHeight;
+      max = Math.max(1, document.documentElement.scrollHeight - height);
+      const sections = [...document.querySelectorAll<HTMLElement>('[data-chapter]')];
+      anchors = sections.map((el, i) =>
+        i === sections.length - 1 ? max : i === 0 ? 0 : el.offsetTop + Math.max(0, (el.offsetHeight - height) / 2),
+      );
+    };
+    const apply = () => {
+      const at = chapterAt(state.p * max, anchors, window.innerHeight * 0.2);
+      // Less motion: each chapter is a still picture, swapped halfway between.
+      story.s = reduced ? Math.round(at) : at;
+      const last = anchors.length - 1;
+      root.current?.style.setProperty('--reveal', String(Math.min(1, Math.max(0, (story.s - (last - 1)) * 1.4 - 0.4))));
+      const { lab, chapter, set } = useLab.getState();
+      const next = Math.round(story.s);
+      const done = state.p > 0.985;
+      if (next !== chapter || done !== lab) set({ chapter: next, lab: done });
+    };
     const context = gsap.context(() => {
-      const timeline = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '#story', start: 'top top', end: 'bottom bottom', scrub: 0.6 },
-        onUpdate() {
-          const done = this.progress() > 0.985;
-          if (done !== useLab.getState().lab) useLab.getState().set({ lab: done });
+      gsap.to(state, {
+        p: 1,
+        ease: 'none',
+        onUpdate: apply,
+        scrollTrigger: {
+          start: 0,
+          end: 'max',
+          scrub: reduced ? true : 0.5,
+          onRefresh: (self) => {
+            measure();
+            state.p = self.progress;
+            apply();
+          },
         },
       });
-      timeline
-        .to('[data-hero]', { autoAlpha: 0, y: -60, duration: 0.18 }, 0.12)
-        .to('[data-cue]', { autoAlpha: 0, duration: 0.05 }, 0.02)
-        .fromTo('[data-line="1"]', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.08 }, 0.3)
-        .to('[data-line="1"]', { autoAlpha: 0, y: -40, duration: 0.08 }, 0.46)
-        .fromTo('[data-line="2"]', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.08 }, 0.55)
-        .to('[data-line="2"]', { autoAlpha: 0, y: -40, duration: 0.08 }, 0.72)
-        .fromTo(root.current, { '--reveal': 0 }, { '--reveal': 1, duration: 0.2 }, 0.78)
-        .to({}, { duration: 0.02 }, 0.98);
     }, root);
+    measure();
     // The story's height follows the viewport, so a resize would otherwise drop the user out of the lab.
     const stay = () => {
       if (useLab.getState().lab) window.scrollTo(0, document.documentElement.scrollHeight);
@@ -99,27 +125,31 @@ export function Experience() {
     return () => context.revert();
   }, [current]);
 
-  function enter(next?: Module) {
-    if (next) useLab.getState().set({ module: next });
+  /** Skips to a place in the laboratory. */
+  function enter(next: Module, hash?: string) {
+    const route = hash ? parseRoute(hash) : null;
+    useLab.getState().set(route ?? { module: next });
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduced ? 'auto' : 'smooth' });
   }
 
   return (
     <main ref={root} style={{ '--reveal': 0 } as React.CSSProperties}>
-      <div id="story" className="h-[450vh]" aria-hidden />
-
       <BrainStage />
 
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-between gap-3 px-4 max-sm:gap-1 max-sm:px-1.5 md:px-8">
         <button
-          className={`pointer-events-auto font-serif text-2xl italic tracking-tight ${lab ? 'max-sm:sr-only' : ''}`}
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="NeuraLens. Home"
+          className={`pointer-events-auto min-h-11 font-serif text-2xl italic tracking-tight ${lab ? 'max-sm:text-lg' : ''}`}
+          onClick={() => {
+            window.history.replaceState(null, '', window.location.pathname);
+            window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+          }}
         >
           NeuraLens.
         </button>
         <nav aria-label="Main" className="pointer-events-auto flex min-w-0 gap-0.5 max-sm:gap-0 overflow-x-auto text-[12px] [scrollbar-width:none] md:gap-1 md:text-[13px]">
-          {MODULES.map(([id, label]) => (
+          {MODULES.map(([id, label, long]) => (
             <button
               key={id}
               onClick={() => (lab ? useLab.getState().set({ module: id }) : enter(id))}
@@ -128,7 +158,9 @@ export function Experience() {
                 lab && current === id ? 'font-medium text-anatomy' : 'text-mute'
               } ${!lab && (id === 'experiments' || id === 'journal') ? 'max-md:hidden' : ''}`}
             >
-              {!lab && id === 'explorer' ? 'Explore' : label}
+              {/* The explorer's toolbar shares this row, so the long names wait for a wider window there. */}
+              <span className={lab && current === 'explorer' ? '2xl:hidden' : 'xl:hidden'}>{label}</span>
+              <span className={`hidden ${lab && current === 'explorer' ? '2xl:inline' : 'xl:inline'}`}>{long}</span>
             </button>
           ))}
         </nav>
@@ -151,41 +183,14 @@ export function Experience() {
             lab ? (current === 'explorer' ? 'invisible' : 'hidden') : ''
           }`}
         >
-          Explore brain
+          Skip intro
         </button>
       </header>
 
-      <section
-        data-hero
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-10 flex flex-col items-center bg-gradient-to-t from-ink via-ink/75 to-transparent px-6 pb-16 pt-32 text-center"
-      >
-        <h1 className="max-w-4xl text-balance font-serif text-[clamp(2.5rem,6.4vw,5.75rem)] font-light leading-[0.98] tracking-[-0.02em]">
-          Understand the brain behind <em className="text-select">your behavior.</em>
-        </h1>
-        <p className="mt-5 max-w-md text-balance text-[15px] leading-relaxed text-mute">
-          Explore the neuroscience behind your everyday thoughts, habits and decisions.
-        </p>
-      </section>
-      <p data-cue className="eyebrow pointer-events-none fixed inset-x-0 bottom-5 z-10 text-center">
-        {error ? '' : ready ? 'Scroll to explore' : `${status}…`}
-      </p>
-
-      {[
-        ['1', 'Every habit has a biology.', 'Attention, reward and control are processes you can learn about.'],
-        ['2', '102 regions. One connected system.', 'Nothing here works alone. Turn it, cut it open, ask what it does.'],
-      ].map(([n, title, text]) => (
-        <div
-          key={n}
-          data-line={n}
-          className="pointer-events-none invisible fixed inset-x-0 bottom-[9vh] z-10 px-6 text-center [text-shadow:0_2px_24px_#f4f2ed]"
-        >
-          <p className="font-serif text-[clamp(1.8rem,3.6vw,3.2rem)] font-light">{title}</p>
-          <p className="mt-2 text-sm text-mute">{text}</p>
-        </div>
-      ))}
+      <Story enter={enter} ready={ready} status={error ? '' : status} />
 
       {error && (
-        <p role="alert" className="glass fixed bottom-2 left-1/2 z-40 w-max max-w-[92vw] -translate-x-1/2 px-4 py-2 text-center text-[13px]">
+        <p role="alert" className={`glass fixed left-1/2 z-40 ${lab ? 'bottom-2' : 'top-16'} w-max max-w-[92vw] -translate-x-1/2 px-4 py-2 text-center text-[13px]`}>
           The 3D brain picture cannot be shown on this device. Everything it shows is also written out in words.
           <span className="block text-[11.5px] text-mute">{error}</span>
         </p>

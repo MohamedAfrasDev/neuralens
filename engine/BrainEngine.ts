@@ -94,8 +94,8 @@ const VIEW_DIRECTIONS: Record<ViewDirection, [number, number, number]> = {
   inferior: [0, -1, -0.001],
 };
 
-const IVORY = new THREE.Color(0xe7decc);
-const IVORY_DEEP = new THREE.Color(0xd6c3a4);
+const IVORY = new THREE.Color(0xe2d8c5);
+const IVORY_DEEP = new THREE.Color(0xcdb795);
 const SELECTED = new THREE.Color(0x9a4a30);
 const HOVER = new THREE.Color(0x3d7d8a);
 /** Faded context. Ivory at low opacity would vanish into the light page. */
@@ -151,23 +151,80 @@ interface Region {
   opacity: number;
 }
 
+/**
+ * How enclosed each vertex is, 0 (open or convex) to 1 (deep in a fold), from the surface's own
+ * shape. It only tones the colour; no vertex moves. Baked once, so folds read without a render pass.
+ */
+export function cavity(geometry: THREE.BufferGeometry): Float32Array {
+  const p = geometry.attributes.position;
+  const index = geometry.index;
+  if (!geometry.attributes.normal) geometry.computeVertexNormals();
+  const n = geometry.attributes.normal;
+  const count = p.count;
+  const sum = new Float32Array(count * 3);
+  const degree = new Float32Array(count);
+  const corners = index ? index.count : count;
+  const at = (i: number) => (index ? index.getX(i) : i);
+  const each = (visit: (a: number, b: number) => void) => {
+    for (let t = 0; t + 2 < corners; t += 3) {
+      const a = at(t), b = at(t + 1), c = at(t + 2);
+      visit(a, b); visit(b, c); visit(c, a);
+    }
+  };
+  each((a, b) => {
+    sum[a * 3] += p.getX(b); sum[a * 3 + 1] += p.getY(b); sum[a * 3 + 2] += p.getZ(b); degree[a]++;
+    sum[b * 3] += p.getX(a); sum[b * 3 + 1] += p.getY(a); sum[b * 3 + 2] += p.getZ(a); degree[b]++;
+  });
+  let value = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    const d = degree[i];
+    if (!d) continue;
+    // Neighbours that sit above the surface, along its normal, mean a hollow.
+    const x = sum[i * 3] / d - p.getX(i), y = sum[i * 3 + 1] / d - p.getY(i), z = sum[i * 3 + 2] / d - p.getZ(i);
+    value[i] = x * n.getX(i) + y * n.getY(i) + z * n.getZ(i);
+  }
+  // Spread it over neighbouring vertices, so a whole fold darkens and not one line of it.
+  let next = new Float32Array(count);
+  const weight = new Float32Array(count);
+  for (let pass = 0; pass < 14; pass++) {
+    next.set(value);
+    weight.fill(1);
+    each((a, b) => {
+      next[a] += value[b]; weight[a]++;
+      next[b] += value[a]; weight[b]++;
+    });
+    for (let i = 0; i < count; i++) next[i] /= weight[i];
+    [value, next] = [next, value];
+  }
+  for (let i = 0; i < count; i++) value[i] = Math.min(1, Math.max(0, value[i] * 52));
+  return value;
+}
+
+function addCavity(geometry: THREE.BufferGeometry): void {
+  geometry.setAttribute('cavity', new THREE.BufferAttribute(cavity(geometry), 1));
+}
+
 /** Shared by every surface material: 1 darkens inner faces, 0 shades them like the outside. */
 const insideShade = { value: 1 };
 
 function createSurfaceMaterial(info: RegionInfo): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: info.group === 'cortex' ? IVORY : IVORY_DEEP,
-    roughness: 0.56,
+    roughness: 0.68,
     metalness: 0,
     side: THREE.DoubleSide,
-    envMapIntensity: 0.35,
+    envMapIntensity: 0.16,
   });
   // Surfaces are open shells. Shade their insides darker so a clip never reads as a solid section.
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uInside = insideShade;
-    shader.fragmentShader = `uniform float uInside;\n${shader.fragmentShader}`.replace(
+    shader.vertexShader = `attribute float cavity;\nvarying float vCavity;\n${shader.vertexShader}`.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\n  vCavity = cavity;',
+    );
+    shader.fragmentShader = `uniform float uInside;\nvarying float vCavity;\n${shader.fragmentShader}`.replace(
       '#include <color_fragment>',
-      '#include <color_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= mix(vec3(1.0), vec3(0.50, 0.40, 0.40), uInside);',
+      '#include <color_fragment>\n  diffuseColor.rgb *= mix(vec3(1.0), vec3(0.50, 0.40, 0.33), vCavity);\n  if (!gl_FrontFacing) diffuseColor.rgb *= mix(vec3(1.0), vec3(0.50, 0.40, 0.40), uInside);',
     );
     // Ghosted surfaces get denser toward their silhouette so folds stay readable.
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -247,6 +304,7 @@ export class BrainEngine {
     this.basePixelRatio = Math.min(window.devicePixelRatio, coarse ? 1.5 : 2);
     this.renderer.setPixelRatio(this.basePixelRatio);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
+    this.renderer.toneMappingExposure = 0.86;
     this.renderer.localClippingEnabled = true;
     const canvas = this.renderer.domElement;
     canvas.style.touchAction = 'none';
@@ -260,16 +318,17 @@ export class BrainEngine {
     pmrem.dispose();
 
     // Lights ride with the camera so every viewing angle is evenly lit.
-    const key = new THREE.DirectionalLight(0xfff4e6, 2.1);
-    key.position.set(-1.4, 1.2, 0.55);
-    const fill = new THREE.DirectionalLight(0xdfe9ff, 0.3);
-    fill.position.set(1.4, -0.2, 0.6);
-    const rim = new THREE.DirectionalLight(0x84c9de, 0.5);
+    // One soft key from the upper left, a weak fill, and a warm edge from behind.
+    const key = new THREE.DirectionalLight(0xfff3e4, 1.85);
+    key.position.set(-1.8, 1.4, 0.25);
+    const fill = new THREE.DirectionalLight(0xe8edf5, 0.2);
+    fill.position.set(1.5, -0.3, 0.6);
+    const rim = new THREE.DirectionalLight(0xffe6c8, 0.7);
     rim.position.set(0.3, 1, -2);
     // A light aims at its target; keeping the target on the camera makes the rim follow the view.
     rim.target.position.set(0, 0, -1);
     this.camera.add(key, fill, rim, rim.target);
-    this.scene.add(this.camera, this.model, new THREE.HemisphereLight(0xffffff, 0x3a332d, 0.28));
+    this.scene.add(this.camera, this.model, new THREE.HemisphereLight(0xfff8ee, 0x2e2620, 0.16));
 
     this.planeOutline = new THREE.LineLoop(
       new THREE.BufferGeometry(),
@@ -351,6 +410,7 @@ export class BrainEngine {
         triangles += (geometry.index?.count ?? geometry.attributes.position.count) / 3;
         vertices += geometry.attributes.position.count;
         computeBoundsTree.call(geometry);
+        addCavity(geometry);
         (mesh.material as THREE.Material).dispose();
         const surface = mesh as Region['mesh'];
         surface.material = createSurfaceMaterial(info);
@@ -1010,6 +1070,11 @@ export class BrainEngine {
     this.onCut(ids);
   }
 
+  /** Fetches the cross-section assets ahead of the first cut. */
+  preloadSection(): void {
+    if (this.regions.size) void this.loadSection();
+  }
+
   private async loadSection(): Promise<void> {
     const path = this.assets?.sectionPath;
     if (!path || this.sectionStatus !== 'idle') return;
@@ -1047,6 +1112,7 @@ export class BrainEngine {
       if (!mesh) throw new Error(`${id} volume: region_id missing`);
       if (this.disposed) return;
       computeBoundsTree.call(mesh.geometry);
+      addCavity(mesh.geometry);
       (mesh.material as THREE.Material).dispose();
       const volume = mesh as Region['mesh'];
       volume.material = createSurfaceMaterial(this.regions.get(id)!.info);

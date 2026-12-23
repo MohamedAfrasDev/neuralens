@@ -1,4 +1,107 @@
-# Visual restyle
+# NeuraLens: implementation report
+
+## Scroll story and beginner-first Explorer
+
+### 1. What was there before
+
+- The landing page was a 450vh spacer with fixed text over it. The brain made one full turn and only its position and angle changed.
+- Two overlay lines ("Every habit has a biology", "102 regions") carried no new information.
+- The Explorer opened on a list of anatomical names and an empty right panel.
+- The ivory surface was close to clipping to white, so folds read flat.
+- It already had one canvas, one model, the section system and the hash routes. All are reused.
+
+### 2. Landing page
+
+Real document sections scroll over the one fixed canvas. Each holds with `position: sticky` while the brain settles; scrolling is native.
+
+| Chapter | Text | Brain |
+|---|---|---|
+| Hero | headline, "Start exploring", "Explore the brain" | centred, left side |
+| Habit | "Why is it so hard to put your phone down?", still phone alert, "Explore this habit" | right half, ghosted cortex, noticing / rewards / choosing marked |
+| Parts | four function choices, "Explore further" | centre, atlas colours until a choice |
+| Inside | corpus callosum and brain stem | left half, sagittal cut sweeps in |
+| Choose | explore, habits, experiment | above the three entries, front-right view |
+| Explorer | panels slide in | anatomical, default camera |
+
+### 3. Animation and state
+
+- One ScrollTrigger (`components/experience.tsx`) turns scroll position into a chapter position from 0 to 5 (`lib/story.ts`, `chapterAt`).
+- The stage reads it each frame for camera and framing. React state changes only when the chapter or the stepped cut position changes.
+- Surface opacity fades between chapters. The cut moves in steps of 0.02 and is applied only once the capped section has loaded, so a hollow clip is never shown.
+- Story state is separate from the Explorer's view state, so highlights, opacity and clipping do not leak into the Explorer. Once there, scrolling no longer sets the pose.
+- Reduced motion: no scrub or interpolation; each chapter is a still picture.
+- No idle rotation was added. The hero keeps its slight pointer parallax.
+
+### 4. Rendering
+
+- Softer key and fill, warm rim, lower exposure and environment light, rougher material.
+- Fold shading: a per-vertex value baked at load from the surface's own shape darkens hollows. No geometry changes and no extra render pass.
+
+### 5. Functional exploration
+
+`lib/functions.ts` groups existing parts; research comes from the existing `PARTS` entries. No new citations.
+
+| Function | Parts marked |
+|---|---|
+| Thinking and planning | superior and rostral middle frontal, frontal pole, caudal anterior cingulate |
+| Learning and memory | hippocampus, entorhinal, parahippocampal |
+| Paying attention | superior and inferior parietal, caudal middle frontal |
+| Emotions | amygdala, insula, rostral anterior cingulate |
+| Seeing and hearing | occipital parcels, fusiform, transverse and superior temporal |
+| Movement | precentral, paracentral, caudate, putamen, cerebellar cortex |
+| Sleep | brain stem, thalamus, ventral diencephalon |
+
+The region panel shows name, one plain line, main roles and an everyday example, with location, related structures and research behind disclosures (open in Science mode). The plain lines and examples are new wording.
+
+Navigation now reads "Explore the brain / Understand habits / Try experiments / The science / My journal" where there is room, with short names otherwise. The wordmark returns home.
+
+### 6. Screenshots
+
+`docs/screenshots/round5-before-*` and `round5-after-*`, at 1440 and 390 wide. `round5-before-explorer-1440` and `round5-after-explorer-1440` share a camera angle.
+
+### 7. Performance
+
+Production build, Chromium on Windows 11, Intel Arc 140T, one run each.
+
+| | Before | After |
+|---|---|---|
+| Ready, 1440 / 390 | 0.54 / 0.83 s | 0.93 / 0.92 s |
+| Frame while scrolling the story, median / p95 | 8.3 / 8.4 ms | 8.3 / 8.4 ms |
+| Long tasks while scrolling | 0 ms | about 60 ms |
+| Worst single frame | not measured | 58 to 92 ms |
+| JS heap after scrolling, 1440 / 390 | 65 / 81 MB | 151 / 245 MB |
+
+The longer load includes the fold-shading bake (not timed on its own). The story now loads the section assets and some closed volumes that were loaded on demand before; 11.6 MB of resources after a full scroll. No phone hardware was tested.
+
+### 8. Accessibility
+
+- axe (WCAG 2.0 to 2.2 A/AA rules): no violations on six story states and one Explorer function state, at 1440 and 390 wide.
+- Keyboard: tab order from the wordmark through navigation to the hero buttons; "Start exploring" moves focus to the next chapter.
+- Reduced motion and blocked WebGL were exercised. Without WebGL all text and the function panels work, under a notice.
+- Not done: screen-reader testing, or testing with children or any users. This is not a claim of validation for children.
+
+### 9. Tests and checks
+
+- 90 unit tests pass (15 new in `lib/story.test.ts`), type check and lint clean, production build succeeds.
+- Browser, at 1920x1080, 1440x900, 1366x768, 768x1024 and 390x844: all chapters, a function, a region, both browse modes keeping the selection, no horizontal overflow.
+- Also exercised: rapid and reverse scrolling, refresh mid-story, resize in the Explorer, the landing entry points, deep links to scenarios, compare, experiments, research and journal, search, isolate and show all, a coronal cut, manual rotation.
+- Not re-run: taking the timed experiments, saving to the journal, operating Compare.
+
+### 10. Files
+
+New: `components/story.tsx`, `lib/functions.ts`, `lib/story.ts`, `lib/story.test.ts`. Changed: `components/{experience,brain-stage,explorer,explorer-toolbar,icons}.tsx`, `engine/BrainEngine.ts`, `lib/store.ts`.
+
+### 11. Limitations
+
+- Function groups and everyday wording are not reviewed by a specialist.
+- Fold shading is baked per part; faint pits show on the cerebellum and a few gyri.
+- On a phone, only three navigation items show before the introduction ends.
+- The story demonstrates the sagittal cut only.
+- No AWS Amplify configuration exists in the repository.
+
+---
+
+# Earlier rounds
 
 Direction: a printed anatomy monograph. Warm paper on a stone wall, hairline rules, square corners, serif running heads, Schibsted Grotesk for text, burnt sienna and petrol as the only pigments.
 

@@ -121,7 +121,7 @@ export function ExplorerToolbar() {
           onClick={() => {
             const { quality, sectionStyle } = view;
             patch({ ...DEFAULT_STATE, quality, sectionStyle });
-            set({ structureId: null });
+            set({ structureId: null, func: null });
             look('default');
           }}
         >

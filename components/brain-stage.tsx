@@ -3,7 +3,6 @@
 /** The one canvas and the one model. Everything else is HTML layered above it. */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BrainEngine, viewPose, type Pose } from '@/engine/BrainEngine';
 import { WHITE_MATTER, WHITE_MATTER_ID } from '@/engine/section';
 import { DEFAULT_STATE, isolatedVolume, type ClipAxis, type ViewState } from '@/engine/state';
@@ -13,6 +12,8 @@ import { current, nodeAt, validPath } from '@/lib/graph';
 import { AREAS } from '@/lib/plain';
 import { SYSTEMS } from '@/lib/systems';
 import { framing, freeArea, placeLabels, type Dock } from '@/lib/layout';
+import { functionById } from '@/lib/functions';
+import { CHAPTERS, HABIT_GROUPS, chapterFraming, chapterPose, chapterView, cutPosition, story } from '@/lib/story';
 import { ANCHORS, RELATIONS } from '@/lib/relations';
 import { labelOf } from '@/lib/part-info';
 import { scenarioById } from '@/lib/scenarios';
@@ -31,10 +32,6 @@ const FACING: Record<ClipAxis, [string, string]> = {
   coronal: ['Seen from the front · patient right is screen-left', 'Seen from behind · patient right is screen-right'],
   axial: ['Seen from above · patient right is screen-right', 'Seen from below · patient right is screen-left'],
 };
-
-/** The story turns the brain one full revolution and lands on the explorer's default view. */
-const HERO: Pose = { azimuth: -90, elevation: 8 };
-const LANDING: Pose = { azimuth: viewPose('default').azimuth - 360, elevation: viewPose('default').elevation };
 
 /** The explorer's side panels and bars are fixed sizes, so its framing is worked out from them. */
 function explorerFraming(width: number, height: number, isolated: boolean) {
@@ -73,11 +70,14 @@ export default function BrainStage() {
   const labels = useRef(new Map<string, HTMLDivElement>());
   const frame = useRef({ x: 0, y: 0, zoom: 1 });
   const area = useRef({ left: 0, top: 56, right: 9999, bottom: 9999 });
-  const story = useRef({ p: 0, px: 0, py: 0 });
+  const cutRef = useRef<number | null>(null);
+  const [cutAt, setCutAt] = useState<number | null>(null);
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
 
   const { module, lab, view, scenarioId, structureId, labBrain, regions, report, testing } = useLab();
   const { mode, inspectId, network, activeLink, cortex, timeline, slots, paths, ownPatterns, system } = useLab();
+  const { chapter, preview, func, explore } = useLab();
+  const sectionReady = useLab((s) => s.section.status === 'ready');
 
   const scenario = scenarioById(scenarioId);
   const node = current(scenario, validPath(scenario, paths[scenarioId]));
@@ -105,7 +105,11 @@ export default function BrainStage() {
   const look = understanding ? node.view : comparing ? 'left' : experimenting ? (labBrain?.view ?? 'default') : 'default';
 
   const effective = useMemo<ViewState>(() => {
-    if (!lab) return DEFAULT_STATE;
+    if (!lab) {
+      const shown = chapterView(chapter, preview);
+      const cutting = cutAt !== null && sectionReady;
+      return cutting ? { ...shown, shadeInside: true, clip: { axis: 'sagittal', position: cutAt, flip: false } } : shown;
+    }
     if (module === 'explorer') return view;
     // Lessons ghost and highlight open parcels, where dark inner faces read as stains.
     const base = { ...DEFAULT_STATE, quality: view.quality, shadeInside: false };
@@ -119,12 +123,18 @@ export default function BrainStage() {
     if (module === 'scenarios' && mode === 'compare') return base;
     if (experimenting) return labBrain ? { ...base, cortexOpacity: 0.15, highlightIds: labBrain.primary, supportIds: labBrain.supporting } : base;
     return base;
-  }, [lab, module, view, node, labBrain, understanding, experimenting, mode, cortex, inspectId, activeLink]);
+  }, [lab, module, view, node, labBrain, understanding, experimenting, mode, cortex, inspectId, activeLink, chapter, preview, cutAt, sectionReady]);
 
   const science = useLab((s) => s.science);
   const marked = (id: string) => structure(id);
   const callouts: { name: string; ids: string[] }[] = !lab
-    ? []
+    ? CHAPTERS[chapter] === 'habit'
+      ? HABIT_GROUPS.map((g) => ({ name: g.tag, ids: g.ids }))
+      : CHAPTERS[chapter] === 'parts' && preview
+        ? functionById(preview).groups.map((g) => ({ name: g.tag, ids: g.ids }))
+        : CHAPTERS[chapter] === 'inside' && effective.clip.axis
+          ? [{ name: 'Corpus callosum', ids: ['sub_cc_central'] }, { name: 'Brain stem', ids: ['sub_brain_stem'] }]
+          : []
     : understanding
       ? [
           // The selected region comes first, so it wins the space.
@@ -134,16 +144,20 @@ export default function BrainStage() {
         ]
       : experimenting
         ? (labBrain?.labels ?? [])
-        : module === 'explorer' && structureId && view.highlightIds.length && !view.clip.axis
-          ? [marked(structureId)]
+        : module === 'explorer' && view.highlightIds.length && !view.clip.axis
+          ? explore === 'function' && func && !structureId && !view.selectedId
+            ? functionById(func).groups.map((g) => ({ name: science ? g.name : g.tag, ids: g.ids }))
+            : structureId
+              ? [marked(structureId)]
+              : []
           : [];
   const targets = useRef(new Map<string, string[]>());
+  const shownRef = useRef<ViewState>(DEFAULT_STATE);
   useEffect(() => {
     targets.current = new Map(callouts.map((c) => [c.name, c.ids]));
   });
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
     const { set } = useLab.getState();
     let engine: BrainEngine;
     try {
@@ -166,7 +180,7 @@ export default function BrainStage() {
       if (s.module === 'scenarios') return s.set({ inspectId: id });
       if (s.module !== 'explorer' || (!id && s.view.isolatedIds)) return;
       s.patch({ selectedId: id === WHITE_MATTER_ID ? null : id, highlightIds: [] });
-      s.set({ structureId: null });
+      s.set(id ? { structureId: null } : { structureId: null, func: null });
     };
     // A volume that fails to load must not leave the open patch looking like an isolated solid.
     engine.onVolumeError = (id) => {
@@ -186,7 +200,7 @@ export default function BrainStage() {
         'pointermove',
         (e) => {
           if (useLab.getState().lab || e.pointerType !== 'mouse') return;
-          gsap.to(story.current, {
+          gsap.to(story, {
             px: e.clientX / window.innerWidth - 0.5,
             py: e.clientY / window.innerHeight - 0.5,
             duration: 0.9,
@@ -226,49 +240,57 @@ export default function BrainStage() {
     };
   }, []);
 
-  // Scroll drives the camera until the laboratory opens.
+  // The story drives the camera until the laboratory opens.
   useEffect(() => {
     const engine = engineRef.current;
     if (!engine || !report) return;
-    const state = story.current;
     const ease = gsap.parseEase('power2.inOut');
     const apply = () => {
-      const { lab, module } = useLab.getState();
+      const { lab, module, preview, view } = useLab.getState();
       // React detaches the ref before effect cleanup, so a last tick can arrive without it.
       if (!host.current) return;
       const { clientWidth: width, clientHeight: height } = host.current;
-      if (lab && state.p > 0.999) {
+      if (lab) {
         const f = frame.current;
         engine.setFraming(f.x, f.y, f.zoom);
         return;
       }
-      const t = ease(gsap.utils.clamp(0, 1, (state.p - 0.14) / 0.72));
-      const still = 1 - gsap.utils.clamp(0, 1, state.p / 0.3);
+      const from = Math.min(CHAPTERS.length - 2, Math.floor(story.s));
+      const t = ease(story.s - from);
+      const last = CHAPTERS.length - 1;
+      const at = (i: number) => ({
+        pose: chapterPose(i, viewPose('default'), preview),
+        frame: i === last ? labFraming(module, width, height, view.isolatedIds !== null) : chapterFraming(i, width, height),
+      });
+      const a = at(from), b = at(from + 1);
+      const mix = gsap.utils.interpolate;
+      // The shorter way round.
+      const turn = ((b.pose.azimuth - a.pose.azimuth + 540) % 360) - 180;
+      const still = 1 - gsap.utils.clamp(0, 1, story.s / 0.5);
+      // A camera flight from a button press has finished its job once the story moves the camera.
+      flight.current?.kill();
       engine.setPose({
-        azimuth: gsap.utils.interpolate(HERO.azimuth, LANDING.azimuth, t) + state.px * 28 * still,
-        elevation: gsap.utils.interpolate(HERO.elevation, LANDING.elevation, t) + state.py * 16 * still,
+        azimuth: a.pose.azimuth + turn * t + story.px * 16 * still,
+        elevation: mix(a.pose.elevation, b.pose.elevation, t) + story.py * 10 * still,
       });
-      const to = labFraming(module, width, height);
-      const hero = { x: 0, y: -0.1, zoom: width < height ? 1.05 : 0.95 };
-      engine.setFraming(
-        gsap.utils.interpolate(hero.x, to.x, t),
-        gsap.utils.interpolate(hero.y, to.y, t),
-        gsap.utils.interpolate(hero.zoom, to.zoom, t),
-      );
+      engine.setFraming(mix(a.frame.x, b.frame.x, t), mix(a.frame.y, b.frame.y, t), mix(a.frame.zoom, b.frame.zoom, t));
+      // Labels may go anywhere the brain can be.
+      area.current = { left: 0, top: 64, right: width, bottom: width < 1024 ? height * 0.46 : height };
     };
-    const context = gsap.context(() => {
-      gsap.to(state, {
-        p: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: '#story', start: 'top top', end: 'bottom bottom', scrub: 0.6 },
-      });
-    });
     let last = '';
     const tick = () => {
       // Only touch the camera when an input changed, so it never fights the user in the lab.
       const f = frame.current;
-      const { lab } = useLab.getState();
-      const key = `${state.p}|${state.px}|${state.py}|${lab}|${f.x}|${f.y}|${f.zoom}|${window.innerWidth}x${window.innerHeight}`;
+      const { lab, preview, section, cut } = useLab.getState();
+      const clip = lab ? null : cutPosition(story.s);
+      if (!lab && story.s > 1.6 && story.s < 4) engine.preloadSection();
+      // Never a hollow surface clip: the plane waits until the capped section has loaded.
+      const usable = section.status === 'ready' ? clip : null;
+      if (usable !== cutRef.current) {
+        cutRef.current = usable;
+        setCutAt(usable);
+      }
+      const key = `${story.s}|${story.px}|${story.py}|${lab}|${preview}|${cut.length}|${f.x}|${f.y}|${f.zoom}|${window.innerWidth}x${window.innerHeight}`;
       if (key === last) return;
       last = key;
       apply();
@@ -276,7 +298,6 @@ export default function BrainStage() {
     gsap.ticker.add(tick);
     return () => {
       gsap.ticker.remove(tick);
-      context.revert();
     };
   }, [report]);
 
@@ -289,7 +310,7 @@ export default function BrainStage() {
     let pending = 0;
     const place = (duration: number) => {
       const { clientWidth, clientHeight } = element;
-      area.current = module === 'explorer' ? { left: 0, top: 56, right: clientWidth, bottom: clientHeight } : openArea(clientWidth, clientHeight);
+      if (lab) area.current = module === 'explorer' ? { left: 0, top: 56, right: clientWidth, bottom: clientHeight } : openArea(clientWidth, clientHeight);
       gsap.to(frame.current, { ...labFraming(module, clientWidth, clientHeight, isolated), duration, ease: 'power3.inOut', overwrite: true });
     };
     const soon = () => {
@@ -323,7 +344,24 @@ export default function BrainStage() {
     engine.setInteractive(lab);
     // Facing a new cut wins over a camera flight that is still under way.
     if (effective.clip.axis) flight.current?.kill();
-    engine.setState(effective);
+    const from = shownRef.current.cortexOpacity;
+    const show = (state: ViewState) => {
+      shownRef.current = state;
+      engine.setState(state);
+    };
+    // Between chapters the outer surface fades and does not pop. Turning a cut is left to the engine.
+    if (lab || !engine.animate || from === effective.cortexOpacity || effective.clip.axis) {
+      show(effective);
+      return;
+    }
+    const fade = { opacity: from };
+    const tween = gsap.to(fade, {
+      opacity: effective.cortexOpacity,
+      duration: 0.5,
+      ease: 'power1.inOut',
+      onUpdate: () => show({ ...effective, cortexOpacity: fade.opacity }),
+    });
+    return () => void tween.kill();
   }, [effective, lab, report]);
 
   useEffect(() => {
@@ -357,8 +395,9 @@ export default function BrainStage() {
   useEffect(() => {
     if (!report || !lab) return;
     if (module === 'explorer' && useLab.getState().view.clip.axis) return;
-    window.dispatchEvent(new CustomEvent('brain:look', { detail: viewPose(look) }));
-  }, [module, node, lab, report, look]);
+    const chosen = module === 'explorer' && explore === 'function' && func ? functionById(func).view : null;
+    window.dispatchEvent(new CustomEvent('brain:look', { detail: chosen ?? viewPose(look) }));
+  }, [module, node, lab, report, look, func, explore]);
 
   // Callouts follow their structure on every rendered frame.
   useEffect(() => {
@@ -402,10 +441,14 @@ export default function BrainStage() {
   const name = hover && [...regions, WHITE_MATTER].find((r) => r.id === hover.id)?.name;
   const clip = effective.clip;
 
+  const shownNames = callouts.map((c) => c.name).join(', ');
+
   return (
     <>
       <div
         ref={host}
+        role="img"
+        aria-label={shownNames ? `3D model of a human brain. Marked: ${shownNames}.` : '3D model of a human brain.'}
         className={`fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#e4e2dc_0%,#c6c3bb_88%)] ${
           lab ? '' : 'pointer-events-none'
         }`}

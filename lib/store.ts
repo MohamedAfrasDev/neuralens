@@ -7,16 +7,18 @@ import type { ExperimentId, Outcome } from '@/lib/experiment-guides';
 import type { RelationId } from '@/lib/relations';
 import type { Moved } from '@/lib/routine';
 import type { SystemId } from '@/lib/systems';
+import type { FunctionId } from '@/lib/functions';
 import type { BrainEngine, LoadReport, SectionStatus } from '@/engine/BrainEngine';
 
 export type Module = 'explorer' | 'scenarios' | 'experiments' | 'research' | 'journal';
 export type ScenarioMode = 'understand' | 'compare' | 'experiment';
-export const MODULES: [Module, string][] = [
-  ['explorer', 'Explorer'],
-  ['scenarios', 'Scenarios'],
-  ['experiments', 'Experiments'],
-  ['research', 'Research'],
-  ['journal', 'Journal'],
+/** Each with a short name for narrow windows and a fuller one where there is room. */
+export const MODULES: [Module, string, string][] = [
+  ['explorer', 'Brain', 'Explore the brain'],
+  ['scenarios', 'Habits', 'Understand habits'],
+  ['experiments', 'Experiments', 'Try experiments'],
+  ['research', 'Research', 'The science'],
+  ['journal', 'Journal', 'My journal'],
 ];
 
 export interface LabBrain {
@@ -35,6 +37,12 @@ interface Store {
   view: ViewState;
   /** Structure chosen from the anatomy list. */
   structureId: string | null;
+  /** The explorer opens by what the brain does; anatomical names are the second way in. */
+  explore: 'function' | 'anatomy';
+  func: FunctionId | null;
+  /** Which part of the landing story is on screen, and the function picked there. */
+  chapter: number;
+  preview: FunctionId | null;
   scenarioId: string;
   /** Nodes visited in each scenario, this visit. */
   paths: Record<string, string[]>;
@@ -83,6 +91,10 @@ export const useLab = create<Store>()((set) => ({
   lab: false,
   view: DEFAULT_STATE,
   structureId: null,
+  explore: 'function',
+  func: null,
+  chapter: 0,
+  preview: null,
   scenarioId: 'doomscrolling',
   paths: {},
   ownPatterns: {},

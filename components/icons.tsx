@@ -16,6 +16,7 @@ const PATHS = {
   target: 'M10 3a7 7 0 100 14 7 7 0 000-14zm0 4a3 3 0 100 6 3 3 0 000-6z',
   check: 'M4 10.500l4 4 8-9',
   blank: 'M4 16L16 4',
+  layers: 'M10 3l7 4-7 4-7-4zM3 11l7 4 7-4',
 } as const;
 
 export type IconName = keyof typeof PATHS;
