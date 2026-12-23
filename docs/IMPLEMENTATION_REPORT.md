@@ -1,6 +1,6 @@
 # Refinement round for the hackathon submission
 
-Date: 23 December 2026. In the working tree, not committed. The previous round's report follows below.
+Date: 23 December 2026. The previous round's report follows below.
 
 Words used here: **tested** means an automated test covers it; **checked** means it was exercised in the built-in browser on a production build; **implemented** means written and compiling, but neither.
 
@@ -74,7 +74,7 @@ Before and after: `before-experiment` / `after-experiment`, `before-materials` /
 
 # Scenario Lab, Compare and Cognitive Lab: implementation report
 
-Date: 23 December 2026. The work is in the working tree and is not committed.
+Date: 23 December 2026.
 
 ## Problems found
 
