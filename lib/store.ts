@@ -8,26 +8,34 @@ import type { RelationId } from '@/lib/relations';
 import type { Moved } from '@/lib/routine';
 import type { SystemId } from '@/lib/systems';
 import type { FunctionId } from '@/lib/functions';
-import type { BrainEngine, LoadReport, SectionStatus } from '@/engine/BrainEngine';
+import type { BrainEngine, LoadReport, Pose, SectionStatus, ViewDirection } from '@/engine/BrainEngine';
+import type { LifePage } from '@/lib/lifestyle/types';
+import { PLAIN_LOOK, type LifeLook } from '@/lib/lifestyle/visual';
 
-export type Module = 'explorer' | 'scenarios' | 'experiments' | 'research' | 'journal';
+export type Module = 'explorer' | 'scenarios' | 'lifestyle' | 'experiments' | 'research' | 'journal';
 export type ScenarioMode = 'understand' | 'compare' | 'experiment';
 /** Each with a short name for narrow windows and a fuller one where there is room. */
 export const MODULES: [Module, string, string][] = [
   ['explorer', 'Brain', 'Explore the brain'],
   ['scenarios', 'Habits', 'Understand habits'],
+  ['lifestyle', 'Lifestyle', 'Lifestyle'],
   ['experiments', 'Experiments', 'Try experiments'],
   ['research', 'Research', 'The science'],
   ['journal', 'Journal', 'My journal'],
 ];
 
 export interface LabBrain {
-  view: 'left' | 'superior';
+  view: ViewDirection | Pose;
   labels: { name: string; ids: string[] }[];
   primary: string[];
   supporting: string[];
   relations: RelationId[];
+  /** How solid the outer surface is; the Cognitive Lab always looks inside. */
+  opacity?: number;
 }
+
+/** What the two comparison brains mark, when a module supplies its own. */
+export type SideMarks = Record<PatternId, { primary: string[]; supporting: string[] }>;
 
 interface Store {
   module: Module;
@@ -69,7 +77,12 @@ interface Store {
   values: Record<string, Record<PatternId, Values>>;
   /** Elements the two comparison brains are drawn into. */
   slots: Partial<Record<PatternId, HTMLElement>>;
-  /** What the Cognitive Lab is explaining on the brain, or nothing marked. */
+  /** Where in the Lifestyle Lab the person is, and which lesson is open there. */
+  lifePage: LifePage;
+  lifeTopic: string | null;
+  lifeLook: LifeLook;
+  lifeMarks: SideMarks | null;
+  /** What the Cognitive Lab or the Lifestyle Lab is explaining on the brain, or nothing marked. */
   labBrain: LabBrain | null;
   /** Latest result of each experiment, kept until the page is closed. */
   outcomes: Partial<Record<ExperimentId, Outcome>>;
@@ -111,6 +124,10 @@ export const useLab = create<Store>()((set) => ({
   timeline: { view: 'session', position: 0, playing: false, speed: 1, linked: true },
   values: {},
   slots: {},
+  lifePage: 'home',
+  lifeTopic: null,
+  lifeLook: PLAIN_LOOK,
+  lifeMarks: null,
   labBrain: null,
   outcomes: {},
   engine: null,

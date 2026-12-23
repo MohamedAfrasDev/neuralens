@@ -3,6 +3,7 @@
 /** An optional record kept in this browser. It shows only what was entered or measured here. */
 import { useState } from 'react';
 import { AccountPanel } from './account-panel';
+import { useLab } from '@/lib/store';
 import { today, useJournal, type DayEntry } from '@/lib/journal';
 
 const FIELDS = [
@@ -94,6 +95,10 @@ export function JournalView() {
           Save day
         </button>
       </form>
+
+      <button className="chip mt-2 w-full" onClick={() => useLab.getState().set({ module: 'lifestyle', lifePage: 'progress', lifeTopic: null })}>
+        Record movement, sleep times and more
+      </button>
 
       <h3 className="eyebrow mb-2 mt-6">Your trends</h3>
       {days.length ? (

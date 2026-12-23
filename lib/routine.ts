@@ -26,7 +26,7 @@ export function routine(v: { sleep: number; study: number; scroll: number; other
 /** The most one activity can be given without the day exceeding 24 hours. */
 export const room = (others: number[]) => Math.max(0, DAY - others.reduce((a, b) => a + Math.max(0, b), 0));
 
-export const PURPOSES = ['Rest', 'Reading', 'Family', 'Hobbies', 'Study or work', 'Other'] as const;
+export const PURPOSES = ['Rest', 'Movement', 'Reading', 'Social time', 'Hobbies', 'Study or work', 'Other'] as const;
 export type Purpose = (typeof PURPOSES)[number];
 export type Moved = Partial<Record<Purpose, number>>;
 

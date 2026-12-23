@@ -47,19 +47,23 @@ export function ScenarioPicker() {
   );
 }
 
+const BASIS = { abstract: 'the paper’s abstract', page: 'the page itself', title: 'the paper’s title only' };
+
 /** A claim with the kind of evidence behind it; the study card opens underneath. */
 export function ClaimNote({ id, hideText = false }: { id: string; hideText?: boolean }) {
   const claim = claimById(id);
+  const science = useLab((s) => s.science);
   const s = STUDIES[claim.study] as import('@/lib/claims').Study;
   return (
     <details className="text-[12px] leading-relaxed">
-      <summary className="cursor-pointer select-none">
+      <summary className="min-h-6 cursor-pointer select-none py-0.5">
         {!hideText && <span>{claim.text} </span>}
-        <span className="whitespace-nowrap text-[11px] text-accent">
+        <span className="text-[11px] text-accent">
           {EVIDENCE_LABEL[claim.type]} · {s.authors.split(/[,&]/)[0].trim()} {s.year}
         </span>
       </summary>
       <div className="mt-1.5 border-t border-anatomy/15 pt-2">
+        {science && claim.science && <p className="mb-2 text-[12.5px]">{claim.science}</p>}
         <p className="font-serif text-[13.5px] leading-snug">{s.title}</p>
         <p className="mt-0.5 text-[11px] text-mute">
           {s.authors} · {s.year} · {s.journal}
@@ -85,9 +89,14 @@ export function ClaimNote({ id, hideText = false }: { id: string; hideText?: boo
               ),
           )}
         </dl>
-        <a className="mt-1.5 block text-[11.5px] underline underline-offset-2 hover:text-accent" href={`https://doi.org/${s.doi}`} target="_blank" rel="noreferrer">
-          doi.org/{s.doi} ↗
+        <a className="mt-1 flex min-h-6 items-center text-[11.5px] underline underline-offset-2 hover:text-accent" href={s.doi ? `https://doi.org/${s.doi}` : s.url} target="_blank" rel="noreferrer">
+          {s.doi ? `doi.org/${s.doi}` : new URL(s.url!).hostname} ↗
         </a>
+        {claim.review && (
+          <p className="mt-1 text-[11px] text-mute">
+            Checked against {BASIS[claim.review.basis]} on {claim.review.checked}. Not reviewed by an expert.
+          </p>
+        )}
       </div>
     </details>
   );

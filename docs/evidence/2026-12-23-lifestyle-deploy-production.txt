@@ -1,0 +1,17 @@
+Deploying to App "neuralens"
+Note: --yes has no effect: there is no app name or backend deletion (--allow-destroy) to confirm.
+-> Uploading files
+OK Files uploaded in 11s
+
+DeploymentID s7revzkcux created in Environment production!
+  Visit:    https://neuralens-ys3ra4.amplify.app
+  Monitor:  https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/neuralens/deployments/production/s7revzkcux
+  -> Queued...
+  -> In progress...
+  OK Migrations applied in 9.0s (0 applied, 1 skipped)
+  OK Built in 33s
+  OK Deployed in 6.2s
+  OK Deployment succeeded! (50s)
+OK Backend READY on branch production: no new migrations, 1 already applied; /health answers 200 after 1s
+OK https://neuralens-ys3ra4.amplify.app answers 200 after 2s
+The change reaches all visitors in about 5 to 10 seconds.

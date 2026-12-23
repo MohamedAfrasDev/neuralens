@@ -1,0 +1,16 @@
+Deploying to App "neuralens"
+-> Uploading files
+OK Files uploaded in 9.5s
+
+DeploymentID w555ucz5ld created in Environment preview!
+  Visit:    https://preview-yvw3--neuralens-ys3ra4.amplify.app
+  Monitor:  https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/neuralens/deployments/preview/w555ucz5ld
+  -> Queued...
+  -> In progress...
+  OK Migrations applied in 23s (0 applied, 1 skipped)
+  OK Built in 17s
+  OK Deployed in 8.1s
+  OK Deployment succeeded! (51s)
+OK Backend READY on branch source-upload: no new migrations, 1 already applied; /health answers 200 after 1s
+OK https://preview-yvw3--neuralens-ys3ra4.amplify.app answers 200 after 2s
+The change reaches all visitors in about 5 to 10 seconds.

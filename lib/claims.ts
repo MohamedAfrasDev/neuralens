@@ -4,14 +4,17 @@
  * Where only the title could be checked, the claim is limited to what the title states.
  * None of this has been reviewed by a domain expert.
  */
+import { LIFE_CLAIMS, LIFE_STUDIES } from './lifestyle/evidence';
 
-export type EvidenceType = 'anatomy' | 'mechanism' | 'association' | 'experiment' | 'concept';
+export type EvidenceType = 'anatomy' | 'physiology' | 'mechanism' | 'association' | 'experiment' | 'guidance' | 'concept';
 
 export const EVIDENCE_LABEL: Record<EvidenceType, string> = {
   anatomy: 'Anatomical knowledge',
+  physiology: 'Physiological knowledge',
   mechanism: 'Established cognitive mechanism',
   association: 'Observational association',
   experiment: 'Experimental finding',
+  guidance: 'Public health guidance',
   concept: 'Conceptual illustration',
 };
 
@@ -20,7 +23,9 @@ export interface Study {
   year: number;
   title: string;
   journal: string;
-  doi: string;
+  /** Papers have a DOI; guidance pages have an address. */
+  doi?: string;
+  url?: string;
   design: string;
   population: string;
   findings: string;
@@ -38,11 +43,21 @@ export interface Claim {
   type: EvidenceType;
   text: string;
   study: StudyId;
+  /** The same claim in scientific terms, for Science mode. */
+  science?: string;
+  review?: Review;
+}
+
+/** What was read to check a claim, and when. No claim here has had expert review. */
+export interface Review {
+  basis: 'abstract' | 'page' | 'title';
+  checked: string;
+  status: 'source-checked';
 }
 
 const study = (s: Study) => s;
 
-export const STUDIES = {
+const SCENARIO_STUDIES = {
   castelo: study({
     authors: 'Castelo, Kushlev, Ward, Esterman & Reiner', year: 2025,
     title: 'Blocking mobile internet on smartphones improves sustained attention, mental health, and subjective well-being',
@@ -222,6 +237,7 @@ export const STUDIES = {
   }),
 } satisfies Record<string, Study>;
 
+export const STUDIES = { ...SCENARIO_STUDIES, ...LIFE_STUDIES };
 export type StudyId = keyof typeof STUDIES;
 
 const claim = (id: string, scenarios: string[], type: EvidenceType, study: StudyId, text: string): Claim => ({ id, scenarios, type, study, text });
@@ -249,8 +265,10 @@ export const CLAIMS: Claim[] = [
   claim('seven-hours', ['sleep'], 'association', 'watson', 'Experts recommend that adults regularly sleep 7 hours or more.'),
 ];
 
+const ALL = new Map<string, Claim>([...CLAIMS, ...LIFE_CLAIMS].map((c) => [c.id, c]));
+
 export const claimById = (id: string): Claim => {
-  const found = CLAIMS.find((c) => c.id === id);
+  const found = ALL.get(id);
   if (!found) throw new Error(`Unknown claim: ${id}`);
   return found;
 };

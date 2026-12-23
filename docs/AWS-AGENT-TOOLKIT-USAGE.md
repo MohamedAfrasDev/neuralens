@@ -77,5 +77,17 @@ Amplify Gen 3 hosting configuration, the database migration, optional accounts, 
 sync. See [AWS-AMPLIFY-INTEGRATION.md](AWS-AMPLIFY-INTEGRATION.md). The skill gave guidance; the code was written
 by Claude Code.
 
+## 2026-12-23: Lifestyle Lab
+
+The Lifestyle Lab's code was written without the skill. The skill was loaded for the deployment only.
+
+- Read first: the official guide (https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html),
+  `SKILL.md`, `deployment-deploy.md` and the migration and troubleshooting files. The guide asks for Node.js 24 or
+  later; this computer has 22.23.5, and the commands worked.
+- Run: `app get`, `deploy` (preview, three times), `migration list` and read-only `db query` on both environments.
+- The first deploy was refused. The troubleshooting file identified the changed checksum; the cause and fix are in
+  [AWS-AMPLIFY-INTEGRATION.md](AWS-AMPLIFY-INTEGRATION.md).
+- Production was deployed twice, each time after the owner's approval: `aws amplifygen3 deploy -e production --region ap-south-1`.
+
 Evidence files mask 12-digit numbers as account IDs, and the Windows user name. This also masks the first digits of the migration's timestamp
 in the deployment log.

@@ -101,5 +101,21 @@ the sagittal and coronal cuts.
 - Explored lessons are listed in the account section; they do not mark the lessons themselves.
 - `npm audit` reports a high advisory in `better-auth` (GHSA-q747-mqgr-4gh7, phone number verification), a
   dependency of the SDK with no fix available. Phone sign-in is not enabled here.
-- At about 1200 px wide, the Explorer's toolbar covers part of the main menu. This was seen on preview; the header
-  and toolbar were not changed by this work.
+
+## Lifestyle Lab, 2026-12-23
+
+**On preview and production** (https://neuralens-ys3ra4.amplify.app). Production deployment `s7revzkcux` was made after
+the owner's approval, from the same code as preview. All 72 browser checks passed on it. The deployment before it is
+`n3ri9p4k11`.
+
+A second production deployment, `ne2afeyne4`, followed the same day with the owner's approval. It changes only the
+background of the first two introduction sections, and went straight to production without a preview. All 72 browser
+checks passed on it. Preview does not have this change.
+
+- No table, permission, setting or AWS service was added. The Lifestyle Lab does not use the backend: plans, days and
+  records stay in the browser.
+- The first deployment was refused (`MIGRATION_FAILED`). Git on Windows had rewritten the applied migration with
+  Windows line endings, which changed its checksum but not its SQL. Both environments had recorded the original. The
+  file was restored, `.gitattributes` now keeps its line endings, and a test checks its checksum. No database change
+  was made: the next deployment applied 0 migrations and skipped 1.
+- The Explorer header overlap listed here before is fixed.

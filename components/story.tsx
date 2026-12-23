@@ -40,7 +40,6 @@ export function Story({ enter, ready, status }: { enter: (next: Module, hash?: s
   return (
     <div id="story" inert={lab} className="pointer-events-none relative z-10">
       <Section id="discover" label="discover-title" tall="h-svh" className="flex-col items-center justify-end px-6 pb-6 text-center">
-        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-[56%] bg-gradient-to-t from-ink from-45% via-ink/80 to-transparent" />
         <h1 id="discover-title" className="max-w-4xl text-balance font-serif text-[clamp(2.4rem,min(6vw,9.5svh),5.5rem)] font-light leading-[0.98] tracking-[-0.02em]">
           Understand the brain behind <em className="text-select">your behavior.</em>
         </h1>

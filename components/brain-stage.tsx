@@ -77,13 +77,16 @@ export default function BrainStage() {
   const { module, lab, view, scenarioId, structureId, labBrain, regions, report, testing } = useLab();
   const { mode, inspectId, network, activeLink, cortex, timeline, slots, paths, ownPatterns, system } = useLab();
   const { chapter, preview, func, explore } = useLab();
+  const { lifePage, lifeLook, lifeMarks } = useLab();
   const sectionReady = useLab((s) => s.section.status === 'ready');
 
   const scenario = scenarioById(scenarioId);
   const node = current(scenario, validPath(scenario, paths[scenarioId]));
   const understanding = module === 'scenarios' && mode === 'understand';
-  const comparing = lab && module === 'scenarios' && mode === 'compare';
-  const experimenting = module === 'experiments' || (module === 'scenarios' && mode === 'experiment');
+  const living = module === 'lifestyle';
+  const comparing = lab && ((module === 'scenarios' && mode === 'compare') || (living && lifePage === 'compare'));
+  // The Lifestyle Lab explains things on the brain the same way the Cognitive Lab does.
+  const experimenting = living || module === 'experiments' || (module === 'scenarios' && mode === 'experiment');
   // What each side is doing at this point of the session, as a string so scrubbing only repaints on change.
   const moment = (side: 'a' | 'b') => {
     const path = validPath(scenario, ownPatterns[scenarioId]?.[side] ?? scenario.patterns[side].path);
@@ -92,13 +95,14 @@ export default function BrainStage() {
   const sessionA = moment('a');
   const sessionB = moment('b');
   const marks = useMemo(() => {
+    if (living && lifeMarks) return lifeMarks;
     const of = (id: string) => {
       if (timeline.view === 'days') return { primary: idsOf(...(system ? SYSTEMS[system].ids : COMPARISONS[scenarioId].reference)), supporting: [] };
       const at = scenario.nodes.find((n) => n.id === id)!;
       return { primary: idsOf(...at.primary), supporting: idsOf(...at.supporting) };
     };
     return { a: of(sessionA), b: of(sessionB) };
-  }, [scenario, scenarioId, timeline.view, sessionA, sessionB, system]);
+  }, [scenario, scenarioId, timeline.view, sessionA, sessionB, system, living, lifeMarks]);
   // The relationships on screen: the current moment's in a scenario, the step's in the lab.
   const relations = understanding && network ? node.relations : experimenting ? (labBrain?.relations ?? []) : [];
   const relationKey = relations.join(',');
@@ -120,10 +124,21 @@ export default function BrainStage() {
       const supporting = ends ? [...node.primary, ...node.supporting].filter((id) => !ends.includes(id)) : node.supporting;
       return { ...base, cortexOpacity: cortex, highlightIds: idsOf(...primary), supportIds: idsOf(...supporting), selectedId: inspectId };
     }
-    if (module === 'scenarios' && mode === 'compare') return base;
+    if (comparing) return base;
+    if (living) {
+      const { cut, atlas, opacity } = lifeLook;
+      return {
+        ...base,
+        highlightIds: cut || atlas ? [] : (labBrain?.primary ?? []),
+        supportIds: cut || atlas ? [] : (labBrain?.supporting ?? []),
+        cortexOpacity: cut ? 1 : (opacity ?? labBrain?.opacity ?? 1),
+        surfaceStyle: atlas ? 'atlas' : 'anatomical',
+        ...(cut && { clip: { axis: 'sagittal', position: 0.5, flip: false }, sectionStyle: atlas ? 'regions' : 'blend', shadeInside: true }),
+      };
+    }
     if (experimenting) return labBrain ? { ...base, cortexOpacity: 0.15, highlightIds: labBrain.primary, supportIds: labBrain.supporting } : base;
     return base;
-  }, [lab, module, view, node, labBrain, understanding, experimenting, mode, cortex, inspectId, activeLink, chapter, preview, cutAt, sectionReady]);
+  }, [lab, module, view, node, labBrain, understanding, experimenting, comparing, living, lifeLook, cortex, inspectId, activeLink, chapter, preview, cutAt, sectionReady]);
 
   const science = useLab((s) => s.science);
   const marked = (id: string) => structure(id);
@@ -143,7 +158,9 @@ export default function BrainStage() {
           ...node.primary.map((id) => (science ? marked(id) : { name: AREAS[id].tag, ids: marked(id).ids })),
         ]
       : experimenting
-        ? (labBrain?.labels ?? [])
+        ? comparing || (living && (!lifeLook.labels || lifeLook.cut))
+          ? []
+          : (labBrain?.labels ?? [])
         : module === 'explorer' && view.highlightIds.length && !view.clip.axis
           ? explore === 'function' && func && !structureId && !view.selectedId
             ? functionById(func).groups.map((g) => ({ name: science ? g.name : g.tag, ids: g.ids }))
@@ -336,7 +353,7 @@ export default function BrainStage() {
       sizes.disconnect();
       contents.disconnect();
     };
-  }, [module, lab, isolated, mode, report]);
+  }, [module, lab, isolated, mode, report, lifePage]);
 
   useEffect(() => {
     const engine = engineRef.current;
@@ -368,9 +385,9 @@ export default function BrainStage() {
     const engine = engineRef.current;
     if (!engine || !report) return;
     // Days show one shared reference brain; a session shows both sides.
-    const ready = slots.a && (timeline.view === 'days' || slots.b);
-    engine.setCompare(comparing && ready ? { slots, marks, selectedId: inspectId, linked: timeline.linked } : null);
-  }, [report, comparing, slots, marks, inspectId, timeline.linked, timeline.view]);
+    const ready = slots.a && ((timeline.view === 'days' && !living) || slots.b);
+    engine.setCompare(comparing && ready ? { slots, marks, selectedId: living ? null : inspectId, linked: timeline.linked } : null);
+  }, [report, comparing, slots, marks, inspectId, timeline.linked, timeline.view, living]);
 
   useEffect(() => {
     const engine = engineRef.current;
@@ -395,9 +412,10 @@ export default function BrainStage() {
   useEffect(() => {
     if (!report || !lab) return;
     if (module === 'explorer' && useLab.getState().view.clip.axis) return;
+    if (module === 'lifestyle' && lifeLook.cut) return;
     const chosen = module === 'explorer' && explore === 'function' && func ? functionById(func).view : null;
-    window.dispatchEvent(new CustomEvent('brain:look', { detail: chosen ?? viewPose(look) }));
-  }, [module, node, lab, report, look, func, explore]);
+    window.dispatchEvent(new CustomEvent('brain:look', { detail: chosen ?? (typeof look === 'string' ? viewPose(look) : look) }));
+  }, [module, node, lab, report, look, func, explore, lifeLook.cut]);
 
   // Callouts follow their structure on every rendered frame.
   useEffect(() => {
@@ -445,11 +463,21 @@ export default function BrainStage() {
 
   return (
     <>
+      <div aria-hidden className="fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#e4e2dc_0%,#c6c3bb_88%)]" />
+      {/* White paper behind the first two chapters. It scrolls with them, under the brain, so the brain is never
+          cut by an edge. Heights follow the sections in story.tsx: 100svh, then 170svh. */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[270svh]">
+        <div className="absolute inset-x-0 top-[44svh] h-[31svh] bg-gradient-to-t from-ink via-ink/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-[34svh] top-[75svh] bg-ink" />
+        <div className="absolute inset-x-0 bottom-0 h-[34svh] bg-gradient-to-b from-ink to-transparent" />
+      </div>
+      {/* Evening light for the 24-hour explorer, which sets --night. */}
+      <div aria-hidden className="fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#cfd3dc_0%,#a3acc0_88%)]" style={{ opacity: 'var(--night, 0)' }} />
       <div
         ref={host}
         role="img"
         aria-label={shownNames ? `3D model of a human brain. Marked: ${shownNames}.` : '3D model of a human brain.'}
-        className={`fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#e4e2dc_0%,#c6c3bb_88%)] ${
+        className={`fixed inset-0 z-0 ${
           lab ? '' : 'pointer-events-none'
         }`}
       />

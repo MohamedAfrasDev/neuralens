@@ -25,6 +25,13 @@ Source, read 2026-12-23: https://aws.amazon.com/amplify/pricing/
 | Database storage | 1 GB | an account with 20 comparisons is well under 100 KB of rows |
 | Auth emails | 100 a day | one per sign-up or reset |
 
+## Lifestyle Lab, 2026-12-23
+
+It adds no paid resource. A first visit to the Lifestyle home downloaded 4.5 MB on preview, about the same as before.
+Three preview deployments were made, of which two built (28 s and 17 s). Two production
+deployments followed (33 s and 14 s builds). Backend use this month was 0.26 BCU-hours of
+100 when read before the last deployments. No bill has been seen.
+
 ## Assumptions and risks
 
 - Low traffic: a competition demo.

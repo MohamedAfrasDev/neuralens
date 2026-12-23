@@ -39,7 +39,7 @@ export function CumulativeChart({ series, values, labels, day, onDay }: {
         viewBox={`0 0 ${W} ${H}`}
         className="mt-1 w-full cursor-crosshair"
         role="img"
-        aria-label={`${series.label} over ${MAX_DAYS} days for both routines. Use the timeline to choose a day.`}
+        aria-label={`${series.label} over ${MAX_DAYS} days for both routines. Use the day control to choose a day.`}
         onClick={(e) => {
           const box = e.currentTarget.getBoundingClientRect();
           const at = ((e.clientX - box.left) / box.width) * W;
