@@ -3,8 +3,10 @@
  * The wording is a plain-language summary and has not been reviewed by a domain expert.
  */
 import type { Source } from './part-info';
+import type { RelationId } from './relations';
+import type { ConditionResult } from './trials';
 
-export type ExperimentId = 'reaction' | 'attention' | 'memory' | 'switching';
+export type ExperimentId = 'reaction' | 'attention' | 'memory' | 'switching' | 'focus';
 
 /** What one attempt measured. */
 export interface Outcome {
@@ -13,6 +15,15 @@ export interface Outcome {
   summary: string;
   rounds?: { ms: number; kind: 'plain' | 'hard' | 'wrong' }[];
   hardLabel?: string;
+  /** Condition by condition, for the block designs. */
+  conditions?: ConditionResult[];
+  /** How many trials were left out, and why. */
+  excluded?: string;
+  /** The one number that can be compared between your own attempts. */
+  value?: { label: string; ms: number };
+  trials?: { condition: string; ms: number | null; correct: boolean; excluded: string | null }[];
+  note?: string;
+  cautions?: string[];
 }
 
 export interface LabRegion {
@@ -21,11 +32,17 @@ export interface LabRegion {
   /** How this one area relates to this one task. */
   role: string;
   source: Source;
+  /** Relationships added when this area is introduced. */
+  relations?: RelationId[];
 }
 
 export interface Guide {
   id: ExperimentId;
   name: string;
+  /** Rough time to complete. */
+  minutes: string;
+  /** The scenario that puts this in everyday terms. */
+  scenario: string;
   question: string;
   demonstrates: string;
   task: string;
@@ -51,18 +68,25 @@ const kessels = src('Kessels et al., 2000', 'The Corsi Block-Tapping Task: stand
 const cowan = src('Cowan, 2001', 'The magical number 4 in short-term memory: a reconsideration of mental storage capacity', 'Behavioral and Brain Sciences', '10.1017/S0140525X01003922');
 const kim = src('Kim et al., 2012', 'Domain general and domain preferential brain regions associated with different types of task switching: a meta-analysis', 'Human Brain Mapping', '10.1002/hbm.21199');
 const monsell = src('Monsell, 2003', 'Task switching', 'Trends in Cognitive Sciences', '10.1016/S1364-6613(03)00028-7');
+const miller = src('Miller & Cohen, 2001', 'An integrative theory of prefrontal cortex function', 'Annual Review of Neuroscience', '10.1146/annurev.neuro.24.1.167');
+const botvinick = src('Botvinick et al., 2001', 'Conflict monitoring and cognitive control', 'Psychological Review', '10.1037/0033-295X.108.3.624');
+const altmann = src('Altmann, Trafton & Hambrick, 2014', 'Momentary interruptions can derail the train of thought', 'J. Experimental Psychology: General', '10.1037/a0030986');
+const mark = src('Mark, Gudith & Klocke, 2008', 'The cost of interrupted work: more speed and stress', 'Proc. CHI', '10.1145/1357054.1357072');
 const rubinstein = src('Rubinstein, Meyer & Evans, 2001', 'Executive control of cognitive processes in task switching', 'J. Exp. Psychology: Human Perception and Performance', '10.1037/0096-1523.27.4.763');
 
 export const GUIDES: Guide[] = [
   {
     id: 'reaction',
     name: 'Reaction time',
+    minutes: 'under a minute (quick) or about 2 (extended)',
+    scenario: 'sleep',
     question: 'How long does it take to see something and respond?',
     demonstrates: 'Even the simplest response takes time: the light has to be seen, noticed and turned into a movement.',
-    task: 'A panel lights up after a random wait. Tap it or press space as fast as you can. Five rounds.',
+    task: 'A panel lights up after a random wait. Tap it or press space as fast as you can. Choose 5 or 20 valid trials.',
     measures: 'The time from the light appearing to your press, including delay from your screen and input device.',
     regions: [
       { name: 'Primary visual cortex', ids: both('pericalcarine'), role: 'The first cortical area to receive what you see, here the change in the panel.', source: visual },
+      { name: 'Superior parietal cortex', ids: both('superiorparietal'), role: 'Associated with directing attention, here staying ready for the change.', source: corbetta, relations: ['looking'] },
       { name: 'Primary motor cortex', ids: both('precentral'), role: 'Sends the command that moves your finger. Each side mainly controls the opposite hand.', source: penfield },
     ],
     research: [
@@ -79,13 +103,15 @@ export const GUIDES: Guide[] = [
   {
     id: 'attention',
     name: 'Attention',
+    minutes: 'about 1 minute',
+    scenario: 'focus',
     question: 'Can you ignore something you cannot help reading?',
     demonstrates: 'The Stroop effect: a practised habit, reading, competes with the goal of naming the ink colour.',
     task: 'Colour words appear in coloured ink. Choose the ink colour and ignore the word. 20 rounds, half of them conflicting.',
     measures: 'Your response time when word and ink match, when they conflict, and your accuracy.',
     regions: [
       { name: 'Dorsolateral prefrontal cortex', ids: both('rostralmiddlefrontal'), role: 'Associated with holding the rule “name the ink” in place. Shown here by an approximate atlas region.', source: macdonald },
-      { name: 'Anterior cingulate', ids: both('caudalanteriorcingulate'), role: 'Associated with registering that two responses are competing.', source: macdonald },
+      { name: 'Anterior cingulate', ids: both('caudalanteriorcingulate'), role: 'Associated with registering that two responses are competing.', source: macdonald, relations: ['control'] },
     ],
     research: [
       { finding: 'In a brain-imaging study of the Stroop task, the dorsolateral prefrontal cortex was more active while preparing to name colours, and the anterior cingulate while responding to conflicting trials.', source: macdonald },
@@ -100,14 +126,16 @@ export const GUIDES: Guide[] = [
   },
   {
     id: 'memory',
-    name: 'Memory',
+    name: 'Spatial recall',
+    minutes: '1 to 2 minutes',
+    scenario: 'focus',
     question: 'How many places can you hold in mind, in order?',
     demonstrates: 'Short-term spatial memory is limited. The task is a screen version of the Corsi block-tapping test.',
     task: 'Squares light up one at a time. Repeat the order. The sequence grows until you miss.',
     measures: 'The longest sequence you repeated correctly in this attempt.',
     regions: [
       { name: 'Superior parietal cortex', ids: both('superiorparietal'), role: 'Associated with keeping attention on locations in space, here the squares to revisit.', source: corbetta },
-      { name: 'Caudal middle frontal cortex', ids: both('caudalmiddlefrontal'), role: 'Activity in this part of the prefrontal cortex is linked to maintaining information after it has disappeared.', source: curtis },
+      { name: 'Caudal middle frontal cortex', ids: both('caudalmiddlefrontal'), role: 'Activity in this part of the prefrontal cortex is linked to maintaining information after it has disappeared.', source: curtis, relations: ['rules'] },
     ],
     research: [
       { finding: 'Block-tapping span is a long-standing measure of visuospatial short-term memory.', source: kessels },
@@ -123,13 +151,15 @@ export const GUIDES: Guide[] = [
   {
     id: 'switching',
     name: 'Task switching',
+    minutes: '40 seconds (demonstration), 2 to 4 minutes (short or full)',
+    scenario: 'switching',
     question: 'What does it cost to change what you are doing?',
     demonstrates: 'The switch cost: responses are usually slower just after the rule changes.',
-    task: 'Each screen shows a number and a letter. Follow whichever rule is named. 24 rounds.',
-    measures: 'Your response time when the rule repeats, when it switches, and your accuracy.',
+    task: 'Each screen shows one digit. Practise, classify it by one rule at a time (odd or even; less or greater than five), then with both rules mixed. The quick demonstration shows only a few mixed trials.',
+    measures: 'Median correct response time on switch and repeat trials inside the mixed block, accuracy for each, and separately how single-rule blocks compare.',
     regions: [
       { name: 'Inferior frontal junction (approximate)', ids: both('parsopercularis'), role: 'Associated with updating which rule applies. The atlas has no exact label for it, so the neighbouring pars opercularis is shown.', source: kim },
-      { name: 'Superior parietal cortex', ids: both('superiorparietal'), role: 'Associated with re-directing attention to the information the new rule needs.', source: kim },
+      { name: 'Superior parietal cortex', ids: both('superiorparietal'), role: 'Associated with re-directing attention to the information the new rule needs.', source: kim, relations: ['rules'] },
     ],
     research: [
       { finding: 'Switching slows responses and adds errors, and preparation reduces the cost without fully removing it.', source: monsell },
@@ -141,5 +171,30 @@ export const GUIDES: Guide[] = [
       'If you must switch, note where you stopped so restarting is easier.',
     ],
     limit: 'A laboratory-style switch cost does not measure how well you multitask in daily life.',
+  },
+  {
+    id: 'focus',
+    name: 'Focus',
+    minutes: 'about 2 minutes',
+    scenario: 'focus',
+    question: 'What changes when you are interrupted?',
+    demonstrates: 'A short symbol search, done once undisturbed and once with brief interruptions. The two blocks use the same kind of items, in random order.',
+    task: 'Say whether a symbol appears in a row. One block has a quick sum in it every few trials. About two minutes.',
+    measures: 'Time on the search trials, correct answers and errors in each block, and the first trial after each interruption against the others.',
+    regions: [
+      { name: 'Superior parietal cortex', ids: both('superiorparietal'), role: 'Associated with directing attention across locations, here along the row.', source: corbetta },
+      { name: 'Dorsolateral prefrontal cortex', ids: both('rostralmiddlefrontal'), role: 'Associated with holding the current goal, which has to be picked up again after an interruption.', source: miller, relations: ['rules'] },
+      { name: 'Anterior cingulate', ids: both('caudalanteriorcingulate'), role: 'Associated with noticing competing demands.', source: botvinick, relations: ['control'] },
+    ],
+    research: [
+      { finding: 'Interruptions of a few seconds doubled or tripled errors in keeping one’s place in a sequence of steps.', source: altmann },
+      { finding: 'In another study, interrupted work was finished faster with no loss of quality, but with more stress and effort. An effect of interruption is not guaranteed to show as slower or worse work.', source: mark },
+    ],
+    apply: [
+      'Protect time for work where losing your place is costly.',
+      'Before answering an interruption, note your next step.',
+      'Judge interruptions by how they feel as well as how fast you finish.',
+    ],
+    limit: 'This does not measure your capacity to focus or your productivity. A few dozen trials are noisy, and the effect may not appear.',
   },
 ];

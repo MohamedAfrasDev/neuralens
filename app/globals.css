@@ -109,3 +109,11 @@ input[type="checkbox"] {
     scale: 0 1;
   }
 }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-10px); }
+}

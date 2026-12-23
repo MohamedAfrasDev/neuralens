@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // The framework's on-screen badge is not part of the product.
+  devIndicators: false,
   partialPrefetching: true,
   turbopack: {
     rules: {

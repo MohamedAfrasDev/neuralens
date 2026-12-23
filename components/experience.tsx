@@ -4,8 +4,11 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { formatRoute, parseRoute } from '@/lib/route';
 import { MODULES, useLab, type Module } from '@/lib/store';
 import { CognitiveLab } from './cognitive-lab';
+import { CompareView } from './compare-view';
+import { JournalView } from './journal-view';
 import { EvidenceLibrary } from './evidence-library';
 import { Explorer } from './explorer';
 import { ExplorerToolbar } from './explorer-toolbar';
@@ -19,6 +22,7 @@ const VIEWS: Record<Module, () => React.ReactNode> = {
   scenarios: ScenarioLab,
   experiments: CognitiveLab,
   research: EvidenceLibrary,
+  journal: JournalView,
 };
 
 export function Experience() {
@@ -29,6 +33,7 @@ export function Experience() {
   const status = useLab((s) => s.status);
   const error = useLab((s) => s.error);
   const View = VIEWS[current];
+  const comparing = useLab((s) => s.module === 'scenarios' && s.mode === 'compare');
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -61,6 +66,27 @@ export function Experience() {
       ScrollTrigger.removeEventListener('refreshInit', stay);
       window.removeEventListener('resize', stay);
       context.revert();
+    };
+  }, []);
+
+  // A link with a hash opens that place in the laboratory, and the address follows the person around.
+  useEffect(() => {
+    const open = () => {
+      const route = parseRoute(window.location.hash);
+      if (!route) return;
+      useLab.getState().set(route);
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    const stop = useLab.subscribe((s) => {
+      // Nothing is written while the introduction is still showing.
+      const hash = s.lab ? formatRoute(s) : null;
+      if (hash && hash !== window.location.hash) window.history.replaceState(null, '', hash);
+    });
+    return () => {
+      window.removeEventListener('hashchange', open);
+      stop();
     };
   }, []);
 
@@ -99,7 +125,7 @@ export function Experience() {
               aria-current={lab && current === id ? 'page' : undefined}
               className={`rounded-full px-2 py-1.5 transition-colors md:px-3 hover:text-anatomy ${
                 lab && current === id ? 'bg-anatomy/10 text-anatomy' : 'text-mute'
-              } ${!lab && id === 'experiments' ? 'max-md:hidden' : ''}`}
+              } ${!lab && (id === 'experiments' || id === 'journal') ? 'max-md:hidden' : ''}`}
             >
               {!lab && id === 'explorer' ? 'Explore' : label}
             </button>
@@ -158,6 +184,9 @@ export function Experience() {
         inert={!lab}
         className={`pointer-events-none fixed inset-0 z-20 ${lab ? '' : 'max-lg:invisible'}`}
       >
+        {comparing ? (
+          <CompareView />
+        ) : (
         <div
           key={current}
           className={`rv-up scroll-thin absolute inset-x-0 bottom-0 flex h-[50%] flex-col gap-3 overflow-y-auto overflow-x-hidden p-3 lg:contents ${
@@ -166,6 +195,7 @@ export function Experience() {
         >
           <View />
         </div>
+        )}
       </div>
     </main>
   );

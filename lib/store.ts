@@ -2,16 +2,28 @@
 import { create } from 'zustand';
 import type { RegionInfo, ViewState } from '@/engine/state';
 import { DEFAULT_STATE } from '@/engine/state';
+import type { PatternId, TimelineView, Values } from '@/lib/compare';
 import type { ExperimentId, Outcome } from '@/lib/experiment-guides';
+import type { RelationId } from '@/lib/relations';
 import type { BrainEngine, LoadReport, SectionStatus } from '@/engine/BrainEngine';
 
-export type Module = 'explorer' | 'scenarios' | 'experiments' | 'research';
+export type Module = 'explorer' | 'scenarios' | 'experiments' | 'research' | 'journal';
+export type ScenarioMode = 'understand' | 'compare' | 'experiment';
 export const MODULES: [Module, string][] = [
   ['explorer', 'Explorer'],
   ['scenarios', 'Scenarios'],
   ['experiments', 'Experiments'],
   ['research', 'Research'],
+  ['journal', 'Journal'],
 ];
+
+export interface LabBrain {
+  view: 'left' | 'superior';
+  labels: { name: string; ids: string[] }[];
+  primary: string[];
+  supporting: string[];
+  relations: RelationId[];
+}
 
 interface Store {
   module: Module;
@@ -22,9 +34,27 @@ interface Store {
   /** Structure chosen from the anatomy list. */
   structureId: string | null;
   scenarioId: string;
-  stage: number;
-  /** The one area being explained in the Cognitive Lab, or nothing marked. */
-  labRegion: { name: string; ids: string[] } | null;
+  /** Nodes visited in each scenario, this visit. */
+  paths: Record<string, string[]>;
+  /** Paths the person chose to use in place of the example ones. */
+  ownPatterns: Record<string, Partial<Record<PatternId, string[]>>>;
+  experimentId: ExperimentId;
+  /** A timed trial is running, so the brain stops drawing. */
+  testing: boolean;
+  mode: ScenarioMode;
+  /** Region picked while reading a scenario. */
+  inspectId: string | null;
+  network: boolean;
+  activeLink: RelationId | null;
+  /** Cortex opacity in the scenario views. */
+  cortex: number;
+  timeline: { view: TimelineView; position: number; playing: boolean; speed: number; linked: boolean };
+  /** Inputs per scenario; missing means the defaults. */
+  values: Record<string, Record<PatternId, Values>>;
+  /** Elements the two comparison brains are drawn into. */
+  slots: Partial<Record<PatternId, HTMLElement>>;
+  /** What the Cognitive Lab is explaining on the brain, or nothing marked. */
+  labBrain: LabBrain | null;
   /** Latest result of each experiment, kept until the page is closed. */
   outcomes: Partial<Record<ExperimentId, Outcome>>;
   /** The live renderer, for the few things that are commands and not state. */
@@ -46,8 +76,19 @@ export const useLab = create<Store>()((set) => ({
   view: DEFAULT_STATE,
   structureId: null,
   scenarioId: 'doomscrolling',
-  stage: 0,
-  labRegion: null,
+  paths: {},
+  ownPatterns: {},
+  experimentId: 'switching',
+  testing: false,
+  mode: 'understand',
+  inspectId: null,
+  network: true,
+  activeLink: null,
+  cortex: 0.14,
+  timeline: { view: 'session', position: 0, playing: false, speed: 1, linked: true },
+  values: {},
+  slots: {},
+  labBrain: null,
   outcomes: {},
   engine: null,
   regions: [],

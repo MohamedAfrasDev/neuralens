@@ -8,7 +8,12 @@ import { BrainEngine, viewPose, type Pose } from '@/engine/BrainEngine';
 import { WHITE_MATTER, WHITE_MATTER_ID } from '@/engine/section';
 import { DEFAULT_STATE, isolatedVolume, type ClipAxis, type ViewState } from '@/engine/state';
 import { idsOf, structure } from '@/lib/anatomy';
-import { SCENARIOS } from '@/lib/scenarios';
+import { COMPARISONS } from '@/lib/compare';
+import { current, nodeAt, validPath } from '@/lib/graph';
+import { framing, freeArea, placeLabels, type Dock } from '@/lib/layout';
+import { ANCHORS, RELATIONS } from '@/lib/relations';
+import { labelOf } from '@/lib/part-info';
+import { scenarioById } from '@/lib/scenarios';
 import { useLab, type Module } from '@/lib/store';
 
 const ASSETS = {
@@ -29,27 +34,34 @@ const FACING: Record<ClipAxis, [string, string]> = {
 const HERO: Pose = { azimuth: -90, elevation: 8 };
 const LANDING: Pose = { azimuth: viewPose('default').azimuth - 360, elevation: viewPose('default').elevation };
 
-/** Pixels covered by each module's panels on desktop. */
-function insets(module: Module, width: number): [number, number] {
-  const wide = width >= 1280;
-  if (module === 'explorer') return wide ? [288, 336] : [256, 304];
-  if (module === 'scenarios') return wide ? [368, 288] : [304, 256];
-  if (module === 'experiments') return [0, Math.min(460, width * 0.5)];
-  return [0, Math.min(720, width * 0.6)];
-}
-
-function labFraming(module: Module, width: number, height: number, isolated = false) {
+/** The explorer's side panels and bars are fixed sizes, so its framing is worked out from them. */
+function explorerFraming(width: number, height: number, isolated: boolean) {
   if (width < 1024) {
     // The explorer's toolbar takes a second row under the header here.
-    const top = module === 'explorer' ? 104 : 56;
+    const top = 104;
     const free = height * 0.5 - top;
     return { x: 0, y: (top + free / 2) / height - 0.5, zoom: Math.min(1, free / Math.min(width, height)) };
   }
-  const [left, right] = insets(module, width);
+  const [left, right] = width >= 1280 ? [288, 336] : [256, 304];
   const free = Math.min(width - left - right, height - 180);
   // An isolated piece is framed to fill the canvas, so pull back to clear the header and bottom bar.
   const zoom = Math.min(1, (free / Math.min(width, height)) * 1.1) * (isolated ? 0.78 : 1);
   return { x: (left - right) / 2 / width, y: 0, zoom };
+}
+
+/** The window minus whatever panels are marked as covering it. Offsets ignore entrance animations. */
+function openArea(width: number, height: number) {
+  // Below this width the panels are a sheet over the lower half of the screen.
+  if (width < 1024) return { left: 0, top: 56, right: width, bottom: height * 0.5 };
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-dock]')].map((el) => ({
+    dock: el.dataset.dock as Dock,
+    box: { left: el.offsetLeft, top: el.offsetTop, right: el.offsetLeft + el.offsetWidth, bottom: el.offsetTop + el.offsetHeight },
+  }));
+  return freeArea(width, height, width < 768 ? 56 : 64, panels);
+}
+
+function labFraming(module: Module, width: number, height: number, isolated = false) {
+  return module === 'explorer' ? explorerFraming(width, height, isolated) : framing(openArea(width, height), width, height);
 }
 
 export default function BrainStage() {
@@ -58,32 +70,66 @@ export default function BrainStage() {
   const flight = useRef<gsap.core.Tween | null>(null);
   const labels = useRef(new Map<string, HTMLDivElement>());
   const frame = useRef({ x: 0, y: 0, zoom: 1 });
+  const area = useRef({ left: 0, top: 56, right: 9999, bottom: 9999 });
   const story = useRef({ p: 0, px: 0, py: 0 });
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
 
-  const { module, lab, view, scenarioId, stage, structureId, labRegion, regions, report } = useLab();
+  const { module, lab, view, scenarioId, structureId, labBrain, regions, report, testing } = useLab();
+  const { mode, inspectId, network, activeLink, cortex, timeline, slots, paths, ownPatterns } = useLab();
 
-  const scenario = SCENARIOS.find((s) => s.id === scenarioId)!;
-  const step = scenario.stages[stage];
+  const scenario = scenarioById(scenarioId);
+  const node = current(scenario, validPath(scenario, paths[scenarioId]));
+  const understanding = module === 'scenarios' && mode === 'understand';
+  const comparing = lab && module === 'scenarios' && mode === 'compare';
+  const experimenting = module === 'experiments' || (module === 'scenarios' && mode === 'experiment');
+  // What each side is doing at this point of the session, as a string so scrubbing only repaints on change.
+  const moment = (side: 'a' | 'b') => {
+    const path = validPath(scenario, ownPatterns[scenarioId]?.[side] ?? scenario.patterns[side].path);
+    return nodeAt(scenario, path, timeline.position).node.id;
+  };
+  const sessionA = moment('a');
+  const sessionB = moment('b');
+  const marks = useMemo(() => {
+    const of = (id: string) => {
+      if (timeline.view === 'days') return { primary: idsOf(...COMPARISONS[scenarioId].reference), supporting: [] };
+      const at = scenario.nodes.find((n) => n.id === id)!;
+      return { primary: idsOf(...at.primary), supporting: idsOf(...at.supporting) };
+    };
+    return { a: of(sessionA), b: of(sessionB) };
+  }, [scenario, scenarioId, timeline.view, sessionA, sessionB]);
+  // The relationships on screen: the current moment's in a scenario, the step's in the lab.
+  const relations = understanding && network ? node.relations : experimenting ? (labBrain?.relations ?? []) : [];
+  const relationKey = relations.join(',');
+  const look = understanding ? node.view : comparing ? 'left' : experimenting ? (labBrain?.view ?? 'default') : 'default';
 
   const effective = useMemo<ViewState>(() => {
     if (!lab) return DEFAULT_STATE;
     if (module === 'explorer') return view;
-    const base = { ...DEFAULT_STATE, quality: view.quality };
-    if (module === 'scenarios') return { ...base, cortexOpacity: 0.12, highlightIds: idsOf(...step.structures) };
-    if (module === 'experiments') return labRegion ? { ...base, cortexOpacity: 0.15, highlightIds: labRegion.ids } : base;
-    return { ...base, surfaceStyle: 'atlas' };
-  }, [lab, module, view, step, labRegion]);
+    // Lessons ghost and highlight open parcels, where dark inner faces read as stains.
+    const base = { ...DEFAULT_STATE, quality: view.quality, shadeInside: false };
+    if (understanding) {
+      // Reading about a relationship brings its two ends forward and steps the rest back.
+      const ends = activeLink && node.relations.includes(activeLink) ? [RELATIONS[activeLink].from, RELATIONS[activeLink].to] : null;
+      const primary = ends ?? node.primary;
+      const supporting = ends ? [...node.primary, ...node.supporting].filter((id) => !ends.includes(id)) : node.supporting;
+      return { ...base, cortexOpacity: cortex, highlightIds: idsOf(...primary), supportIds: idsOf(...supporting), selectedId: inspectId };
+    }
+    if (module === 'scenarios' && mode === 'compare') return base;
+    if (experimenting) return labBrain ? { ...base, cortexOpacity: 0.15, highlightIds: labBrain.primary, supportIds: labBrain.supporting } : base;
+    return module === 'research' ? { ...base, surfaceStyle: 'atlas' } : base;
+  }, [lab, module, view, node, labBrain, understanding, experimenting, mode, cortex, inspectId, activeLink]);
 
   const marked = (id: string) => structure(id);
   const callouts: { name: string; ids: string[] }[] = !lab
     ? []
-    : module === 'scenarios'
-      ? step.structures.map(marked)
-      : module === 'experiments'
-        ? labRegion
-          ? [labRegion]
-          : []
+    : understanding
+      ? [
+          // The selected region comes first, so it wins the space.
+          ...(inspectId ? [{ name: regions.find((r) => r.id === inspectId)?.name ?? labelOf(inspectId), ids: [inspectId] }] : []),
+          ...node.primary.map(marked),
+        ]
+      : experimenting
+        ? (labBrain?.labels ?? [])
         : module === 'explorer' && structureId && view.highlightIds.length && !view.clip.axis
           ? [marked(structureId)]
           : [];
@@ -113,6 +159,7 @@ export default function BrainStage() {
     engine.onSelect = (id) => {
       const s = useLab.getState();
       // While isolated, a click on empty space keeps the selection so Show all stays reachable.
+      if (s.module === 'scenarios') return s.set({ inspectId: id });
       if (s.module !== 'explorer' || (!id && s.view.isolatedIds)) return;
       s.patch({ selectedId: id === WHITE_MATTER_ID ? null : id, highlightIds: [] });
       s.set({ structureId: null });
@@ -157,9 +204,10 @@ export default function BrainStage() {
         flight.current = gsap.to(pose, {
           azimuth: pose.azimuth + turn,
           elevation: to.elevation,
-          duration: 1,
           ease: 'power3.inOut',
+          range: 1,
           onUpdate: () => engine.setPose(pose),
+          duration: reduced ? 0 : 1,
         });
       },
       { signal: abort.signal },
@@ -230,18 +278,40 @@ export default function BrainStage() {
 
   const isolated = effective.isolatedIds !== null;
 
-  // Panels change with the module, so the brain moves into the space left over.
+  // Panels change with the module and resize with the window, so the brain is refitted to what is left.
   useEffect(() => {
+    const element = host.current;
+    if (!element) return;
+    let pending = 0;
     const place = (duration: number) => {
-      if (!host.current) return;
-      const { clientWidth, clientHeight } = host.current;
+      const { clientWidth, clientHeight } = element;
+      area.current = module === 'explorer' ? { left: 0, top: 56, right: clientWidth, bottom: clientHeight } : openArea(clientWidth, clientHeight);
       gsap.to(frame.current, { ...labFraming(module, clientWidth, clientHeight, isolated), duration, ease: 'power3.inOut', overwrite: true });
     };
+    const soon = () => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(() => place(0.35));
+    };
+    const sizes = new ResizeObserver(soon);
+    const watch = () => {
+      sizes.disconnect();
+      sizes.observe(element);
+      for (const panel of document.querySelectorAll('[data-dock]')) sizes.observe(panel);
+      soon();
+    };
+    // Panels are replaced when the mode or scenario changes.
+    const contents = new MutationObserver((changes) => {
+      if (changes.some((c) => [...c.addedNodes, ...c.removedNodes].some((n) => n instanceof Element && (n.matches('[data-dock]') || n.querySelector('[data-dock]'))))) watch();
+    });
+    contents.observe(document.body, { childList: true, subtree: true });
     place(lab ? 1 : 0);
-    const resize = () => place(0.2);
-    window.addEventListener('resize', resize);
-    return () => window.removeEventListener('resize', resize);
-  }, [module, lab, isolated]);
+    watch();
+    return () => {
+      cancelAnimationFrame(pending);
+      sizes.disconnect();
+      contents.disconnect();
+    };
+  }, [module, lab, isolated, mode, report]);
 
   useEffect(() => {
     const engine = engineRef.current;
@@ -252,38 +322,73 @@ export default function BrainStage() {
     engine.setState(effective);
   }, [effective, lab, report]);
 
-  // Fly to the view that suits the current module or scenario stage.
+  useEffect(() => {
+    const engine = engineRef.current;
+    if (!engine || !report) return;
+    // Days show one shared reference brain; a session shows both sides.
+    const ready = slots.a && (timeline.view === 'days' || slots.b);
+    engine.setCompare(comparing && ready ? { slots, marks, selectedId: inspectId, linked: timeline.linked } : null);
+  }, [report, comparing, slots, marks, inspectId, timeline.linked, timeline.view]);
+
+  useEffect(() => {
+    const engine = engineRef.current;
+    if (!engine || !report) return;
+    const ids = lab && relationKey ? (relationKey.split(',') as (keyof typeof RELATIONS)[]) : [];
+    engine.setNetwork(
+      ids.map((id) => ({
+        from: ANCHORS[RELATIONS[id].from].parcel,
+        to: ANCHORS[RELATIONS[id].to].parcel,
+        active: activeLink === id,
+        quiet: activeLink !== null && ids.includes(activeLink) && activeLink !== id,
+      })),
+      look === 'right' ? 'right' : 'left',
+    );
+  }, [report, lab, relationKey, activeLink, look]);
+
+  useEffect(() => {
+    if (engineRef.current) engineRef.current.paused = testing;
+  }, [testing, report]);
+
+  // Fly to the view that suits the current module or moment.
   useEffect(() => {
     if (!report || !lab) return;
     if (module === 'explorer' && useLab.getState().view.clip.axis) return;
-    window.dispatchEvent(new CustomEvent('brain:look', { detail: viewPose(module === 'scenarios' ? step.view : 'default') }));
-  }, [module, step, lab, report]);
+    window.dispatchEvent(new CustomEvent('brain:look', { detail: viewPose(look) }));
+  }, [module, node, lab, report, look]);
 
   // Callouts follow their structure on every rendered frame.
   useEffect(() => {
     const engine = engineRef.current;
     if (!engine) return;
     engine.onRender = () => {
-      const side = engine.getPose().azimuth <= 0 ? /_(lh|left)_/ : /_(rh|right)_/;
-      const placed: number[] = [];
-      for (const [id, node] of labels.current) {
-        const all = targets.current.get(id) ?? [];
-        const near = all.filter((x) => side.test(x));
-        const pool = near.length ? near : all;
-        const point = engine.anchor(pool[Math.min(1, pool.length - 1)]);
-        node.style.opacity = point ? '1' : '0';
-        if (!point) continue;
-        let y = point.y;
-        while (placed.some((other) => Math.abs(other - y) < 30)) y += 30;
-        placed.push(y);
+      const pose = engine.getPose();
+      const side = pose.azimuth <= 0 ? /_(lh|left)_/ : /_(rh|right)_/;
+      // Zoomed far out, labels would be larger than the structures they name.
+      const far = (pose.range ?? 1) > 1.9;
+      const entries = [...targets.current].flatMap(([id, ids]) => {
+        const node = labels.current.get(id);
+        if (!node) return [];
+        const near = ids.filter((x) => side.test(x));
+        const pool = near.length ? near : ids;
+        const point = far ? null : engine.anchor(pool[Math.min(1, pool.length - 1)]);
+        const label = node.children[2] as HTMLElement;
+        return [{ node, point: point && { ...point, width: label.offsetWidth } }];
+      });
+      const spots = placeLabels(
+        entries.map((e) => e.point),
+        area.current,
+      );
+      entries.forEach(({ node }, i) => {
+        const spot = spots[i];
+        node.style.opacity = spot ? '1' : '0';
+        if (!spot) return;
         // The dot stays on the anatomy; only the label steps aside, with its leader line following.
-        const dy = y - point.y;
         const [, leader, label] = node.children as unknown as HTMLElement[];
-        node.style.transform = `translate(${point.x}px, ${point.y}px)`;
-        leader.style.width = `${Math.hypot(28, dy)}px`;
-        leader.style.rotate = `${Math.atan2(dy, 28)}rad`;
-        label.style.translate = `0 ${dy}px`;
-      }
+        node.style.transform = `translate(${spot.x}px, ${spot.y}px)`;
+        leader.style.width = `${Math.hypot(spot.dx, spot.dy)}px`;
+        leader.style.rotate = `${Math.atan2(spot.dy, spot.dx)}rad`;
+        label.style.translate = `${spot.dx > 0 ? 0 : spot.dx * 2 - label.offsetWidth}px ${spot.dy}px`;
+      });
     };
     return () => {
       engine.onRender = () => {};
@@ -325,8 +430,8 @@ export default function BrainStage() {
           <span className="block text-mute">{FACING[clip.axis][clip.flip ? 1 : 0]}</span>
         </p>
       )}
-      {lab && hover && name && (
-        <div className="glass pointer-events-none fixed z-40 whitespace-nowrap px-2.5 py-1 text-xs" style={{ left: hover.x + 14, top: hover.y + 14 }}>
+      {lab && hover && name && !callouts.some((c) => c.name === name) && (
+        <div className="glass pointer-events-none fixed z-40 whitespace-nowrap px-2.5 py-1 text-xs" style={{ left: Math.min(hover.x + 14, window.innerWidth - 180), top: Math.min(hover.y + 14, window.innerHeight - 40) }}>
           {name}
         </div>
       )}

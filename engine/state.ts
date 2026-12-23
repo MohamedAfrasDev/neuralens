@@ -33,6 +33,10 @@ export interface ViewState {
   clip: ClipState;
   /** Regions painted in the selection colour and kept solid, e.g. a lobe or a scenario stage. */
   highlightIds: readonly string[];
+  /** Shown more quietly than the highlighted regions. */
+  supportIds: readonly string[];
+  /** Darkens the inner faces of open surfaces, so a cut never reads as solid. */
+  shadeInside: boolean;
   /** Draw the rectangle marking the cutting plane. */
   showOutline: boolean;
   /** With isolatedIds: keep the rest of the brain as faint context instead of hiding it. */
@@ -51,6 +55,8 @@ export const DEFAULT_STATE: ViewState = {
   isolatedIds: null,
   clip: { axis: null, position: 0.5, flip: false },
   highlightIds: [],
+  supportIds: [],
+  shadeInside: true,
   showOutline: false,
   focus: false,
   surfaceStyle: 'anatomical',
@@ -100,7 +106,7 @@ export function solidRegions(state: ViewState): string[] {
   if (state.clip.axis) return [];
   let ids: readonly string[] = [];
   if (state.isolatedIds) ids = state.focus ? state.isolatedIds : [];
-  else if (state.cortexOpacity < 1) ids = [...state.highlightIds, ...(state.selectedId ? [state.selectedId] : [])];
+  else if (state.cortexOpacity < 1) ids = [...state.highlightIds, ...state.supportIds, ...(state.selectedId ? [state.selectedId] : [])];
   return [...new Set(ids)].filter((id) => id in VOLUMES);
 }
 
@@ -111,14 +117,16 @@ export function resolveAppearance(region: RegionInfo, state: ViewState): Appeara
     return { visible: chosen, opacity: 1 };
   }
   const highlighted = state.highlightIds.includes(region.id);
+  const supporting = !highlighted && state.supportIds.includes(region.id);
   if (region.group === 'subcortical') {
     // In a ghosted brain, fade the other deep structures so the highlighted ones are not buried.
-    const faded = !highlighted && state.highlightIds.length > 0 && state.cortexOpacity < 0.5;
-    return { visible: highlighted || state.showSubcortical, opacity: faded ? 0.16 : 1 };
+    const faded = !highlighted && !supporting && state.highlightIds.length > 0 && state.cortexOpacity < 0.5;
+    return { visible: highlighted || supporting || state.showSubcortical, opacity: supporting ? 0.6 : faded ? 0.16 : 1 };
   }
   // Selection makes a ghosted region solid, but never reveals one hidden with opacity 0.
   const visible = state.cortexOpacity > 0;
-  return { visible, opacity: highlighted || state.selectedId === region.id ? 1 : state.cortexOpacity };
+  const opacity = highlighted || state.selectedId === region.id ? 1 : supporting ? Math.max(0.55, state.cortexOpacity) : state.cortexOpacity;
+  return { visible, opacity };
 }
 
 /** Below this opacity a surface no longer blocks picking of what is behind it. */

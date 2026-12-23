@@ -8,6 +8,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from 'three-mesh-bvh';
+import { NetworkView } from './network';
 import { describeRegion } from './regions';
 import { SectionView, baseColor, type SliceStats } from './section';
 import {
@@ -104,6 +105,34 @@ const GHOST = new THREE.Color(0x34425c);
 export interface Pose {
   azimuth: number;
   elevation: number;
+  /** Distance as a multiple of the fitted distance; 1 when omitted. */
+  range?: number;
+}
+
+export type Side = 'a' | 'b';
+
+/** Two views of the same model, drawn into two elements lying over the canvas. */
+export interface CompareSpec {
+  /** A side without a slot is not drawn. */
+  slots: Partial<Record<Side, HTMLElement>>;
+  marks: Record<Side, { primary: readonly string[]; supporting: readonly string[] }>;
+  selectedId: string | null;
+  linked: boolean;
+}
+
+const SIDES: Side[] = ['a', 'b'];
+/** Amber and teal tell the two routines apart. Neither means healthy or damaged. */
+const SIDE_COLOR: Record<Side, THREE.Color> = { a: new THREE.Color(0xd68a1f), b: new THREE.Color(0x17879f) };
+/** A third colour, so a picked region is not mistaken for either routine. */
+const PICKED = new THREE.Color(0x6a4c93);
+/** The comparison slots are small, so each brain is drawn a little closer. */
+const COMPARE_RANGE = 0.84;
+/** Muted amber for regions that play a supporting part. */
+const SUPPORT = new THREE.Color(0xdcbb8b);
+
+interface SidePose {
+  direction: THREE.Vector3;
+  range: number;
 }
 
 export function viewPose(view: ViewDirection): Pose {
@@ -122,6 +151,9 @@ interface Region {
   opacity: number;
 }
 
+/** Shared by every surface material: 1 darkens inner faces, 0 shades them like the outside. */
+const insideShade = { value: 1 };
+
 function createSurfaceMaterial(info: RegionInfo): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: info.group === 'cortex' ? IVORY : IVORY_DEEP,
@@ -132,9 +164,10 @@ function createSurfaceMaterial(info: RegionInfo): THREE.MeshStandardMaterial {
   });
   // Surfaces are open shells. Shade their insides darker so a clip never reads as a solid section.
   material.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
+    shader.uniforms.uInside = insideShade;
+    shader.fragmentShader = `uniform float uInside;\n${shader.fragmentShader}`.replace(
       '#include <color_fragment>',
-      '#include <color_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= vec3(0.50, 0.40, 0.40);',
+      '#include <color_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb *= mix(vec3(1.0), vec3(0.50, 0.40, 0.40), uInside);',
     );
     // Ghosted surfaces get denser toward their silhouette so folds stay readable.
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -164,6 +197,8 @@ export class BrainEngine {
   private readonly volumes = new Map<string, Region['mesh'] | null>();
   /** Called after every rendered frame, for HTML that tracks points on the model. */
   onRender: () => void = () => {};
+  /** Stops drawing altogether while true. */
+  paused = false;
   /** Highlighted regions gently pulse. Off for reduced motion. */
   pulse = true;
   private atlasIds: string[] = [];
@@ -195,6 +230,15 @@ export class BrainEngine {
   private readonly coarse: boolean;
   private basePixelRatio = 1;
   private framing = { x: 0, y: 0, zoom: 1 };
+  private readonly network = new NetworkView();
+  private compare: CompareSpec | null = null;
+  private twins: Record<Side, { group: THREE.Group; meshes: Map<string, Region> }> | null = null;
+  private readonly sidePose: Record<Side, SidePose> = {
+    a: { direction: new THREE.Vector3(-1, 0, 0), range: 1 },
+    b: { direction: new THREE.Vector3(-1, 0, 0), range: 1 },
+  };
+  private activeSide: Side = 'a';
+  private slotKey = '';
 
   constructor(private readonly container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -233,7 +277,7 @@ export class BrainEngine {
     );
     this.planeOutline.visible = false;
     this.planeOutline.renderOrder = 3;
-    this.scene.add(this.planeOutline);
+    this.scene.add(this.planeOutline, this.network.group);
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
@@ -241,6 +285,10 @@ export class BrainEngine {
     this.controls.addEventListener('change', () => this.invalidate());
 
     const { signal } = this.abort;
+    // Capture phase: the right side's camera must be in place before OrbitControls reads it.
+    const choose = (e: PointerEvent | WheelEvent) => this.activateSide(e.clientX, e.clientY);
+    canvas.addEventListener('pointerdown', choose, { signal, capture: true });
+    canvas.addEventListener('wheel', choose, { signal, capture: true, passive: true });
     canvas.addEventListener('pointerdown', this.handleDown, { signal });
     canvas.addEventListener('pointermove', this.handleMove, { signal });
     canvas.addEventListener('pointerup', this.handleUp, { signal });
@@ -385,18 +433,19 @@ export class BrainEngine {
     return {
       azimuth: THREE.MathUtils.radToDeg(Math.atan2(x, z)),
       elevation: THREE.MathUtils.radToDeg(Math.asin(y / Math.hypot(x, y, z))),
+      range: Math.hypot(x, y, z) / this.fit().distance,
     };
   }
 
   /** Places the camera on its orbit at the fitted distance, looking at the model centre. */
-  setPose({ azimuth, elevation }: Pose): void {
+  setPose({ azimuth, elevation, range = 1 }: Pose): void {
     const { distance } = this.fit();
     const az = THREE.MathUtils.degToRad(azimuth);
     const el = THREE.MathUtils.degToRad(THREE.MathUtils.clamp(elevation, -89.9, 89.9));
     this.controls.target.set(0, 0, 0);
     this.camera.position
       .set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el))
-      .multiplyScalar(distance);
+      .multiplyScalar(distance * range);
     this.camera.lookAt(this.controls.target);
     if (this.state.isolatedIds) this.frameIsolation(this.state.isolatedIds);
     this.invalidate();
@@ -435,6 +484,205 @@ export class BrainEngine {
     point.project(this.camera);
     const { clientWidth, clientHeight } = this.container;
     return { x: ((point.x + 1) / 2) * clientWidth, y: ((1 - point.y) / 2) * clientHeight };
+  }
+
+  /** Draws curves between representative parcels; an empty list removes them. `side` picks the hemisphere. */
+  setNetwork(links: readonly { from: string; to: string; active: boolean; quiet: boolean }[], side: 'left' | 'right'): void {
+    if (!this.regions.size) return;
+    const placed = links.flatMap((l) => {
+      const from = this.node(l.from, side);
+      const to = this.node(l.to, side);
+      return from && to ? [{ from, to, active: l.active, quiet: l.quiet }] : [];
+    });
+    this.network.set(placed, this.container.clientWidth, this.container.clientHeight, performance.now() / 1000);
+    this.invalidate();
+  }
+
+  /** The point on a parcel's surface nearest the middle of its bounding box. */
+  private node(parcel: string, side: 'left' | 'right'): THREE.Vector3 | null {
+    const names = side === 'left' ? [`dk_lh_${parcel}`, `sub_left_${parcel}`] : [`dk_rh_${parcel}`, `sub_right_${parcel}`];
+    const mesh = [...names, `sub_${parcel}`, parcel].map((id) => this.regions.get(id)?.mesh).find(Boolean);
+    if (!mesh) return null;
+    const middle = new THREE.Box3().setFromObject(mesh).getCenter(new THREE.Vector3());
+    const best = new THREE.Vector3();
+    const vertex = new THREE.Vector3();
+    let distance = Infinity;
+    const position = mesh.geometry.attributes.position;
+    for (let i = 0; i < position.count; i += 3) {
+      const d = vertex.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).distanceToSquared(middle);
+      if (d < distance) {
+        distance = d;
+        best.copy(vertex);
+      }
+    }
+    return best;
+  }
+
+  setCompare(spec: CompareSpec | null): void {
+    const before = this.compare;
+    this.compare = spec;
+    // Momentum or panning would carry from one side's camera to the other's.
+    this.controls.enablePan = !spec;
+    this.controls.enableDamping = !spec;
+    this.slotKey = '';
+    if (spec && this.regions.size) {
+      this.twins ??= this.createTwins();
+      if (!before || (before.linked && !spec.linked)) {
+        for (const side of SIDES) this.sidePose[side] = this.currentPose();
+      }
+      for (const side of SIDES) {
+        for (const id of [...spec.marks[side].primary, ...spec.marks[side].supporting]) {
+          if (id in VOLUMES && this.regions.has(id) && !this.volumes.has(id)) void this.loadVolume(id);
+        }
+      }
+      this.syncTwins();
+    } else {
+      this.renderer.setScissorTest(false);
+      this.renderer.setViewport(0, 0, this.container.clientWidth, this.container.clientHeight);
+    }
+    this.invalidate();
+  }
+
+  private createTwins(): NonNullable<BrainEngine['twins']> {
+    const make = () => {
+      const group = new THREE.Group();
+      const meshes = new Map<string, Region>();
+      for (const [id, region] of this.regions) {
+        // Geometry is shared with the main model; only the materials are this side's own.
+        const mesh: Region['mesh'] = new THREE.Mesh(region.mesh.geometry, createSurfaceMaterial(region.info));
+        mesh.userData.region_id = id;
+        mesh.matrixAutoUpdate = false;
+        mesh.raycast = acceleratedRaycast;
+        const depth = new THREE.Mesh(region.mesh.geometry, region.depth.material.clone());
+        depth.renderOrder = 1;
+        depth.raycast = () => {};
+        mesh.add(depth);
+        group.add(mesh);
+        meshes.set(id, { info: region.info, mesh, depth, opacity: 1 });
+      }
+      group.visible = false;
+      this.scene.add(group);
+      return { group, meshes };
+    };
+    return { a: make(), b: make() };
+  }
+
+  /** Writes each side's colours and swaps in closed volumes for the regions it marks. */
+  private syncTwins(): void {
+    const spec = this.compare;
+    if (!spec || !this.twins) return;
+    for (const side of SIDES) {
+      for (const [id, twin] of this.twins[side].meshes) {
+        const primary = spec.marks[side].primary.includes(id);
+        const supporting = !primary && spec.marks[side].supporting.includes(id);
+        const chosen = spec.selectedId === id;
+        const solid = primary || supporting || chosen;
+        const source = (solid ? this.volumes.get(id) : null) ?? this.regions.get(id)!.mesh;
+        twin.mesh.geometry = twin.depth.geometry = source.geometry;
+        source.updateWorldMatrix(true, false);
+        twin.mesh.matrix.copy(source.matrixWorld);
+        twin.mesh.matrixWorldNeedsUpdate = true;
+        const opaque = primary || chosen;
+        const material = twin.mesh.material;
+        if (material.transparent === opaque) {
+          material.transparent = !opaque;
+          material.needsUpdate = true;
+        }
+        twin.opacity = material.opacity = opaque ? 1 : supporting ? 0.6 : 0.14;
+        material.depthWrite = opaque;
+        material.forceSinglePass = !opaque;
+        twin.depth.visible = !opaque;
+        twin.mesh.renderOrder = opaque ? 0 : 2;
+        material.color.copy(chosen ? PICKED : primary ? SIDE_COLOR[side] : GHOST);
+        // Supporting regions take a paler tint of the side's own colour, so A and B stay apart.
+        if (supporting && !chosen) material.color.copy(SIDE_COLOR[side]).lerp(GHOST, 0.45);
+        material.emissive.copy(SIDE_COLOR[side]);
+        material.emissiveIntensity = primary ? 0.1 : 0;
+      }
+    }
+  }
+
+  private currentPose(): SidePose {
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    return { direction: offset.clone().normalize(), range: offset.length() / this.fit().distance };
+  }
+
+  private sideAt(x: number, y: number): Side | null {
+    if (!this.compare) return null;
+    return (
+      SIDES.find((side) => {
+        const r = this.compare!.slots[side]?.getBoundingClientRect();
+        return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      }) ?? null
+    );
+  }
+
+  private activateSide(x: number, y: number): void {
+    const side = this.sideAt(x, y);
+    if (!side || !this.compare || this.compare.linked || side === this.activeSide) return;
+    this.sidePose[this.activeSide] = this.currentPose();
+    this.activeSide = side;
+    const { direction, range } = this.sidePose[side];
+    this.controls.target.set(0, 0, 0);
+    this.camera.position.copy(direction).multiplyScalar(range * this.fit().distance);
+    this.camera.lookAt(this.controls.target);
+  }
+
+  /** Runs `draw` with the camera set up for one side, then puts it back. */
+  private asSide<T>(side: Side, rect: DOMRect, draw: () => T): T {
+    const { camera } = this;
+    const position = camera.position.clone();
+    const quaternion = camera.quaternion.clone();
+    const { aspect, zoom } = camera;
+    const follows = this.compare!.linked || side === this.activeSide;
+    const { direction, range } = follows ? this.currentPose() : this.sidePose[side];
+    camera.aspect = rect.width / Math.max(rect.height, 1);
+    camera.zoom = 1;
+    camera.clearViewOffset();
+    camera.position.copy(direction).multiplyScalar(range * COMPARE_RANGE * this.fit().distance);
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+    try {
+      return draw();
+    } finally {
+      camera.position.copy(position);
+      camera.quaternion.copy(quaternion);
+      camera.aspect = aspect;
+      camera.zoom = zoom;
+      this.applyFraming();
+      camera.updateMatrixWorld();
+    }
+  }
+
+  private render(): void {
+    const { compare, twins, renderer } = this;
+    if (!compare || !twins) {
+      // Markers follow the on-screen scale: camera distance over zoom.
+      this.network.scale(this.camera.position.distanceTo(this.controls.target) / this.camera.zoom);
+      renderer.render(this.scene, this.camera);
+      return;
+    }
+    const canvas = renderer.domElement.getBoundingClientRect();
+    renderer.setScissorTest(false);
+    renderer.clear();
+    renderer.setScissorTest(true);
+    this.model.visible = false;
+    for (const side of SIDES) {
+      const rect = compare.slots[side]?.getBoundingClientRect();
+      if (!rect?.width || !rect.height) continue;
+      const x = rect.left - canvas.left;
+      const y = canvas.bottom - rect.bottom;
+      renderer.setViewport(x, y, rect.width, rect.height);
+      renderer.setScissor(x, y, rect.width, rect.height);
+      twins[side].group.visible = true;
+      this.asSide(side, rect, () => renderer.render(this.scene, this.camera));
+      twins[side].group.visible = false;
+    }
+    this.model.visible = true;
+    renderer.setScissorTest(false);
+    renderer.setViewport(0, 0, canvas.width, canvas.height);
+    // applyFraming marks the frame dirty while restoring the camera.
+    this.dirty = false;
   }
 
   private applyFraming(): void {
@@ -515,6 +763,21 @@ export class BrainEngine {
 
   /** Nearest pickable region under a client-space point, or null. */
   pick(clientX: number, clientY: number): string | null {
+    if (this.compare && this.twins) {
+      const side = this.sideAt(clientX, clientY);
+      if (!side) return null;
+      const slot = this.compare.slots[side]!.getBoundingClientRect();
+      const point = new THREE.Vector2(((clientX - slot.left) / slot.width) * 2 - 1, -((clientY - slot.top) / slot.height) * 2 + 1);
+      const meshes = [...this.twins[side].meshes.values()];
+      return this.asSide(side, slot, () => {
+        this.raycaster.setFromCamera(point, this.camera);
+        const hits = this.raycaster.intersectObjects(meshes.map((m) => m.mesh), false).map((h) => {
+          const id = h.object.userData.region_id as string;
+          return { id, opacity: this.twins![side].meshes.get(id)!.opacity };
+        });
+        return choosePick(hits)?.id ?? null;
+      });
+    }
     const rect = this.renderer.domElement.getBoundingClientRect();
     const ndc = new THREE.Vector2(
       ((clientX - rect.left) / rect.width) * 2 - 1,
@@ -599,14 +862,14 @@ export class BrainEngine {
       previous = now;
       this.camera.position.copy(home).applyAxisAngle(up, ((now - start) / durationMs) * Math.PI * 2);
       this.camera.lookAt(this.controls.target);
-      this.renderer.render(this.scene, this.camera);
+      this.render();
     }
     const gl = this.renderer.getContext();
     const pixel = new Uint8Array(4);
     const samples = 30;
     const syncStart = performance.now();
     for (let i = 0; i < samples; i++) {
-      this.renderer.render(this.scene, this.camera);
+      this.render();
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
     }
     const syncFrameMs = (performance.now() - syncStart) / samples;
@@ -651,6 +914,13 @@ export class BrainEngine {
       volume.material.dispose();
     }
     this.section?.dispose();
+    this.network.dispose();
+    for (const side of SIDES) {
+      for (const { mesh, depth } of this.twins?.[side].meshes.values() ?? []) {
+        mesh.material.dispose();
+        depth.material.dispose();
+      }
+    }
     this.planeOutline.geometry.dispose();
     (this.planeOutline.material as THREE.Material).dispose();
     this.scene.environment?.dispose();
@@ -663,9 +933,11 @@ export class BrainEngine {
     const spec = clipPlane(this.bounds.min.toArray(), this.bounds.max.toArray(), state.clip);
     const volumeId = isolatedVolume(state);
     const solid = new Set(solidRegions(state));
-    for (const id of solid) if (!this.volumes.has(id)) void this.loadVolume(id);
+    // A linked scenario can ask for regions before the model has arrived.
+    for (const id of solid) if (this.regions.has(id) && !this.volumes.has(id)) void this.loadVolume(id);
     // Clipping pauses over an isolated volume; state.clip is untouched, so it returns on exit.
     this.clipping = spec !== null && this.regions.size > 0 && !volumeId;
+    insideShade.value = state.shadeInside || this.clipping ? 1 : 0;
     if (spec) this.plane.set(new THREE.Vector3(...spec.normal), spec.constant);
     const planes = this.clipping ? [this.plane] : null;
     this.updateOutline(spec?.offset);
@@ -785,6 +1057,7 @@ export class BrainEngine {
       this.model.add(gltf.scene);
       this.model.updateMatrixWorld(true);
       this.apply();
+      this.syncTwins();
       if (isolatedVolume(this.state) === id) this.frameIsolation(this.state.isolatedIds);
     } catch (error) {
       if (this.disposed) return;
@@ -796,7 +1069,7 @@ export class BrainEngine {
 
   /** Keeps every volume in use plus five spares, so browsing many regions cannot grow without bound. */
   private evictVolumes(current: string): void {
-    const loaded = [...this.volumes].filter((e): e is [string, Region['mesh']] => e[1] !== null && e[0] !== current && !solidRegions(this.state).includes(e[0]));
+    const loaded = [...this.volumes].filter((e): e is [string, Region['mesh']] => e[1] !== null && e[0] !== current && !solidRegions(this.state).includes(e[0]) && !this.compared(e[0]));
     for (const [id, mesh] of loaded.slice(0, Math.max(0, loaded.length - 5))) {
       disposeBoundsTree.call(mesh.geometry);
       mesh.geometry.dispose();
@@ -804,6 +1077,11 @@ export class BrainEngine {
       mesh.parent?.removeFromParent();
       this.volumes.delete(id);
     }
+    this.syncTwins();
+  }
+
+  private compared(id: string): boolean {
+    return !!this.compare && SIDES.some((side) => [...this.compare!.marks[side].primary, ...this.compare!.marks[side].supporting].includes(id));
   }
 
   private applyQuality(): void {
@@ -815,7 +1093,9 @@ export class BrainEngine {
   private paint({ info, mesh }: Pick<Region, 'info' | 'mesh'>): void {
     const { color } = mesh.material;
     const selected = this.state.selectedId === info.id || this.state.highlightIds.includes(info.id);
+    const supporting = !selected && this.state.supportIds.includes(info.id);
     if (selected) color.copy(SELECTED);
+    else if (supporting) color.copy(SUPPORT);
     else if (this.state.surfaceStyle === 'atlas') color.setHex(baseColor(info.id, this.atlasIds));
     else if (mesh.material.opacity < 1) color.copy(GHOST);
     else color.copy(info.group === 'cortex' ? IVORY : IVORY_DEEP);
@@ -885,6 +1165,7 @@ export class BrainEngine {
     const { clientWidth: width, clientHeight: height } = this.container;
     if (!width || !height) return;
     this.renderer.setSize(width, height);
+    this.network.resize(width, height);
     const before = this.fit().distance;
     this.camera.aspect = width / height;
     this.applyFraming();
@@ -909,7 +1190,8 @@ export class BrainEngine {
   /** Renders only when something changed. */
   private readonly tick = () => {
     this.frame = requestAnimationFrame(this.tick);
-    if (this.benchmarking) return;
+    // Timed trials get the main thread and the GPU to themselves.
+    if (this.benchmarking || this.paused) return;
     // update() would pull a scripted camera back inside the orbit limits.
     if (this.controls.enabled) this.controls.update();
     if (this.pulse && this.state.highlightIds.length) {
@@ -922,6 +1204,15 @@ export class BrainEngine {
       }
       this.invalidate();
     }
+    if (this.network.update(performance.now() / 1000, this.pulse)) this.invalidate();
+    if (this.compare) {
+      // The slots can move (page scroll, panel resize) without anything in the scene changing.
+      const key = SIDES.map((s) => Object.values(this.compare!.slots[s]?.getBoundingClientRect().toJSON() ?? {}).join(',')).join(';');
+      if (key !== this.slotKey) {
+        this.slotKey = key;
+        this.invalidate();
+      }
+    }
     if (this.pointer) {
       const { x, y } = this.pointer;
       this.pointer = null;
@@ -929,7 +1220,7 @@ export class BrainEngine {
     }
     if (!this.dirty) return;
     this.dirty = false;
-    this.renderer.render(this.scene, this.camera);
+    this.render();
     this.onFrame(this.frameStats());
     this.onRender();
   };
