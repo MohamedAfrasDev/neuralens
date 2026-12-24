@@ -111,7 +111,7 @@ interface Store {
 }
 
 export const useLab = create<Store>()((set) => ({
-  module: 'explorer',
+  module: 'lifestyle',
   lab: false,
   view: DEFAULT_STATE,
   structureId: null,
