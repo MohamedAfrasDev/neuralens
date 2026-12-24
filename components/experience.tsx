@@ -14,6 +14,7 @@ import { JournalView } from './journal-view';
 import { EvidenceLibrary } from './evidence-library';
 import { Explorer, chooseFunction } from './explorer';
 import { PathBar } from './learning-paths';
+import { Loader } from './loader';
 import { ExplorerToolbar } from './explorer-toolbar';
 import { ScenarioLab } from './scenario-lab';
 import { Icon } from './icons';
@@ -175,6 +176,7 @@ export function Experience() {
 
   return (
     <main ref={root} data-visual={visual} style={{ '--reveal': 0 } as React.CSSProperties}>
+      <Loader ready={ready} status={status} />
       <BrainStage />
       <AccountSync />
 
@@ -220,7 +222,7 @@ export function Experience() {
           </button>
         )}
         <button
-          onClick={() => enter('explorer')}
+          onClick={() => enter('lifestyle')}
           className={`pointer-events-auto whitespace-nowrap bg-anatomy px-4 py-2 text-[13px] font-medium text-ink transition-opacity max-sm:hidden ${
             lab ? 'hidden' : ''
           }`}
