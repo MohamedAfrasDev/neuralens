@@ -114,6 +114,8 @@ async function regionAt(manifest: StaticManifest, name: string, canvas: HTMLCanv
 
 /** One side of a comparison, drawn into the slot the comparison view provides. */
 function Side({ manifest, view, marks, color, selectedId, label }: { manifest: StaticManifest; view: string; marks: SideMarks['a']; color: Rgb; selectedId: string | null; label: string }) {
+  const shownView = manifest.views[view];
+  const unseen = shownView.regions ? unseenNames(manifest, shownView, [...marks.primary, ...marks.supporting], nameOf) : [];
   const canvas = useRef<HTMLCanvasElement>(null);
   const token = useRef(0);
   useEffect(() => {
@@ -123,7 +125,12 @@ function Side({ manifest, view, marks, color, selectedId, label }: { manifest: S
     ];
     void draw(canvas.current!, manifest, view, colours, token).catch(() => {});
   }, [manifest, view, marks, color, selectedId]);
-  return <canvas ref={canvas} role="img" aria-label={label} className="absolute inset-0 h-full w-full object-contain" />;
+  return (
+    <>
+      <canvas ref={canvas} role="img" aria-label={label} data-view={view} className="absolute inset-0 h-full w-full object-contain" />
+      {unseen.length > 0 && <p className="absolute inset-x-1 bottom-1 text-center text-[11.5px] leading-tight text-mute">Not visible here: {unseen.slice(0, 3).join(', ').toLowerCase()}. Press Turn.</p>}
+    </>
+  );
 }
 
 export function StaticBrain({
@@ -159,7 +166,9 @@ export function StaticBrain({
   const canvas = useRef<HTMLCanvasElement>(null);
   const caption = useRef<HTMLDivElement>(null);
   const token = useRef(0);
-  const latest = useRef({ state, callouts });
+  const latest = useRef({ state, callouts, comparing, marks });
+  // One view for both routines, so the two can be compared fairly. It faces where the camera faces.
+  const [both, setBoth] = useState('left');
 
   const failed = () => useLab.getState().set({ visual: 'text', visualReason: 'pictures' });
 
@@ -175,7 +184,7 @@ export function StaticBrain({
   }, []);
 
   useEffect(() => {
-    latest.current = { state, callouts };
+    latest.current = { state, callouts, comparing, marks };
   });
 
   // One ticker follows the framing and the story's camera, and repaints only when the picture changes.
@@ -185,8 +194,13 @@ export function StaticBrain({
     const tick = () => {
       const element = box.current;
       if (!element || !canvas.current) return;
-      const { state, callouts } = latest.current;
+      const { state, callouts, comparing, marks } = latest.current;
       const { x, y, zoom, pose } = shot.current;
+      if (comparing) {
+        const union = { ...DEFAULT_STATE, highlightIds: [...marks.a.primary, ...marks.b.primary], supportIds: [...marks.a.supporting, ...marks.b.supporting] };
+        // The direction wins over showing more, or each new activity would swing the brain round.
+        setBoth(chooseView(manifest, union, { ...pose, chosen: true }));
+      }
       const name = chooseView(manifest, state, pose);
       const key = `${name}|${state.surfaceStyle}|${markedIds(state).join()}|${state.supportIds.length}|${state.selectedId}`;
       if (key !== painted) {
@@ -238,10 +252,6 @@ export function StaticBrain({
   const view = manifest?.views[shown];
   const unseen = manifest && view?.regions ? unseenNames(manifest, view, markedIds(state), nameOf) : [];
   const turn = manifest && unseen.length ? betterPose(manifest, state, shown) : null;
-  // One view for both routines, chosen from everything either marks, so the two can be compared fairly.
-  const both = manifest
-    ? chooseView(manifest, { ...DEFAULT_STATE, highlightIds: [...marks.a.primary, ...marks.b.primary], supportIds: [...marks.a.supporting, ...marks.b.supporting] }, { azimuth: -90, elevation: 0 })
-    : 'default';
   const names = callouts.map((c) => c.name).join(', ');
 
   return (

@@ -51,7 +51,7 @@ export function LifestyleHome() {
             </li>
           ))}
         </ul>
-        <p className="mt-2 border-t border-anatomy/15 pt-2 text-[12.5px] leading-relaxed text-mute">For learning, not for medical advice. No account needed. Nothing you do here is sent anywhere.</p>
+        <p className="mt-2 border-t border-anatomy/15 pt-2 text-[12.5px] leading-relaxed text-mute">For learning, not for medical advice. No account needed. Nothing you do is sent anywhere unless you sign in to an optional account.</p>
       </nav>
     </>
   );

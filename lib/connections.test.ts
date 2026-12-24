@@ -31,13 +31,19 @@ describe('links between lessons', () => {
     for (const f of FUNCTIONS) expect(RELATED[f.id].length, f.id).toBeGreaterThan(1);
   });
 
-  it('keeps paths short, optional interests with distinct steps', () => {
-    expect(PATHS).toHaveLength(6);
+  it('starts every journey from a question, with distinct steps and one sentence saying why', () => {
+    expect(PATHS).toHaveLength(7);
     for (const p of PATHS) {
-      expect(p.goal.startsWith('I want to ')).toBe(true);
+      expect(p.goal.endsWith('?')).toBe(true);
       expect(p.steps.length).toBeGreaterThanOrEqual(4);
       expect(new Set(p.steps.map((s) => s.hash)).size).toBe(p.steps.length);
+      expect(p.steps[0].stage).toBe('Understand');
+      for (const s of p.steps) expect(s.why.match(/[.?!](\s|$)/g), s.why).toHaveLength(1);
     }
+  });
+
+  it('ends each question with an optional reflection in the journal', () => {
+    for (const p of PATHS.filter((x) => x.id !== 'anatomy')) expect(p.steps.at(-1), p.id).toMatchObject({ stage: 'Reflect', hash: '#/journal' });
   });
 
   it('round-trips an explorer function through the address', () => {

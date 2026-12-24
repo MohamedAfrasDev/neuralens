@@ -1,8 +1,9 @@
 'use client';
 
 /** Pieces shared by every Lifestyle Lab screen, including the one hook that talks to the brain. */
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { viewPose } from '@/engine/BrainEngine';
+import { TURNS } from '@/lib/camera';
 import { claimById } from '@/lib/claims';
 import { parseRoute } from '@/lib/route';
 import { system, type SystemId } from '@/lib/lifestyle/systems';
@@ -39,10 +40,9 @@ export function useBrain(visual: VisualizationDefinition | null, focus: string |
   useEffect(() => () => useLab.getState().set({ labBrain: null, lifeLook: PLAIN_LOOK }), []);
 }
 
-const TURNS = [['left side', 'left'], ['front', 'anterior'], ['right side', 'right'], ['back', 'posterior'], ['top', 'superior']] as const;
 /** Turning without dragging, for keyboards, switches and anyone who finds dragging hard. */
 export function TurnButton({ className }: { className: string }) {
-  const [at, setAt] = useState(0);
+  const at = useLab((s) => s.turn);
   const textOnly = useLab((s) => s.visual === 'text');
   if (textOnly) return null;
   const [name, next] = TURNS[(at + 1) % TURNS.length];
@@ -51,7 +51,7 @@ export function TurnButton({ className }: { className: string }) {
       className={className}
       aria-label={`Turn the brain. Next: ${name}`}
       onClick={() => {
-        setAt(at + 1);
+        useLab.getState().set({ turn: at + 1 });
         window.dispatchEvent(new CustomEvent('brain:look', { detail: { ...viewPose(next), chosen: true } }));
       }}
     >
@@ -68,7 +68,7 @@ export function ViewerBar({ className = '' }: { className?: string }) {
   if (visual === 'text') return null;
   const button = 'min-h-11 px-3 text-[13px] max-sm:px-1.5 max-sm:text-[12px] hover:bg-anatomy/10 aria-pressed:bg-anatomy aria-pressed:text-ink';
   return (
-    <div data-dock="bottom" className={`rv-up order-first shrink-0 lg:pointer-events-none lg:absolute lg:bottom-4 ${className}`}>
+    <div data-dock="bottom" data-lift className={`rv-up order-first shrink-0 lg:pointer-events-none lg:absolute lg:bottom-4 ${className}`}>
       <div role="toolbar" aria-label="How to look at the brain" className="glass mx-auto flex w-fit max-w-full flex-wrap justify-center lg:pointer-events-auto">
         {/* One of three ways of looking. The lesson picks one; the reader can change it. */}
         <div role="group" aria-label="View" className="flex">
@@ -95,7 +95,8 @@ export function ViewerBar({ className = '' }: { className?: string }) {
           onClick={() => {
             set({ lifeLook: PLAIN_LOOK });
             const view = labBrain?.view ?? 'default';
-            window.dispatchEvent(new CustomEvent('brain:look', { detail: typeof view === 'string' ? viewPose(view) : view }));
+            window.dispatchEvent(new CustomEvent('brain:look', { detail: { ...(typeof view === 'string' ? viewPose(view) : view), reset: true } }));
+            set({ turn: 0 });
           }}
         >
           Reset

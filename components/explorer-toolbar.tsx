@@ -36,7 +36,7 @@ export function ExplorerToolbar() {
 
   /** The camera belongs to the stage, so view buttons go through the engine pose. */
   function look(direction: ViewDirection) {
-    window.dispatchEvent(new CustomEvent('brain:look', { detail: viewPose(direction) }));
+    window.dispatchEvent(new CustomEvent('brain:look', { detail: { ...viewPose(direction), chosen: true } }));
   }
 
   return (
@@ -60,7 +60,7 @@ export function ExplorerToolbar() {
           <span className="flex justify-between">
             Surface opacity <output className="tabular-nums text-accent">{Math.round(view.cortexOpacity * 100)}%</output>
           </span>
-          <input type="range" min={0} max={1} step={0.01} value={view.cortexOpacity} className="w-full"
+          <input type="range" min={0} max={1} step={0.01} value={view.cortexOpacity} className="w-full" aria-label="Surface opacity"
             onChange={(e) => patch({ cortexOpacity: Number(e.target.value) })} />
         </label>
         <label className="mt-1 flex items-start gap-2 text-[12.5px] text-mute">
@@ -86,7 +86,7 @@ export function ExplorerToolbar() {
               <span className="flex justify-between">
                 Plane position <output className="tabular-nums text-accent">{offset?.toFixed(1)}</output>
               </span>
-              <input type="range" min={0} max={1} step={0.005} value={view.clip.position} className="w-full"
+              <input type="range" min={0} max={1} step={0.005} value={view.clip.position} className="w-full" aria-label="Plane position"
                 onChange={(e) => patchClip({ position: Number(e.target.value) })} />
               <span className="flex justify-between text-[11px] text-mute">
                 <span>{CLIP_ENDS[axis][0]}</span>

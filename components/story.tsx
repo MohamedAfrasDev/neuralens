@@ -42,21 +42,21 @@ export function Story({ enter, ready, status }: { enter: (next: Module, hash?: s
   return (
     <div id="story" inert={lab} className="pointer-events-none relative z-10">
       <Section id="discover" label="discover-title" tall="h-svh" className="flex-col items-center justify-end px-6 pb-6 text-center">
-        <h1 id="discover-title" className="max-w-4xl text-balance font-serif text-[clamp(2.4rem,min(6vw,9.5svh),5.5rem)] font-light leading-[0.98] tracking-[-0.02em]">
+        <h1 id="discover-title" className="max-w-4xl text-balance font-serif text-[clamp(2.4rem,min(6vw,9.5svh),5.5rem)] font-light leading-[0.98] tracking-[-0.02em] max-[380px]:text-[2rem]">
           Understand the brain behind <em className="text-select">your behavior.</em>
         </h1>
-        <p className="mt-4 max-w-lg text-balance text-[15px] leading-relaxed text-mute">
+        <p className="mt-4 max-w-lg max-[380px]:mt-2 text-balance text-[15px] leading-relaxed text-mute">
           Discover how your brain helps you think, learn, remember and make decisions.
         </p>
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-          <button className={primary} onClick={() => goTo('habit')}>
-            Start exploring
-          </button>
+        <div className="mt-5 max-[380px]:mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          <PathChooser go={(hash) => enter(parseRoute(hash)!.module, hash)} trigger={<button className={primary}>Start a guided journey</button>} />
           <button className={secondary} onClick={() => enter('explorer')}>
             Explore the brain
           </button>
         </div>
-        <p className="eyebrow mt-3 min-h-6">{ready ? 'Scroll to begin' : `${status}…`}</p>
+        <p className="eyebrow mt-3 min-h-6">
+          {ready ? <button className="pointer-events-auto min-h-11 uppercase" onClick={() => goTo('habit')}>Or scroll to look around ↓</button> : `${status}…`}
+        </p>
       </Section>
 
       <Section id="habit" label="habit-title" className="items-center max-lg:items-end lg:px-[6vw]">

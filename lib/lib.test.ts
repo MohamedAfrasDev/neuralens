@@ -17,7 +17,7 @@ import { ANCHORS, RELATIONS } from './relations';
 import { parseRoute, formatRoute } from './route';
 import { DAY, room, routine } from './routine';
 import { upsertDay } from './journal';
-import { MAX_MS, MIN_MS, analyseFocus, analyseStroop, analyseSwitching, focusPlan, iqr, judgeSwitching, mixedRules, seeded, stroopPlan, switchPlan, validity, type Block, type Record_ } from './trials';
+import { MAX_MS, MIN_MS, analyseFocus, analyseStroop, analyseSwitching, judgeFocus, judgeStroop, focusPlan, iqr, judgeSwitching, mixedRules, seeded, stroopPlan, switchPlan, validity, type Block, type Record_ } from './trials';
 
 const manifest = JSON.parse(readFileSync('public/assets/brain-regions.json', 'utf8'));
 const meshIds = new Set<string>(manifest.meshes.map((m: { id: string }) => m.id));
@@ -459,5 +459,21 @@ describe('over-days arithmetic and reassigned time', () => {
     expect(fit(60, moved).given.reduce((sum, g) => sum + g.minutes, 0)).toBe(60);
     expect(reassign(150, {}, 'Social time', -5)['Social time']).toBe(0);
     expect(fit(150, {}).unallocated).toBe(150);
+  });
+});
+
+describe('what a short run is allowed to say', () => {
+  const run = (plan: ReturnType<typeof stroopPlan>, ms: (i: number) => number, right: (i: number) => boolean = () => true) =>
+    plan.filter((b) => !b.practice).flatMap((b) => b.trials.map((trial, i) => ({ block: b.id, practice: false, trial, ms: ms(i), correct: right(i), invalid: null })));
+  it('states no colour-word difference from a handful of correct answers, and always cautions', () => {
+    const few = run(stroopPlan(seeded(3)), () => 500, (i) => i < 6);
+    expect(judgeStroop(few).difference).toBeNull();
+    const full = run(stroopPlan(seeded(3)), () => 500);
+    expect(judgeStroop(full).summary).toContain('about the same');
+    expect(judgeStroop(full).cautions.length).toBeGreaterThan(0);
+  });
+  it('says how few trials follow an interruption', () => {
+    const records = run(focusPlan(seeded(5)), () => 600);
+    expect(judgeFocus(records).cautions[0]).toContain('three trials');
   });
 });

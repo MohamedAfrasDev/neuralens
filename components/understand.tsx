@@ -26,7 +26,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
   const { paths, ownPatterns, set, lab, inspectId, network, activeLink, cortex, regions, science, visual } = useLab();
   const [playing, setPlaying] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
-  const [said, setSaid] = useState<{ text: string; claim?: string } | null>(null);
+  const [said, setSaid] = useState<{ label: string; text: string; claim?: string } | null>(null);
   const path = validPath(scenario, paths[scenario.id]);
   const node = current(scenario, path);
   const step = plainStep(scenario.id, node.id);
@@ -41,7 +41,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
   };
   const take = (i: number) => {
     const choice = node.choices[i];
-    setSaid({ text: choice.consequence, claim: choice.claim });
+    setSaid({ label: choice.label, text: choice.consequence, claim: choice.claim });
     move(choose(scenario, path, i));
   };
   const back = (to: number) => {
@@ -55,7 +55,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
   useEffect(() => {
     if (!running) return;
     const timer = setTimeout(() => {
-      setSaid({ text: node.choices[0].consequence, claim: node.choices[0].claim });
+      setSaid({ label: node.choices[0].label, text: node.choices[0].consequence, claim: node.choices[0].claim });
       set({ paths: { ...useLab.getState().paths, [scenario.id]: choose(scenario, path, 0) }, inspectId: null, activeLink: null });
     }, STEP_SECONDS * 1000);
     return () => clearTimeout(timer);
@@ -105,7 +105,12 @@ export function Understand({ scenario }: { scenario: Scenario }) {
             </>
           ) : (
             <>
-              {said && <p className="rounded-lg bg-anatomy/5 px-3 py-2 text-[13px] leading-snug">{said.text}</p>}
+              {said && (
+                <p className="rounded-lg border-l-2 border-select bg-anatomy/5 px-3 py-2 text-[14px] leading-snug">
+                  <span className="block text-[12px] text-mute">You chose: {said.label}</span>
+                  {said.text}
+                </p>
+              )}
               <h3 className="font-serif text-[1.75rem] font-light leading-tight">{step.headline}</h3>
               <p className="text-[15px] leading-relaxed">{step.simple}</p>
               <div className="max-lg:hidden">
@@ -136,9 +141,11 @@ export function Understand({ scenario }: { scenario: Scenario }) {
                 <button className="min-h-11 underline" onClick={() => set({ science: true })}>
                   Explore the science
                 </button>
-                <button className="min-h-11 underline" onClick={() => set({ mode: 'experiment', inspectId: null })}>
-                  Try an attention experiment
-                </button>
+                {scenario.experiment && (
+                  <button className="min-h-11 underline" onClick={() => set({ mode: 'experiment', inspectId: null })}>
+                    Try the related experiment
+                  </button>
+                )}
               </div>
             </div>
           ) : (
@@ -161,7 +168,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
         )}
       </aside>
 
-      <div data-dock="bottom" className="rv-up shrink-0 lg:pointer-events-none lg:absolute lg:bottom-4 lg:left-[22rem] lg:right-4 xl:left-[26rem]">
+      <div data-dock="bottom" data-lift className="rv-up shrink-0 lg:pointer-events-none lg:absolute lg:bottom-4 lg:left-[22rem] lg:right-4 xl:left-[26rem]">
         <nav aria-label="Story timeline" className="glass mx-auto max-w-4xl p-2 lg:pointer-events-auto">
           {open !== null && story[open]?.steps.length > 1 && (
             <ol aria-label={`Steps in ${story[open].title}`} className="mb-1.5 flex flex-wrap gap-1 border-b border-anatomy/10 pb-1.5">

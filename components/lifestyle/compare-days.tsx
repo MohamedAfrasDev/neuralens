@@ -5,6 +5,7 @@
  * Scenario Lab already has. Every number is adding up. None says anything about a brain.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { viewPose } from '@/engine/BrainEngine';
 import { DAY_MARKS, duration, MAX_DAYS, type PatternId } from '@/lib/compare';
 import { claimById, STUDIES, type Study } from '@/lib/claims';
 import { activeAt, beatAt, DAY, DAYS, difference, KINDS, lanes, limitScrolling, redistribute, METRIC_IDS, METRICS, totals, type DayId, type MetricId } from '@/lib/lifestyle/day';
@@ -148,6 +149,7 @@ export function CompareDays() {
               <button className="chip" onClick={() => { setPlaying(false); setClock(0); }}>Midnight</button>
               <button className="chip" onClick={() => { setPlaying(false); setClock(720); }}>Noon</button>
               <TurnButton className="chip" />
+              {visual !== 'text' && <button className="chip" onClick={() => { put({ turn: 0 }); window.dispatchEvent(new CustomEvent('brain:look', { detail: { ...viewPose('left'), reset: true } })); }}>Reset view</button>}
             </div>
             {SIDES.map((s) => (
               <div key={s} className="flex items-start gap-2">

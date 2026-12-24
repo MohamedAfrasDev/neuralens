@@ -17,6 +17,7 @@ import { PathBar } from './learning-paths';
 import { Loader } from './loader';
 import { ExplorerToolbar } from './explorer-toolbar';
 import { ScenarioLab } from './scenario-lab';
+import { pickScenario } from './scenario-parts';
 import { Icon } from './icons';
 import { Story } from './story';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
@@ -137,22 +138,45 @@ export function Experience() {
 
   // A link with a hash opens that place in the laboratory, and the address follows the person around.
   useEffect(() => {
+    /** Set while the address is driving the app, so following it does not add to the history. */
+    let following = false;
+    let pending = false;
     const open = () => {
       const route = parseRoute(window.location.hash);
       if (!route) return;
+      following = true;
+      const { scenarioId, explore } = useLab.getState();
+      // Another scenario starts from its beginning, with nothing left over from the last one.
+      if (route.scenarioId && route.scenarioId !== scenarioId) pickScenario(route.scenarioId);
+      if (route.module === 'explorer' && !route.func && explore === 'function') useLab.getState().set({ func: null });
       useLab.getState().set(route);
       if (route.func) chooseFunction(route.func);
       window.scrollTo(0, document.documentElement.scrollHeight);
+      queueMicrotask(() => { following = false; });
+    };
+    // Written after the whole change has landed, so one click makes one history entry.
+    const write = () => {
+      pending = false;
+      const s = useLab.getState();
+      // Nothing is written while the introduction is still showing.
+      const hash = s.lab ? formatRoute(s) : null;
+      if (hash && hash !== window.location.hash) window.history[following ? 'replaceState' : 'pushState'](null, '', hash);
+    };
+    // Back to an address without a place is back to the introduction.
+    const back = () => {
+      if (!window.location.hash) window.scrollTo(0, 0);
     };
     open();
     window.addEventListener('hashchange', open);
+    window.addEventListener('popstate', back);
     const stop = useLab.subscribe((s) => {
-      // Nothing is written while the introduction is still showing.
-      const hash = s.lab ? formatRoute(s) : null;
-      if (hash && hash !== window.location.hash) window.history.replaceState(null, '', hash);
+      if (pending || !s.lab) return;
+      pending = true;
+      queueMicrotask(write);
     });
     return () => {
       window.removeEventListener('hashchange', open);
+      window.removeEventListener('popstate', back);
       stop();
     };
   }, []);
@@ -185,7 +209,7 @@ export function Experience() {
           aria-label="NeuraLens. Home"
           className={`pointer-events-auto min-h-11 font-serif text-2xl italic tracking-tight ${lab ? 'max-sm:text-lg' : ''}`}
           onClick={() => {
-            window.history.replaceState(null, '', window.location.pathname);
+            window.history.pushState(null, '', window.location.pathname + window.location.search);
             window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
           }}
         >

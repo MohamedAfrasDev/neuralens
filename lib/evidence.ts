@@ -27,7 +27,7 @@ export const REFERENCES: Reference[] = [
   r('wood', 'Reward and habit', 'Wood & Rünger', 2016, 'Psychology of habit', 'Annual Review of Psychology', '10.1146/annurev-psych-122414-033417', 'Habits are cued by context and depend less on current goals.'),
   r('krause', 'Sleep', 'Krause et al.', 2017, 'The sleep-deprived human brain', 'Nature Reviews Neuroscience', '10.1038/nrn.2017.55', 'Reviews effects of sleep loss on attention, memory, reward and emotion.'),
   r('lim', 'Sleep', 'Lim & Dinges', 2010, 'A meta-analysis of the impact of short-term sleep deprivation on cognitive variables', 'Psychological Bulletin', '10.1037/a0018883', 'Sustained attention is among the most affected abilities.'),
-  r('yoo', 'Sleep', 'Yoo et al.', 2007, 'The human emotional brain without sleep: a prefrontal amygdala disconnect', 'Current Biology', '10.1016/j.cub.2007.08.007', 'After sleep loss, amygdala responses rose and prefrontal coupling weakened.'),
+  r('yoo', 'Sleep', 'Yoo et al.', 2007, 'The human emotional brain without sleep: a prefrontal amygdala disconnect', 'Current Biology', '10.1016/j.cub.2007.08.007', 'The title reports a disrupted prefrontal-amygdala connection without sleep. Only the title could be checked.'),
   r('sharma', 'Digital behaviour', 'Sharma, Lee & Johnson', 2022, 'The dark at the end of the tunnel: doomscrolling on social media newsfeeds', 'Technology, Mind, and Behavior', '10.1037/tmb0000059', 'Develops a measure of doomscrolling. It is a self-report study, not brain imaging.'),
   r('ophir', 'Digital behaviour', 'Ophir, Nass & Wagner', 2009, 'Cognitive control in media multitaskers', 'PNAS', '10.1073/pnas.0903620106', 'Found a correlation with distractibility. Later work has had mixed results.'),
 ];

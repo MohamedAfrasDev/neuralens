@@ -1,10 +1,11 @@
 /** Trial generation and scoring for the four experiments. No React, so it can be tested. */
 
 export const COLOURS = [
-  { name: 'Red', hex: '#ff7b72' },
-  { name: 'Blue', hex: '#6ea8ff' },
-  { name: 'Green', hex: '#6fd08c' },
-  { name: 'Yellow', hex: '#f2cc60' },
+  // Dark enough to read on the light panel. Purple stands where yellow would be unreadable.
+  { name: 'Red', hex: '#c42121' },
+  { name: 'Blue', hex: '#1857c4' },
+  { name: 'Green', hex: '#1c7a36' },
+  { name: 'Purple', hex: '#7a2ea8' },
 ] as const;
 
 export interface StroopTrial {

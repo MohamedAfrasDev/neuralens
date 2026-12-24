@@ -93,6 +93,10 @@ interface Store {
   labBrain: LabBrain | null;
   /** Latest result of each experiment, kept until the page is closed. */
   outcomes: Partial<Record<ExperimentId, Outcome>>;
+  /** The person turned the brain, so modules stop framing it by themselves. See lib/camera.ts. */
+  cameraHeld: boolean;
+  /** Which of the Turn button's views is showing. */
+  turn: number;
   /** The live renderer, for the few things that are commands and not state. */
   engine: BrainEngine | null;
   regions: RegionInfo[];
@@ -145,6 +149,8 @@ export const useLab = create<Store>()((set) => ({
   lifeMarks: null,
   labBrain: null,
   outcomes: {},
+  cameraHeld: false,
+  turn: 0,
   engine: null,
   regions: [],
   report: null,
