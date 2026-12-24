@@ -1,0 +1,19 @@
+
+Running 15 tests using 1 worker
+
+[1/15] [3d] › tests\e2e\a11y.spec.ts:10:3 › no automatically detectable WCAG A or AA faults, and no sideways scrolling, on a desktop
+[2/15] [3d] › tests\e2e\a11y.spec.ts:10:3 › no automatically detectable WCAG A or AA faults, and no sideways scrolling, on a phone
+[3/15] [3d] › tests\e2e\journeys.spec.ts:17:1 › reaction time works from the keyboard, rejects an early press, saves and can be deleted
+[4/15] [3d] › tests\e2e\journeys.spec.ts:58:3 › the attention activity can be finished from the keyboard
+[5/15] [3d] › tests\e2e\journeys.spec.ts:58:3 › the switching activity can be finished from the keyboard
+[6/15] [3d] › tests\e2e\journeys.spec.ts:58:3 › the focus activity can be finished from the keyboard
+[7/15] [3d] › tests\e2e\journeys.spec.ts:71:1 › spatial recall follows the lit squares and ends on a miss
+[8/15] [3d] › tests\e2e\journeys.spec.ts:95:1 › records are kept, exported, not saved when turned off, and deleted on request
+[9/15] [3d] › tests\e2e\journeys.spec.ts:121:1 › a chosen activity becomes a plan that can be marked, survives a reload and can be deleted
+[10/15] [3d] › tests\e2e\journeys.spec.ts:142:1 › a meal can be built and followed into a road that keeps its place when Science mode changes
+[11/15] [3d] › tests\e2e\journeys.spec.ts:159:1 › two routines state the computed difference and switch between original and edited
+[12/15] [3d] › tests\e2e\visual.spec.ts:12:1 › the 3D model starts, and losing the graphics context falls back and recovers
+[13/15] [3d] › tests\e2e\visual.spec.ts:28:1 › words only when asked for
+[14/15] [no-webgl] › tests\e2e\visual.spec.ts:35:1 › without WebGL the illustrated brain stands in, without errors @nogl
+[15/15] [no-webgl] › tests\e2e\visual.spec.ts:53:1 › without WebGL a cross-section, a region click and a comparison still work @nogl
+  15 passed (4.0m)

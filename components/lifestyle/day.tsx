@@ -15,6 +15,7 @@ import { useLab } from '@/lib/store';
 import { Icon } from '../icons';
 import { ReadAloud } from '../read-aloud';
 import { ClaimNote } from '../scenario-parts';
+import { ActivityScene } from './activity-scene';
 import { LifeIcon, Plate } from './life-icon';
 import { field, goTo, openHash, Row, summary, TurnButton, useBrain, more } from './parts';
 
@@ -31,10 +32,23 @@ function momentsOf(list: readonly RoutineActivity[]): number[] {
   return [...at].sort((x, y) => x - y);
 }
 
+/** Activities in order, with the unallocated stretches written out between them. */
+function dayRows(list: readonly RoutineActivity[]) {
+  const rows: { start: number; end: number; name: string; free?: boolean }[] = [];
+  let reach = 0;
+  for (const a of sorted(list)) {
+    if (a.start > reach) rows.push({ start: reach, end: a.start, name: 'Unallocated', free: true });
+    rows.push({ start: a.start, end: a.start + a.duration, name: KINDS[a.kind].name });
+    reach = Math.max(reach, a.start + a.duration);
+  }
+  if (reach < DAY) rows.push({ start: reach, end: DAY, name: 'Unallocated', free: true });
+  return rows;
+}
+
 export function DayExplorer() {
   const { dayId, custom, set } = useLife();
   const science = useLab((s) => s.science);
-  const error = useLab((s) => s.error);
+  const textOnly = useLab((s) => s.visual === 'text');
   const list = dayList(dayId, custom);
   const [clock, setClock] = useState(420);
   const [playing, setPlaying] = useState(false);
@@ -153,7 +167,9 @@ export function DayExplorer() {
                   <h1 className="font-serif text-[1.55rem] font-light leading-tight">{moment.beat.title}</h1>
                 </div>
               </div>
+              <ActivityScene kind={lead.kind} />
               <p className="text-[15.5px] leading-relaxed">{moment.beat.simple}</p>
+              <button className="chip w-full !text-left" onClick={() => openHash(KINDS[lead.kind].learn.hash)}>{KINDS[lead.kind].learn.label} ›</button>
               <ul className="text-[13px]">
                 {[...visual!.primary.map((s) => [s, true] as const), ...visual!.supporting.map((s) => [s, false] as const)].map(([s, main]) => (
                   <li key={s} className="flex items-start gap-2 border-t border-anatomy/10 py-1.5">
@@ -166,7 +182,6 @@ export function DayExplorer() {
                 <summary className={summary}>Why does this happen?</summary>
                 <div className="space-y-2 pb-1">
                   <ClaimNote key={moment.beat.claim} id={moment.beat.claim} />
-                  <button className="chip w-full !text-left" onClick={() => openHash(KINDS[lead.kind].learn.hash)}>{KINDS[lead.kind].learn.label} ›</button>
                 </div>
               </details>
             </>
@@ -179,7 +194,7 @@ export function DayExplorer() {
           )}
         </div>
         {!playing && lead && moment && <div className="mt-2"><ReadAloud key={momentKey} text={`${KINDS[lead.kind].name}. ${moment.beat.title}. ${moment.beat.simple}`} /></div>}
-        {error && lead && <p className="mt-2 text-[13px] text-mute">The list above names what the brain picture would mark.</p>}
+        {textOnly && lead && <p className="mt-2 text-[13px] text-mute">The list above names what the brain picture would mark.</p>}
         <p className="mt-2 border-t border-select/50 pt-2 text-[12.5px] leading-relaxed">An explanation of activities, not a recording of a brain. The order and speed are for telling the story.</p>
       </section>
 
@@ -229,6 +244,19 @@ export function DayExplorer() {
           </div>
         )}
         <p role="status" className="mt-2 text-[13px]">{message}</p>
+        <details className={`${more} mb-2`}>
+          <summary className={summary}>See the day as a list</summary>
+          <ol className="pb-1 text-[13px] tabular-nums">
+            {dayRows(list).map((r) => (
+              <li key={`${r.start}-${r.name}`} className="border-t border-anatomy/10">
+                <button className="flex min-h-11 w-full items-center justify-between gap-2 text-left" onClick={() => seek(r.start)}>
+                  <span>{clockText(r.start)} to {clockText(r.end)}</span>
+                  <span className={r.free ? 'text-mute' : 'font-medium'}>{r.name}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </details>
         <button className="chip w-full" onClick={() => goTo('compare')}>Compare two days ›</button>
       </section>
 
@@ -264,7 +292,7 @@ export function Timeline({ list, row, picked, onPick, head, start, children, lab
   const Block = onPick ? 'button' : 'span';
   return (
     <div className="mt-2">
-      <div className="relative h-16 border border-anatomy/25 bg-[repeating-linear-gradient(45deg,#e8e5df_0_4px,#fbfaf7_4px_8px)]" role="group" aria-label={label}>
+      <div className="relative h-16 border border-anatomy/25 bg-[repeating-linear-gradient(45deg,#f1e6da_0_4px,#fffdf9_4px_8px)]" role="group" aria-label={label}>
         <div aria-hidden className="absolute inset-x-0 top-0 h-1.5" style={{ background: 'linear-gradient(90deg,#4a5473 0 21%,#d9a441 27%,#efe3bd 40% 62%,#c9824a 76%,#4a5473 83%)' }} />
         {sorted(list).map((a) => {
           const k = KINDS[a.kind];

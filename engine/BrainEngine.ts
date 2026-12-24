@@ -94,12 +94,12 @@ const VIEW_DIRECTIONS: Record<ViewDirection, [number, number, number]> = {
   inferior: [0, -1, -0.001],
 };
 
-const IVORY = new THREE.Color(0xe2d8c5);
-const IVORY_DEEP = new THREE.Color(0xcdb795);
-const SELECTED = new THREE.Color(0x9a4a30);
-const HOVER = new THREE.Color(0x3d7d8a);
+const IVORY = new THREE.Color(0xe8d0bc);
+const IVORY_DEEP = new THREE.Color(0xcf9f8a);
+const SELECTED = new THREE.Color(0xb53b1b);
+const HOVER = new THREE.Color(0x1295a3);
 /** Faded context. Ivory at low opacity would vanish into the light page. */
-const GHOST = new THREE.Color(0x34425c);
+const GHOST = new THREE.Color(0x4a4f95);
 
 /** Camera orbit in degrees around the model. Azimuth 0 looks from behind, -90 from the left. */
 export interface Pose {
@@ -122,13 +122,13 @@ export interface CompareSpec {
 
 const SIDES: Side[] = ['a', 'b'];
 /** Amber and teal tell the two routines apart. Neither means healthy or damaged. */
-const SIDE_COLOR: Record<Side, THREE.Color> = { a: new THREE.Color(0x9a4a30), b: new THREE.Color(0x2b6d7a) };
+const SIDE_COLOR: Record<Side, THREE.Color> = { a: new THREE.Color(0xb53b1b), b: new THREE.Color(0x0f7f8c) };
 /** A third colour, so a picked region is not mistaken for either routine. */
-const PICKED = new THREE.Color(0x6a4c93);
+const PICKED = new THREE.Color(0x7444c4);
 /** The comparison slots are small, so each brain is drawn a little closer. */
 const COMPARE_RANGE = 0.84;
 /** Muted amber for regions that play a supporting part. */
-const SUPPORT = new THREE.Color(0xc59c86);
+const SUPPORT = new THREE.Color(0xe39a3c);
 
 interface SidePose {
   direction: THREE.Vector3;
@@ -196,7 +196,7 @@ export function cavity(geometry: THREE.BufferGeometry): Float32Array {
     for (let i = 0; i < count; i++) next[i] /= weight[i];
     [value, next] = [next, value];
   }
-  for (let i = 0; i < count; i++) value[i] = Math.min(1, Math.max(0, value[i] * 52));
+  for (let i = 0; i < count; i++) value[i] = Math.min(1, Math.max(0, value[i] * 80));
   return value;
 }
 
@@ -210,10 +210,10 @@ const insideShade = { value: 1 };
 function createSurfaceMaterial(info: RegionInfo): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     color: info.group === 'cortex' ? IVORY : IVORY_DEEP,
-    roughness: 0.68,
+    roughness: 0.74,
     metalness: 0,
     side: THREE.DoubleSide,
-    envMapIntensity: 0.16,
+    envMapIntensity: 0.12,
   });
   // Surfaces are open shells. Shade their insides darker so a clip never reads as a solid section.
   material.onBeforeCompile = (shader) => {
@@ -224,7 +224,7 @@ function createSurfaceMaterial(info: RegionInfo): THREE.MeshStandardMaterial {
     );
     shader.fragmentShader = `uniform float uInside;\nvarying float vCavity;\n${shader.fragmentShader}`.replace(
       '#include <color_fragment>',
-      '#include <color_fragment>\n  diffuseColor.rgb *= mix(vec3(1.0), vec3(0.50, 0.40, 0.33), vCavity);\n  if (!gl_FrontFacing) diffuseColor.rgb *= mix(vec3(1.0), vec3(0.50, 0.40, 0.40), uInside);',
+      '#include <color_fragment>\n  diffuseColor.rgb *= mix(vec3(1.0), vec3(0.36, 0.27, 0.21), vCavity);\n  if (!gl_FrontFacing) diffuseColor.rgb *= mix(vec3(1.0), vec3(0.50, 0.40, 0.40), uInside);',
     );
     // Ghosted surfaces get denser toward their silhouette so folds stay readable.
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -304,7 +304,7 @@ export class BrainEngine {
     this.basePixelRatio = Math.min(window.devicePixelRatio, coarse ? 1.5 : 2);
     this.renderer.setPixelRatio(this.basePixelRatio);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
-    this.renderer.toneMappingExposure = 0.86;
+    this.renderer.toneMappingExposure = 0.72;
     this.renderer.localClippingEnabled = true;
     const canvas = this.renderer.domElement;
     canvas.style.touchAction = 'none';
@@ -319,20 +319,20 @@ export class BrainEngine {
 
     // Lights ride with the camera so every viewing angle is evenly lit.
     // One soft key from the upper left, a weak fill, and a warm edge from behind.
-    const key = new THREE.DirectionalLight(0xfff3e4, 1.85);
-    key.position.set(-1.8, 1.4, 0.25);
-    const fill = new THREE.DirectionalLight(0xe8edf5, 0.2);
+    const key = new THREE.DirectionalLight(0xfff0dd, 2.35);
+    key.position.set(-1.8, 1.5, -0.25);
+    const fill = new THREE.DirectionalLight(0xc9d4ff, 0.45);
     fill.position.set(1.5, -0.3, 0.6);
-    const rim = new THREE.DirectionalLight(0xffe6c8, 0.7);
+    const rim = new THREE.DirectionalLight(0x8fe3ea, 0.75);
     rim.position.set(0.3, 1, -2);
     // A light aims at its target; keeping the target on the camera makes the rim follow the view.
     rim.target.position.set(0, 0, -1);
     this.camera.add(key, fill, rim, rim.target);
-    this.scene.add(this.camera, this.model, new THREE.HemisphereLight(0xfff8ee, 0x2e2620, 0.16));
+    this.scene.add(this.camera, this.model, new THREE.HemisphereLight(0xfff4ea, 0x2b2450, 0.14));
 
     this.planeOutline = new THREE.LineLoop(
       new THREE.BufferGeometry(),
-      new THREE.LineBasicMaterial({ color: 0x1d4b57, transparent: true, opacity: 0.35 }),
+      new THREE.LineBasicMaterial({ color: 0x0a626e, transparent: true, opacity: 0.35 }),
     );
     this.planeOutline.visible = false;
     this.planeOutline.renderOrder = 3;
@@ -1163,7 +1163,8 @@ export class BrainEngine {
     if (selected) color.copy(SELECTED);
     else if (supporting) color.copy(SUPPORT);
     else if (this.state.surfaceStyle === 'atlas') color.setHex(baseColor(info.id, this.atlasIds));
-    else if (mesh.material.opacity < 1) color.copy(GHOST);
+    // The dark ghost colour is only for a faint surface. A nearly solid one keeps its own colour, or it turns navy.
+    else if (mesh.material.opacity < 1) color.copy(info.group === 'cortex' ? IVORY : IVORY_DEEP).lerp(GHOST, 1 - THREE.MathUtils.smoothstep(mesh.material.opacity, 0.25, 0.9));
     else color.copy(info.group === 'cortex' ? IVORY : IVORY_DEEP);
     mesh.material.emissive.copy(SELECTED);
     mesh.material.emissiveIntensity = selected ? 0.12 : 0;

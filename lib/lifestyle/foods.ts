@@ -83,20 +83,12 @@ export function mealSummary(ids: readonly string[]) {
   return { foods, groups: has(foods.map((x) => x.group)), nutrients: has(foods.flatMap((x) => x.nutrients)) };
 }
 
-export const JOURNEY = ['Eating', 'Digestion', 'Absorption', 'In the blood', 'At the brain’s border', 'In the cells'] as const;
-/** Each step says what kind of picture it is. */
-export const JOURNEY_KIND = ['Conceptual diagram', 'Conceptual diagram', 'Conceptual diagram', 'Conceptual diagram', 'Molecular illustration', 'Molecular illustration'] as const;
-
 export interface Nutrient {
   name: string;
   what: string;
   /** What it does in the body and, where a source supports it, the brain. */
   role: string;
   science: string;
-  /** One line for each step of JOURNEY. */
-  steps: [string, string, string, string, string, string];
-  /** What becomes of it at the border: a door, a carrier, or it stays outside. */
-  border: 'door' | 'carrier' | 'outside';
   piece: string;
   claims: string[];
   limit: string;
@@ -104,45 +96,38 @@ export interface Nutrient {
 
 export const NUTRIENTS: Record<NutrientId, Nutrient> = {
   carbohydrate: {
-    name: 'Carbohydrate', piece: 'Glucose', border: 'door', what: 'Starches and sugars in rice, bread, fruit and pulses.',
+    name: 'Carbohydrate', piece: 'Glucose', what: 'Starches and sugars in rice, bread, fruit and pulses.',
     role: 'Becomes glucose, the brain’s main fuel.', science: 'Glucose is the principal energy substrate of the brain and its supply is tightly regulated.',
-    steps: ['Rice, roti or fruit brings starch and sugars.', 'Starch is cut into simple sugars, mostly glucose.', 'Glucose passes through the wall of the small intestine.', 'It travels in the blood. The body keeps its level steady.', 'Special doors let glucose through the border.', 'Brain cells turn it into energy they can use.'],
     claims: ['food-digest', 'food-carb', 'food-glucose', 'food-barrier'], limit: 'More sugar does not mean more brain power. The supply is kept steady.',
   },
   protein: {
-    name: 'Protein', piece: 'Amino acids', border: 'door', what: 'In pulses, fish, eggs, meat, milk, nuts and some grains.',
+    name: 'Protein', piece: 'Amino acids', what: 'In pulses, fish, eggs, meat, milk, nuts and some grains.',
     role: 'Gives amino acids. The brain uses some to make signalling chemicals.', science: 'Tryptophan and tyrosine are precursors of serotonin and the catecholamines.',
-    steps: ['Dhal, fish or eggs bring protein.', 'Protein is cut into amino acids.', 'Amino acids pass through the wall of the small intestine.', 'They travel in the blood, and the whole body uses them to build.', 'Several amino acids share one door and compete to get in.', 'Some become parts of proteins. A few are used to make signalling chemicals.'],
     claims: ['food-digest', 'food-protein', 'food-amino', 'food-barrier'], limit: 'Because they compete for one door, a single food does not simply raise serotonin.',
   },
   fat: {
-    name: 'Fats', piece: 'Fatty acids', border: 'outside', what: 'In oils, nuts, coconut, milk, meat and fish.',
+    name: 'Fats', piece: 'Fatty acids', what: 'In oils, nuts, coconut, milk, meat and fish.',
     role: 'Stores energy and helps the body take in vitamins A, D and E.', science: 'Dietary fat provides fatty acids and aids uptake of fat-soluble vitamins. Glucose, not fat, is the brain’s main fuel.',
-    steps: ['Nuts, coconut or oil bring fat.', 'Fat is split into fatty acids and glycerol.', 'They are taken in through the small intestine.', 'Fats travel in the blood in small packages, because they do not mix with water.', 'Most fat is used elsewhere in the body. The brain mainly runs on glucose.', 'Around the body, fat is stored or used for energy.'],
     claims: ['food-digest', 'food-fat', 'food-glucose'], limit: 'This road mostly ends outside the brain. Omega-3 has its own road.',
   },
   omega3: {
-    name: 'Essential fatty acids', piece: 'DHA, an omega-3', border: 'carrier', what: 'Fats the body cannot make. Oily fish is the best source of omega-3.',
+    name: 'Essential fatty acids', piece: 'DHA, an omega-3', what: 'Fats the body cannot make. Oily fish is the best source of omega-3.',
     role: 'DHA is part of the outer skin of brain cells.', science: 'DHA is enriched in brain phospholipids. In mice it is transported by Mfsd2a as lysophosphatidylcholine.',
-    steps: ['Mackerel or sardines bring omega-3 fats.', 'Fat is split into fatty acids and glycerol.', 'They are taken in through the small intestine.', 'DHA travels in the blood joined to another fat.', 'A carrier in the border brings it across. This was shown in mice.', 'It becomes part of the cell’s outer skin, the membrane.'],
     claims: ['food-digest', 'food-omega-source', 'food-dha', 'food-omega-trials'], limit: 'Being needed is not the same as more being better. Supplements did not improve thinking in healthy older people.',
   },
   vitamins: {
-    name: 'Vitamins', piece: 'B vitamins', border: 'door', what: 'Many different helpers, found across many foods.',
+    name: 'Vitamins', piece: 'B vitamins', what: 'Many different helpers, found across many foods.',
     role: 'B vitamins help release energy from food and help nerves work.', science: 'B vitamins act as co-enzymes in energy metabolism and in the synthesis of neurochemicals.',
-    steps: ['Whole grains, greens, eggs and fish bring different B vitamins.', 'Digestion frees them from the food.', 'They are taken in through the intestine.', 'They travel in the blood to cells everywhere.', 'Some are carried across the border. Each vitamin has its own way.', 'They act as helpers when cells make energy and signalling chemicals.'],
     claims: ['food-bvit', 'food-b-source', 'food-a-source', 'food-c-source'], limit: 'Vitamins are not one thing. This road shows B vitamins only. Extra vitamins are not shown to sharpen a well-fed brain.',
   },
   minerals: {
-    name: 'Minerals', piece: 'Iron', border: 'carrier', what: 'Such as iron, iodine, magnesium and potassium.',
+    name: 'Minerals', piece: 'Iron', what: 'Such as iron, iodine, magnesium and potassium.',
     role: 'Iron helps the blood carry oxygen, which every cell needs.', science: 'Iron supports red blood cells. In early life, iron shortage affects myelination and hippocampal energy metabolism.',
-    steps: ['Beans, chickpeas or red meat bring iron.', 'Stomach juices help free the iron.', 'Some of it is taken in through the small intestine.', 'Much of it goes into red blood cells, which carry oxygen.', 'Oxygen crosses easily. Iron itself needs a controlled way in.', 'Cells use oxygen to turn fuel into energy.'],
     claims: ['food-iron', 'food-iodine', 'food-mineral', 'food-early'], limit: 'Too much iron can be harmful. If you think you are low, see a health professional and do not guess.',
   },
   fibre: {
-    name: 'Fibre', piece: 'Fibre', border: 'outside', what: 'The part of plants that the body does not break down.',
+    name: 'Fibre', piece: 'Fibre', what: 'The part of plants that the body does not break down.',
     role: 'Helps the gut work and feeds the microbes that live there.', science: 'Effects depend on solubility, viscosity and fermentability of the fibre.',
-    steps: ['Whole grains, pulses, fruit and vegetables bring fibre.', 'Your body does not break it down like other carbohydrates.', 'It stays in the gut and is not absorbed as glucose.', 'It does not travel in the blood as fibre.', 'It never arrives at the brain’s border.', 'In the large intestine, microbes use some of it.'],
     claims: ['food-carb', 'food-fibre', 'food-fibre-source'], limit: 'This road ends in the gut. Links between the gut and thinking in people are still being studied.',
   },
 };

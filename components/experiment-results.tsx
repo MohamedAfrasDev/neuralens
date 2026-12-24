@@ -78,12 +78,12 @@ function TrialPlot({ trials }: { trials: NonNullable<Outcome['trials']> }) {
   const timed = trials.filter((t) => t.ms !== null && !t.excluded);
   if (!timed.length) return null;
   const top = Math.max(...timed.map((t) => t.ms!));
-  const colour = (condition: string) => (condition === 'Switch' || condition === 'Conflicting' || condition === 'After interruption' ? '#8c3f1f' : '#1d4b57');
+  const colour = (condition: string) => (condition === 'Switch' || condition === 'Conflicting' || condition === 'After interruption' ? '#b3381a' : '#0a626e');
   return (
     <div>
       <h4 className={heading}>Trial by trial</h4>
       <svg viewBox="0 0 320 90" className="w-full" role="img" aria-label={`${timed.length} response times, the slowest ${top} milliseconds. The table below lists them.`}>
-        <line x1="0" x2="320" y1="84" y2="84" stroke="#17191d" strokeOpacity="0.2" />
+        <line x1="0" x2="320" y1="84" y2="84" stroke="#181a33" strokeOpacity="0.2" />
         {trials.map((t, i) => {
           if (t.ms === null || t.excluded) return null;
           const x = 5 + (i / Math.max(1, trials.length - 1)) * 310;
@@ -98,7 +98,7 @@ function TrialPlot({ trials }: { trials: NonNullable<Outcome['trials']> }) {
             </path>
           );
         })}
-        <text x="0" y="8" fontSize="8" fill="#4c4b46">{`${top} ms`}</text>
+        <text x="0" y="8" fontSize="8" fill="#4b4860">{`${top} ms`}</text>
       </svg>
       <p className="text-[11px] text-mute">Dots are correct answers (amber: switch or harder condition; teal: others). Red crosses are errors.</p>
     </div>

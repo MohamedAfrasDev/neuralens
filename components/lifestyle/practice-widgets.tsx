@@ -322,13 +322,13 @@ export function ThirstLoop() {
     <div className={`${box} space-y-2`}>
       <p className="text-[12.5px] text-mute">Conceptual diagram. It does not show how much water you have.</p>
       <svg viewBox="0 0 320 150" className="w-full" role="img" aria-label={`A loop of six steps. Now at step ${step + 1}: ${LOOP[step][0]}`}>
-        <ellipse cx="160" cy="75" rx="120" ry="54" fill="none" stroke="#17191d" strokeOpacity="0.35" strokeWidth="1.2" />
+        <ellipse cx="160" cy="75" rx="120" ry="54" fill="none" stroke="#181a33" strokeOpacity="0.35" strokeWidth="1.2" />
         {LOOP.map((_, i) => {
           const a = (i / LOOP.length) * Math.PI * 2 - Math.PI / 2;
           const x = 160 + 120 * Math.cos(a), y = 75 + 54 * Math.sin(a);
-          return <g key={i}><circle cx={x} cy={y} r={i === step ? 17 : 13} fill={i === step ? '#1d4b57' : '#f4f2ed'} stroke="#1d4b57" /><text x={x} y={y + 5} textAnchor="middle" fontSize="13" fill={i === step ? '#f4f2ed' : '#17191d'}>{i + 1}</text></g>;
+          return <g key={i}><circle cx={x} cy={y} r={i === step ? 17 : 13} fill={i === step ? '#0a626e' : '#fbf6ee'} stroke="#0a626e" /><text x={x} y={y + 5} textAnchor="middle" fontSize="13" fill={i === step ? '#fbf6ee' : '#181a33'}>{i + 1}</text></g>;
         })}
-        <text x="160" y="80" textAnchor="middle" fontSize="14" fill="#17191d" fontFamily="var(--font-serif)">Water balance</text>
+        <text x="160" y="80" textAnchor="middle" fontSize="14" fill="#181a33" fontFamily="var(--font-serif)">Water balance</text>
       </svg>
       <div aria-live="polite">
         <h2 className="font-serif text-xl font-light">{step + 1}. {LOOP[step][0]}</h2>

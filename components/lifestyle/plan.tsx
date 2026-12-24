@@ -81,7 +81,7 @@ function Builder({ objective, onObjective }: { objective: ObjectiveId | null; on
             const on = chosen.includes(id);
             return (
               <label key={id} className="mt-1 flex gap-3 border-t border-anatomy/15 py-2.5 text-[14px]">
-                <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[#1d4b57]" checked={on} disabled={!on && chosen.length >= MAX_ITEMS} onChange={() => setChosen(on ? chosen.filter((c) => c !== id) : [...chosen, id])} />
+                <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[#0a626e]" checked={on} disabled={!on && chosen.length >= MAX_ITEMS} onChange={() => setChosen(on ? chosen.filter((c) => c !== id) : [...chosen, id])} />
                 <span><span className="font-medium">{s.title}</span><span className="block">{s.instruction}</span><span className="block text-[13px] text-mute">Why: {s.why}</span></span>
               </label>
             );

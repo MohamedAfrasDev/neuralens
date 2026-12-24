@@ -86,6 +86,12 @@ export const VOLUMES: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(VALIDATED).flatMap(([id, r]) => (r.status === 'passed' && r.file ? [[id, r.file]] : [])),
 );
 
+/**
+ * Regions that cannot be seen on the intact outer surface from the side: everything deep, and the parts of
+ * the cortex folded inward (insula) or facing the other hemisphere (cingulate). The cerebellum is outside.
+ */
+export const isHidden = (id: string): boolean => (id.startsWith('sub_') ? !id.includes('cerebellum') : /insula|cingulate/.test(id));
+
 /** Only regions that passed validation can be isolated; the rest keep contextual Focus. */
 export const canIsolate = (id: string): boolean => VALIDATED[id]?.status === 'passed';
 
@@ -106,7 +112,9 @@ export function solidRegions(state: ViewState): string[] {
   if (state.clip.axis) return [];
   let ids: readonly string[] = [];
   if (state.isolatedIds) ids = state.focus ? state.isolatedIds : [];
-  else if (state.cortexOpacity < 1) ids = [...state.highlightIds, ...state.supportIds, ...(state.selectedId ? [state.selectedId] : [])];
+  // Seen through a ghosted brain, a cortical patch reads as the surface it is. Its closed volume adds the
+  // inner face of the grey matter, which looks like a hollow, crumpled ribbon, so it is left for Focus and Isolate.
+  else if (state.cortexOpacity < 1) ids = [...state.highlightIds, ...state.supportIds, ...(state.selectedId ? [state.selectedId] : [])].filter((id) => !id.startsWith('dk_') || isHidden(id));
   return [...new Set(ids)].filter((id) => id in VOLUMES);
 }
 
@@ -125,7 +133,12 @@ export function resolveAppearance(region: RegionInfo, state: ViewState): Appeara
   }
   // Selection makes a ghosted region solid, but never reveals one hidden with opacity 0.
   const visible = state.cortexOpacity > 0;
-  const opacity = highlighted || state.selectedId === region.id ? 1 : supporting ? Math.max(0.55, state.cortexOpacity) : state.cortexOpacity;
+  const marked = highlighted || supporting || state.selectedId === region.id;
+  // Each area is an open sheet. Drawn solid inside a see-through shell it looks ragged and hollow, so an outer one
+  // becomes tinted glass and the brain keeps its whole shape. Areas that are inside stay solid.
+  const glass = state.cortexOpacity > 0 && state.cortexOpacity < 1 && !isHidden(region.id);
+  const tint = highlighted || state.selectedId === region.id ? 0.55 : 0.4;
+  const opacity = !marked ? state.cortexOpacity : glass ? Math.max(tint, state.cortexOpacity) : highlighted || state.selectedId === region.id ? 1 : Math.max(0.55, state.cortexOpacity);
   return { visible, opacity };
 }
 

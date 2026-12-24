@@ -9,7 +9,7 @@ import { Icon } from '../icons';
 import { ClaimNote } from '../scenario-parts';
 import { field, Row } from './parts';
 
-const COLOUR: Record<Stage, string> = { wake: '#b7ac98', rem: '#8c3f1f', n1: '#a9b8bd', n2: '#5f8490', n3: '#1d4b57' };
+const COLOUR: Record<Stage, string> = { wake: '#b7ac98', rem: '#b3381a', n1: '#a9b8bd', n2: '#5f8490', n3: '#0a626e' };
 const ORDER = Object.keys(STAGES) as Stage[];
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -39,15 +39,15 @@ export function SleepStages() {
       <figure className="border border-anatomy/20 p-2">
         <figcaption className="text-[12.5px] text-mute">A representative educational example. Not anyone’s recorded night.</figcaption>
         <svg viewBox="0 0 320 126" className="mt-1 w-full" role="img" aria-label="Example night. Deep sleep is longer early on, and dream-rich sleep is longer towards morning.">
-          {ORDER.map((s) => <text key={s} x="58" y={y(s) + 7} textAnchor="end" fontSize="9.5" fill="#17191d">{science ? STAGES[s].name.replace('NREM stage', 'NREM') : STAGES[s].plain.replace(' sleep', '')}</text>)}
-          {ORDER.map((s) => <line key={s} x1="62" x2="316" y1={y(s) + 5} y2={y(s) + 5} stroke="#17191d" strokeOpacity="0.1" />)}
+          {ORDER.map((s) => <text key={s} x="58" y={y(s) + 7} textAnchor="end" fontSize="9.5" fill="#181a33">{science ? STAGES[s].name.replace('NREM stage', 'NREM') : STAGES[s].plain.replace(' sleep', '')}</text>)}
+          {ORDER.map((s) => <line key={s} x1="62" x2="316" y1={y(s) + 5} y2={y(s) + 5} stroke="#181a33" strokeOpacity="0.1" />)}
           {NIGHT.map((s, i) => (
             <g key={s.start}>
-              {i > 0 && <line x1={x(s.start)} x2={x(s.start)} y1={y(NIGHT[i - 1].stage) + 5} y2={y(s.stage) + 5} stroke="#17191d" strokeOpacity="0.35" strokeWidth="0.8" />}
+              {i > 0 && <line x1={x(s.start)} x2={x(s.start)} y1={y(NIGHT[i - 1].stage) + 5} y2={y(s.stage) + 5} stroke="#181a33" strokeOpacity="0.35" strokeWidth="0.8" />}
               <rect x={x(s.start)} y={y(s.stage)} width={x(s.end) - x(s.start)} height="10" fill={COLOUR[s.stage]} />
             </g>
           ))}
-          <line x1={x(at)} x2={x(at)} y1="6" y2="118" stroke="#17191d" strokeWidth="1.5" />
+          <line x1={x(at)} x2={x(at)} y1="6" y2="118" stroke="#181a33" strokeWidth="1.5" />
         </svg>
       </figure>
       <input type="range" className="h-11 w-full" aria-label="Time through the example night" aria-valuetext={`${duration(at)} after going to bed, ${info.plain}`} min={0} max={NIGHT_LENGTH - 1} value={at} onChange={(e) => { setPlaying(false); setAt(Number(e.target.value)); }} />
@@ -65,7 +65,7 @@ export function SleepStages() {
         {science && <p className="mt-1 text-[13px] text-mute">{info.name}. {info.science}</p>}
         <figure className="mt-2">
           <svg viewBox="0 0 300 50" className="w-full border-y border-anatomy/15" role="img" aria-label={`Schematic brain-wave drawing for ${info.plain.toLowerCase()}`}>
-            <path d={schematicWave(stage)} fill="none" stroke="#1d4b57" strokeWidth="1.3" />
+            <path d={schematicWave(stage)} fill="none" stroke="#0a626e" strokeWidth="1.3" />
           </svg>
           <figcaption className="text-[12.5px]">Schematic example — not a recording.</figcaption>
         </figure>
@@ -88,9 +88,9 @@ export function DailyClock() {
       <figure>
         <svg viewBox="0 -4 200 212" className="mx-auto w-full max-w-64" role="img" aria-label={`A 24-hour circle with midnight at the top and noon at the bottom. The hand is at ${clockText(at)}, ${part.name.toLowerCase()}.`}>
           {CLOCK_PARTS.map((p, i) => <path key={p.name} d={arc(p.from + 6, p.to - 6, 80)} stroke={FILL[i]} strokeWidth={p === part ? 20 : 11} fill="none" />)}
-          {[0, 360, 720, 1080].map((m) => { const [x, y] = point(m, 97); return <text key={m} x={x} y={y + 3} textAnchor="middle" fontSize="9" fill="#17191d">{m / 60}</text>; })}
-          <line x1="100" y1="100" x2={hx} y2={hy} stroke="#17191d" strokeWidth="2" /><circle cx="100" cy="100" r="3" />
-          <text x="100" y="130" textAnchor="middle" fontSize="15" fill="#17191d" fontFamily="var(--font-serif)">{clockText(at)}</text>
+          {[0, 360, 720, 1080].map((m) => { const [x, y] = point(m, 97); return <text key={m} x={x} y={y + 3} textAnchor="middle" fontSize="9" fill="#181a33">{m / 60}</text>; })}
+          <line x1="100" y1="100" x2={hx} y2={hy} stroke="#181a33" strokeWidth="2" /><circle cx="100" cy="100" r="3" />
+          <text x="100" y="130" textAnchor="middle" fontSize="15" fill="#181a33" fontFamily="var(--font-serif)">{clockText(at)}</text>
         </svg>
         <figcaption className="text-center text-[12.5px] text-mute">A conceptual day with a simple light pattern. No hormone is measured or estimated.</figcaption>
       </figure>
@@ -122,10 +122,10 @@ export function SleepMemory() {
       <figure className="border border-anatomy/20 p-2">
         <figcaption className="text-[12.5px] text-mute">Conceptual diagram of a leading theory. Not a file being moved.</figcaption>
         <svg viewBox="0 0 320 160" className="w-full" role="img" aria-label={`${s.title}. ${s.text}`}>
-          {spots.map(([x, y], i) => <line key={i} x1={x} y1={y} x2="160" y2="80" stroke="#8c3f1f" strokeWidth={s.centre && s.on.includes(i) ? 2 : 0.6} strokeOpacity={s.centre && s.on.includes(i) ? 1 : 0.3} />)}
-          <path d="M60 34 H260 V126 H60 Z" fill="none" stroke="#1d4b57" strokeWidth={step === 2 ? 2.2 : 0.6} strokeOpacity={step === 2 ? 1 : 0.3} />
-          {spots.map(([x, y, name], i) => <g key={name}><circle cx={x} cy={y} r="24" fill={s.on.includes(i) ? '#dfe7e8' : '#f4f2ed'} stroke="#1d4b57" /><text x={x} y={y + 4} textAnchor="middle" fontSize="11" fill="#17191d">{name}</text></g>)}
-          <rect x="112" y="64" width="96" height="32" fill={s.centre ? '#f0dfd5' : '#f4f2ed'} stroke="#8c3f1f" /><text x="160" y="84" textAnchor="middle" fontSize="12" fill="#17191d">Hippocampus</text>
+          {spots.map(([x, y], i) => <line key={i} x1={x} y1={y} x2="160" y2="80" stroke="#b3381a" strokeWidth={s.centre && s.on.includes(i) ? 2 : 0.6} strokeOpacity={s.centre && s.on.includes(i) ? 1 : 0.3} />)}
+          <path d="M60 34 H260 V126 H60 Z" fill="none" stroke="#0a626e" strokeWidth={step === 2 ? 2.2 : 0.6} strokeOpacity={step === 2 ? 1 : 0.3} />
+          {spots.map(([x, y, name], i) => <g key={name}><circle cx={x} cy={y} r="24" fill={s.on.includes(i) ? '#dfe7e8' : '#fbf6ee'} stroke="#0a626e" /><text x={x} y={y + 4} textAnchor="middle" fontSize="11" fill="#181a33">{name}</text></g>)}
+          <rect x="112" y="64" width="96" height="32" fill={s.centre ? '#f0dfd5' : '#fbf6ee'} stroke="#b3381a" /><text x="160" y="84" textAnchor="middle" fontSize="12" fill="#181a33">Hippocampus</text>
         </svg>
       </figure>
       <div aria-live="polite">

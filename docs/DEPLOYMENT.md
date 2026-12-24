@@ -3,7 +3,7 @@
 | Environment | State on 2026-12-23 | URL |
 |---|---|---|
 | preview | Deployed, backend ready, 1 migration applied | https://preview-yvw3--neuralens-ys3ra4.amplify.app |
-| production | Deployed with the owner's approval, backend ready, 1 migration applied | https://neuralens-ys3ra4.amplify.app |
+| production | Deployed 2026-12-24 (7t7kci7pid) with the owner's approval, backend ready, no new migrations | https://neuralens-ys3ra4.amplify.app |
 
 App `neuralens`, Region `ap-south-1`. Backends are not offered in `ap-southeast-1`.
 

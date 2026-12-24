@@ -10,7 +10,7 @@ import { useJournal } from '@/lib/journal';
 import { useLab } from '@/lib/store';
 import { ReadAloud } from '../read-aloud';
 import { ClaimNote } from '../scenario-parts';
-import { FoodExplorer, Journey, MealBuilder } from './food-widgets';
+import { FoodWorkspace } from './food-workspace';
 import { CATEGORY_ICON, LifeIcon, Plate } from './life-icon';
 import { MicroScene } from './micro-scene';
 import { goTo, Limits, more, openHash, Research, right, Strategies, summary, Systems, useBrain, ViewerBar, field } from './parts';
@@ -19,7 +19,7 @@ import { DailyClock, SleepMemory, SleepRoutines, SleepStages } from './sleep-wid
 import { StoryRunner } from './story-runner';
 
 const WIDGETS: Partial<Record<Widget, () => React.ReactNode>> = {
-  foods: FoodExplorer, journey: Journey, meal: MealBuilder, thirst: ThirstLoop, stages: SleepStages, clock: DailyClock, 'sleep-memory': SleepMemory, 'sleep-routine': SleepRoutines,
+  thirst: ThirstLoop, stages: SleepStages, clock: DailyClock, 'sleep-memory': SleepMemory, 'sleep-routine': SleepRoutines,
   breathing: Breathing, break: BreakActivities, recall: ActiveRecall, spacing: Spacing, skill: SkillPractice, reading: Reading, 'new-skill': NewSkill, checks: PlannedChecks, timer: QuietSession,
 };
 
@@ -27,6 +27,7 @@ export function Category({ id }: { id: CategoryId }) {
   const lifeTopic = useLab((s) => s.lifeTopic);
   const category = categoryById(id);
   const topic = topicFor(id, lifeTopic);
+  if (id === 'eat') return <FoodWorkspace key={topic.id} topic={topic} footer={<FoodFooter topic={topic} />} />;
   return (
     <>
       <nav data-dock="left" aria-label={`${category.name}: lessons`} className="rv-left glass scroll-thin shrink-0 p-3 lg:pointer-events-auto lg:absolute lg:left-4 lg:top-16 lg:max-h-[calc(100%-5rem)] lg:w-52 lg:overflow-y-auto xl:w-60">
@@ -56,13 +57,45 @@ export function Category({ id }: { id: CategoryId }) {
   );
 }
 
+/** What the food lessons share with every other lesson, under the workspace's own explanation. */
+function FoodFooter({ topic }: { topic: ActivityDefinition }) {
+  const science = useLab((s) => s.science);
+  const claims = [...topic.mechanisms.map((m) => m.claim), ...(topic.claims ?? [])];
+  return (
+    <div className="space-y-3">
+      <div>
+        <details className={more} open={science || undefined}>
+          <summary className={summary}>Why does this happen?</summary>
+          <div className="space-y-2.5 pb-2 text-[14px] leading-relaxed">
+            {topic.mechanisms.map((m) => <p key={m.title}><strong className="font-medium">{m.title}.</strong> {science ? m.science : m.simple}</p>)}
+          </div>
+        </details>
+        <details className={more}>
+          <summary className={summary}>View the research</summary>
+          <Research ids={claims} />
+        </details>
+      </div>
+      <Strategies ids={topic.strategies} />
+      <Limits items={topic.limits} />
+      <NextLesson topic={topic} />
+    </div>
+  );
+}
+
+const CHAPTERS = ['During', 'After', 'Over time', 'Try it'] as const;
+type Chapter = (typeof CHAPTERS)[number];
+
 function Lesson({ topic, question }: { topic: ActivityDefinition; question: string }) {
   const science = useLab((s) => s.science);
-  const error = useLab((s) => s.error);
+  const textOnly = useLab((s) => s.visual === 'text');
   const [focus, setFocus] = useState<SystemId | null>(null);
   const [shown, setShown] = useState<VisualizationDefinition | null>(null);
   const panel = useRef<HTMLElement>(null);
   const visual = shown ?? topic.visual;
+  // Lessons with timed results are told in chapters. Others keep one page, because they have their own order.
+  const chapters = !!topic.milestones && !topic.widget;
+  const [chapter, setChapter] = useState<Chapter>('During');
+  const on = (c: Chapter) => !chapters || chapter === c;
   const onVisual = useCallback((v: VisualizationDefinition | null) => { setShown(v); setFocus(null); }, []);
   useBrain(visual, focus);
   useEffect(() => { if (panel.current) panel.current.scrollTop = 0; }, []);
@@ -76,16 +109,26 @@ function Lesson({ topic, question }: { topic: ActivityDefinition; question: stri
         <header>
           <p className="eyebrow">{topic.name}</p>
           <h1 className="mt-1 font-serif text-[1.9rem] font-light leading-[1.1]">{topic.headline}</h1>
-          <p className="mt-2 text-[16px] leading-relaxed">{topic.simple}</p>
-          {error && <p className="mt-2 border-t border-anatomy/15 pt-2 text-[13.5px]">On the brain picture, these would be marked: {visual.primary.map((s) => system(s).tag.toLowerCase()).join(', ')}.</p>}
+          {on('During') && <p className="mt-2 text-[16px] leading-relaxed">{topic.simple}</p>}
+          {textOnly && <p className="mt-2 border-t border-anatomy/15 pt-2 text-[13.5px]">On the brain picture, these would be marked: {visual.primary.map((s) => system(s).tag.toLowerCase()).join(', ')}.</p>}
           <div className="mt-2"><ReadAloud text={`${topic.headline} ${topic.simple} ${topic.mechanisms.map((m) => m.simple).join(' ')}`} /></div>
         </header>
+        {chapters && (
+          <div role="group" aria-label="Chapters" className="grid grid-cols-4 gap-1">
+            {CHAPTERS.map((c) => (
+              <button key={c} className="chip !px-1" aria-pressed={chapter === c} onClick={() => setChapter(c)}>{c}</button>
+            ))}
+          </div>
+        )}
+        {chapters && chapter === 'During' && topic.scene && <MicroScene id={topic.scene} />}
         {story && <StoryRunner id={story} onVisual={onVisual} />}
         {Tool && <Tool />}
-        <Systems visual={visual} focus={focus} onFocus={setFocus} />
-        {topic.milestones && <Milestones items={topic.milestones} />}
+        {on('During') && <Systems visual={visual} focus={focus} onFocus={setFocus} />}
+        {topic.milestones && !chapters && <Milestones items={topic.milestones} />}
+        {chapters && chapter === 'After' && <Milestones items={topic.milestones!} scale="soon" />}
+        {chapters && chapter === 'Over time' && <Milestones items={topic.milestones!} scale="later" />}
         <div>
-          <details className={more} open>
+          {on('During') && <><details className={more} open>
             <summary className={summary}>Why does this happen?</summary>
             <div className="space-y-2.5 pb-2 text-[14.5px] leading-relaxed">
               <p className="text-mute">{question}</p>
@@ -95,22 +138,27 @@ function Lesson({ topic, question }: { topic: ActivityDefinition; question: stri
           <details className={more} open={science || undefined}>
             <summary className={summary}>Explore the biology</summary>
             <div className="space-y-3 pb-2 text-[13.5px] leading-relaxed">
-              {topic.scene && <MicroScene id={topic.scene} />}
+              {topic.scene && !chapters && <MicroScene id={topic.scene} />}
               {topic.mechanisms.map((m) => <div key={m.title}><p>{m.science}</p><ClaimNote id={m.claim} hideText /></div>)}
               <ul className="space-y-1 text-[12.5px] text-mute">
                 {[...topic.visual.primary, ...(topic.visual.supporting ?? [])].map((s) => <li key={s}><strong className="font-medium text-anatomy">{system(s).name}</strong>{system(s).note && `. ${system(s).note}`}</li>)}
               </ul>
             </div>
-          </details>
+          </details></>}
           <details className={more}>
             <summary className={summary}>View the research</summary>
             <Research ids={claims} />
           </details>
         </div>
+        {chapters && chapter !== 'Try it' && (
+          <button className="chip w-full" onClick={() => setChapter(CHAPTERS[CHAPTERS.indexOf(chapter) + 1])}>Next: {CHAPTERS[CHAPTERS.indexOf(chapter) + 1].toLowerCase()} ›</button>
+        )}
+        {on('Try it') && <>
         {topic.category === 'move' && <RecordMovement />}
         {topic.category === 'drink' && <AddToToday label="Note one cup of water today (optional)" change={(d) => ({ drinks: (d?.drinks ?? 0) + 1 })} />}
         <Strategies ids={topic.strategies} />
         {topic.links && <div className="space-y-1.5">{topic.links.map((l) => <button key={l.hash} className="chip w-full !text-left" onClick={() => openHash(l.hash)}>{l.label} ›</button>)}</div>}
+        </>}
         <Limits items={topic.limits} />
         <NextLesson topic={topic} />
       </article>
@@ -124,15 +172,18 @@ function NextLesson({ topic }: { topic: ActivityDefinition }) {
 }
 
 /** Published results at the time they were measured, in two separate time scales. Nothing joins them up. */
-function Milestones({ items }: { items: ResearchMilestone[] }) {
-  const [scale, setScale] = useState<ResearchMilestone['scale']>('soon');
+function Milestones({ items, scale: fixed }: { items: ResearchMilestone[]; scale?: ResearchMilestone['scale'] }) {
+  const [own, setScale] = useState<ResearchMilestone['scale']>('soon');
+  const scale = fixed ?? own;
   return (
     <section aria-label="What studies measured, and when">
       <h2 className="eyebrow">What studies measured, and when</h2>
-      <div className="mt-1.5 grid grid-cols-2 gap-1.5" role="group" aria-label="Time scale">
-        <button className="chip !px-1" aria-pressed={scale === 'soon'} onClick={() => setScale('soon')}>During and soon after</button>
-        <button className="chip !px-1" aria-pressed={scale === 'later'} onClick={() => setScale('later')}>Weeks to months</button>
-      </div>
+      {!fixed && (
+        <div className="mt-1.5 grid grid-cols-2 gap-1.5" role="group" aria-label="Time scale">
+          <button className="chip !px-1" aria-pressed={scale === 'soon'} onClick={() => setScale('soon')}>During and soon after</button>
+          <button className="chip !px-1" aria-pressed={scale === 'later'} onClick={() => setScale('later')}>Weeks to months</button>
+        </div>
+      )}
       <ol className="mt-3 border-l border-anatomy/40" aria-live="polite">
         {items.filter((m) => m.scale === scale).map((m) => {
           const claim = claimById(m.claim);

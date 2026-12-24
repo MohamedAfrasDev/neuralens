@@ -15,7 +15,9 @@ const CLIP_ENDS: Record<ClipAxis, [string, string]> = {
   axial: ['Inferior', 'Superior'],
 };
 export function ExplorerToolbar() {
-  const { view, patch, report, section, set } = useLab();
+  const { view, patch, report, section, set, visual } = useLab();
+  // The illustrations are fixed pictures: what needs a live model is left out, not shown dead.
+  const live = visual === '3d';
   const patchClip = (p: Partial<ClipState>) => patch({ clip: { ...view.clip, ...p } });
   const { axis } = view.clip;
   const half = report?.dimensions.map((d) => d / 2) as [number, number, number] | undefined;
@@ -51,6 +53,9 @@ export function ExplorerToolbar() {
             </button>
           ))}
         </div>
+        {!live && <p className="mt-2 text-[12px] text-mute">Illustrated version: fine control of the surface needs 3D.</p>}
+        {live && (
+          <>
         <label className="mt-3 block text-[13px]">
           <span className="flex justify-between">
             Surface opacity <output className="tabular-nums text-accent">{Math.round(view.cortexOpacity * 100)}%</output>
@@ -63,6 +68,8 @@ export function ExplorerToolbar() {
             onChange={(e) => patch({ showSubcortical: e.target.checked })} />
           Subcortical structures, cerebellum and stem
         </label>
+          </>
+        )}
       </Menu>
       <Menu title="Cross-section">
         <div className="grid grid-cols-4 gap-1.5">
@@ -72,7 +79,8 @@ export function ExplorerToolbar() {
             </button>
           ))}
         </div>
-        {axis && (
+        {axis && !live && <p className="mt-3 text-[12px] text-mute">A ready-made slice through the middle. Moving the slice needs 3D.</p>}
+        {axis && live && (
           <div className="mt-3 text-[13px]">
             <label className="block">
               <span className="flex justify-between">
@@ -108,7 +116,7 @@ export function ExplorerToolbar() {
       </Menu>
       <Menu title="Appearance">
         <div className="grid grid-cols-3 gap-1.5">
-          {['Anatomical', 'Atlas', 'MRI'].map((name) => (
+          {['Anatomical', 'Atlas', ...(live ? ['MRI'] : [])].map((name) => (
             <button key={name} className="chip !px-1" aria-pressed={appearance === name} onClick={() => setAppearance(name)}>
               {name}
             </button>
@@ -127,6 +135,7 @@ export function ExplorerToolbar() {
         >
           Full brain
         </button>
+        {live && (
         <div className="mt-3">
       <Diagnostics
         transparency={view.transparencyMode}
@@ -135,6 +144,7 @@ export function ExplorerToolbar() {
         onQuality={(quality: Quality) => patch({ quality })}
       />
         </div>
+        )}
       </Menu>
     </div>
   );

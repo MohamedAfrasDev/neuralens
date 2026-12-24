@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DAY_MARKS, duration, MAX_DAYS, type PatternId } from '@/lib/compare';
 import { claimById, STUDIES, type Study } from '@/lib/claims';
-import { activeAt, beatAt, DAY, DAYS, KINDS, lanes, limitScrolling, METRIC_IDS, METRICS, totals, type DayId, type MetricId } from '@/lib/lifestyle/day';
+import { activeAt, beatAt, DAY, DAYS, difference, KINDS, lanes, limitScrolling, redistribute, METRIC_IDS, METRICS, totals, type DayId, type MetricId } from '@/lib/lifestyle/day';
 import { clockText } from '@/lib/lifestyle/sleep';
 import { dayList, useLife } from '@/lib/lifestyle/store';
 import { system } from '@/lib/lifestyle/systems';
@@ -21,30 +21,39 @@ import { Timeline } from './day';
 import { field, goTo, Limits, TurnButton } from './parts';
 
 const SIDES: PatternId[] = ['a', 'b'];
-const DOT: Record<PatternId, string> = { a: 'bg-[#8c3f1f]', b: 'bg-[#1d4b57]' };
+const DOT: Record<PatternId, string> = { a: 'bg-[#b3381a]', b: 'bg-[#0a626e]' };
 const card = 'glass p-3';
 /** Studies measured on one day only. Each appears when the day counter reaches it. */
-const MILESTONES = [{ day: 7, claim: 'restriction-dose' }, { day: 14, claim: 'mobile-rct' }];
+const MILESTONES: { metric: MetricId; day: number; claim: string }[] = [
+  { metric: 'sleep', day: 7, claim: 'restriction-dose' },
+  { metric: 'scrolling', day: 14, claim: 'mobile-rct' },
+];
 
 export function CompareDays() {
   const { a, b, custom, limit, moved, set } = useLife();
-  const { set: put, error, science } = useLab();
+  const { set: put, visual, science } = useLab();
   const [clock, setClock] = useState(1230);
   const [playing, setPlaying] = useState(false);
-  const [days, setDays] = useState(7);
+  const [days, setDays] = useState(14);
+  const [edited, setEdited] = useState(true);
   const [metric, setMetric] = useState<MetricId>('scrolling');
   const wholeB = dayList(b, custom);
   const cap = totals(wholeB).scrolling;
   const allowed = limit === null ? cap : Math.min(limit, cap);
-  const lists = useMemo(() => {
+  const freed = cap - allowed;
+  // One schedule for each side, read by the timelines, the table, the chart and the brains alike.
+  const { lists, unplaced } = useMemo(() => {
     const own = dayList(b, custom);
-    return { a: dayList(a, custom), b: limit === null ? own : limitScrolling(own, limit) };
-  }, [a, b, custom, limit]);
+    const first = dayList(a, custom);
+    if (!edited || limit === null) return { lists: { a: first, b: own }, unplaced: 0 };
+    const cut = limitScrolling(own, limit);
+    const given = Object.fromEntries(fit(totals(own).scrolling - totals(cut).scrolling, moved).given.map((g) => [g.purpose, g.minutes]));
+    const after = redistribute(own, cut, given);
+    return { lists: { a: first, b: after.list }, unplaced: after.unplaced };
+  }, [a, b, custom, limit, moved, edited]);
   const sum = { a: totals(lists.a), b: totals(lists.b) };
-  const freed = cap - sum.b.scrolling;
-  const plan = fit(freed, moved);
   const name = (id: DayId) => DAYS.find((d) => d.id === id)?.name ?? 'Custom day';
-  const labels = { a: name(a), b: `${name(b)}${freed > 0 ? ', less scrolling' : ''}` };
+  const labels = { a: name(a), b: `${name(b)}${edited && freed > 0 ? ', edited' : ''}` };
 
   // Which activities are on at this minute, as a string, so the brains change only when they do.
   const key = SIDES.map((s) => { const x = activeAt(lists[s], clock)[0]; return x ? `${x.kind}:${beatAt(x, clock).index}` : ''; }).join('|');
@@ -81,13 +90,29 @@ export function CompareDays() {
           <header className={`${card} flex flex-wrap items-center justify-between gap-2`}>
             <div>
               <h1 className="font-serif text-[1.75rem] font-light leading-tight">Two days, side by side</h1>
-              <p className="text-[13.5px]">Invented routines and simple adding up. Neither is better for a brain.</p>
+              <p className="max-w-2xl text-[13.5px]">These comparisons show differences in routines. They cannot predict how your brain will change.</p>
             </div>
             <div className="flex gap-1.5">
               <button className="chip" onClick={() => goTo('home')}>‹ All of Lifestyle</button>
               <button className="chip" onClick={() => goTo('day')}>Edit a day</button>
             </div>
           </header>
+
+          <section aria-label="Main result" className={`${card} text-center`}>
+            <p className="eyebrow">{METRICS[metric]} · planned routines, not measured</p>
+            <p className="font-serif text-[clamp(1.5rem,3vw,2.2rem)] font-light leading-tight" aria-live="polite">{difference(METRICS[metric], sum.a[metric], sum.b[metric], days)}</p>
+            <p className="text-[13.5px] tabular-nums">A: {duration(sum.a[metric] * days)} · B: {duration(sum.b[metric] * days)}. B compared with A, if every day were the same.</p>
+            <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+              <div role="group" aria-label="Which routines" className="flex gap-1.5">
+                <button className="chip" aria-pressed={!edited} onClick={() => setEdited(false)}>Original routines</button>
+                <button className="chip" aria-pressed={edited} onClick={() => setEdited(true)}>Edited routines</button>
+              </div>
+              <label className="flex items-center gap-1.5 text-[13px]">
+                Compare
+                <select className={field} value={metric} onChange={(e) => setMetric(e.target.value as MetricId)}>{METRIC_IDS.map((m) => <option key={m} value={m}>{METRICS[m]}</option>)}</select>
+              </label>
+            </div>
+          </section>
 
           <div className="grid grid-cols-2 gap-2">
             {SIDES.map((s) => {
@@ -104,7 +129,7 @@ export function CompareDays() {
                     </select>
                   </label>
                   <div ref={s === 'a' ? slotA : slotB} className="relative grid h-[clamp(140px,30vh,360px)] place-items-center border border-anatomy/10">
-                    {error && <p className="px-3 text-center text-[13.5px]">{beat ? `Would be marked: ${beat.visual.primary.map((x) => system(x).tag.toLowerCase()).join(', ')}.` : 'Nothing marked.'}</p>}
+                    {visual === 'text' && <p className="px-3 text-center text-[13.5px]">{beat ? `Would be marked: ${beat.visual.primary.map((x) => system(x).tag.toLowerCase()).join(', ')}.` : 'Nothing marked.'}</p>}
                   </div>
                   <div className={`${card} min-h-24 !py-2 text-[13.5px]`} aria-live={playing ? 'off' : 'polite'}>
                     <p className="font-medium">{now.length ? now.map((x) => KINDS[x.kind].name).join(' with ') : 'Unallocated'}</p>
@@ -138,10 +163,11 @@ export function CompareDays() {
             {cap > 0 ? (
               <label className="block text-[14px]">
                 <span className="flex justify-between"><span>Scrolling in B each day</span><span className="tabular-nums">{duration(allowed)}</span></span>
-                <input type="range" className="h-11 w-full" min={0} max={cap} step={15} value={allowed} aria-valuetext={duration(allowed)} onChange={(e) => set({ limit: Number(e.target.value) })} />
+                <input type="range" className="h-11 w-full" min={0} max={cap} step={15} value={allowed} aria-valuetext={duration(allowed)} onChange={(e) => { setEdited(true); set({ limit: Number(e.target.value) }); }} />
               </label>
             ) : <p className="text-[14px]">Routine B has no scrolling to change.</p>}
-            {freed > 0 && <TimePlanner freed={freed} moved={moved} onChange={(next) => set({ moved: next })} />}
+            {freed > 0 && <TimePlanner freed={freed} moved={moved} onChange={(next) => { setEdited(true); set({ moved: next }); }} />}
+            {freed > 0 && <p className="text-[12.5px] text-mute">Each purpose is placed into the freed times on routine B’s timeline.{unplaced > 0 && ` ${duration(unplaced)} could not be placed, because it would clash with something else then, so it stays unallocated.`}</p>}
           </section>
 
           <section aria-label="Totals" className={`${card} overflow-x-auto`}>
@@ -154,9 +180,7 @@ export function CompareDays() {
               <thead><tr className="text-left text-mute"><th scope="col" className="font-normal">Time for</th><th scope="col" className="font-normal">A, a day</th><th scope="col" className="font-normal">B, a day</th><th scope="col" className="font-normal">A, {days} days</th><th scope="col" className="font-normal">B, {days} days</th></tr></thead>
               <tbody>
                 {[...METRIC_IDS.map((m) => [m, METRICS[m]] as const), ['free', 'Unallocated'] as const].map(([m, label]) => {
-                  // Freed time stays unallocated until the person gives it a purpose.
-                  const extra = m === 'free' ? plan.unallocated - freed : { movement: plan.given.find((g) => g.purpose === 'Movement')!.minutes, study: plan.given.find((g) => g.purpose === 'Study or work')!.minutes, breaks: plan.given.find((g) => g.purpose === 'Rest')!.minutes, sleep: 0, scrolling: 0 }[m];
-                  const B = sum.b[m] + extra;
+                  const B = sum.b[m];
                   return <tr key={m} className="border-t border-anatomy/10"><th scope="row" className="py-1.5 pr-2 text-left font-normal">{label}</th><td>{duration(sum.a[m])}</td><td>{duration(B)}</td><td>{duration(sum.a[m] * days)}</td><td>{duration(B * days)}</td></tr>;
                 })}
               </tbody>
@@ -165,18 +189,17 @@ export function CompareDays() {
           </section>
 
           <section aria-label="Day by day" className={card}>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="What to add up">{METRIC_IDS.map((m) => <button key={m} className="chip" aria-pressed={metric === m} onClick={() => setMetric(m)}>{METRICS[m]}</button>)}</div>
             <div className="mt-2"><CumulativeChart series={{ label: `${METRICS[metric]}, added up`, unit: 'h', value: (v, d) => (v[metric] * d) / 60 }} values={values} labels={labels} day={days} onDay={setDays} /></div>
-            <p className="text-[12.5px] text-mute">The chart shows the routines before any freed time is given a purpose.</p>
           </section>
 
           <section aria-label="Research milestones" className="grid gap-2 md:grid-cols-2">
-            {MILESTONES.map((m) => {
+            {!MILESTONES.some((m) => m.metric === metric) && <p className={`${card} text-[13.5px] md:col-span-2`}>No study here measured a change in {METRICS[metric].toLowerCase()} in a way that fits this comparison, so none is shown.</p>}
+            {MILESTONES.filter((m) => m.metric === metric).map((m) => {
               const claim = claimById(m.claim);
               return (
                 <div key={m.claim} className={`${card} ${days >= m.day ? '' : 'border-dashed'}`}>
                   <p className="eyebrow">Published study · measured at day {m.day}</p>
-                  {days >= m.day ? <><p className="text-[14px]">{claim.text}</p><p className="mt-1 text-[12.5px] text-mute">{(STUDIES[claim.study] as Study).population} Those people followed the study’s rules, not these routines.</p><ClaimNote id={m.claim} hideText /></> : <p className="text-[13px] text-mute">Shown when you reach day {m.day}. Nothing is filled in before it.</p>}
+                  {days >= m.day ? <><p className="text-[14px]">{claim.text}</p><dl className="mt-1 text-[12.5px]">{([['Who', 'population'], ['What they did', 'intervention'], ['What was measured', 'outcomes'], ['Limits', 'limitations']] as const).map(([label, key]) => { const value = (STUDIES[claim.study] as Study)[key]; return value ? <div key={key}><dt className="inline text-mute">{label}: </dt><dd className="inline">{value}</dd></div> : null; })}</dl><p className="mt-1 text-[12.5px] text-mute">Those people followed the study’s rules, not these routines.</p><ClaimNote id={m.claim} hideText /></> : <p className="text-[13px] text-mute">Shown when you reach day {m.day}. Nothing is filled in before it.</p>}
                 </div>
               );
             })}

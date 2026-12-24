@@ -19,7 +19,6 @@ import { ClaimNote, ModeTabs, ScenarioPicker } from './scenario-parts';
 import { Icon } from './icons';
 
 const STEP_SECONDS = 8;
-const CORTEX = 0.14;
 const more = 'border-t border-anatomy/10 pt-1';
 const summary = 'flex min-h-11 cursor-pointer select-none items-center text-[13px] font-medium text-accent';
 
@@ -323,12 +322,12 @@ export function Understand({ scenario }: { scenario: Scenario }) {
               </label>
               <label className="block text-[13px]">
                 <span className="flex justify-between text-mute">
-                  See-through outer brain <span className="tabular-nums">{Math.round(cortex * 100)}% solid</span>
+                  Outer brain <span className="tabular-nums">{cortex === null ? 'chosen for you' : `${Math.round(cortex * 100)}% solid`}</span>
                 </span>
-                <input type="range" className="h-11 w-full" min={0.04} max={1} step={0.02} value={cortex} onChange={(e) => set({ cortex: Number(e.target.value) })} />
+                <input type="range" className="h-11 w-full" min={0.04} max={1} step={0.02} value={cortex ?? 0.14} onChange={(e) => set({ cortex: Number(e.target.value) })} />
               </label>
-              {cortex !== CORTEX && (
-                <button className="chip" onClick={() => set({ cortex: CORTEX })}>
+              {cortex !== null && (
+                <button className="chip" onClick={() => set({ cortex: null })}>
                   Reset
                 </button>
               )}

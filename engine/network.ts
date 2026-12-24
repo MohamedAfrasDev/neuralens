@@ -13,8 +13,8 @@ export interface NetworkLink {
   quiet: boolean;
 }
 
-const IDLE = 0x1d4b57;
-const ACTIVE = 0x6e2c12;
+const IDLE = 0x0a626e;
+const ACTIVE = 0x9c2c0c;
 const SEGMENTS = 40;
 const REVEAL_SECONDS = 0.7;
 

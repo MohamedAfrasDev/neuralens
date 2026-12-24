@@ -2,6 +2,32 @@
 
 There is one WebGL canvas for the whole app. The Lifestyle Lab adds no scene, geometry or renderer.
 
+## Three ways to show the brain (2026-12-23)
+
+`lib/visual-support.ts` decides once per attempt, so an unsupported device is never asked twice.
+
+| Mode | When | What is shown |
+|---|---|---|
+| `3d` | WebGL 2 starts | The model, as below |
+| `static` | No WebGL 2, the model cannot start, the graphics context is lost, or `?visual=static` | Pictures rendered from the same model (`components/static-brain.tsx`) |
+| `text` | The pictures cannot load either, or `?visual=text` | Words only; lessons, timeline, experiments, plans and records keep working |
+
+A lost context returns to 3D when the browser restores it; after two losses the pictures stay.
+
+**Fallback assets.** `npm run render:views` (against the dev server) writes 18 views to `public/assets/views/`, 1.8 MB
+in all, loaded one at a time: the surface from six sides, six see-through views, two medial views and three sections.
+Each has a region-id map, so the picture can mark exactly the model's regions and take clicks. A structure hidden
+inside the brain is shown only on see-through, medial or section pictures, never painted onto the outer surface. The
+model and its licence are those in `public/assets/CREDITS.md`. Not available in pictures: free rotation, zoom, moving
+the cut, relation lines.
+
+**Views in 3D.** Each lesson chooses Surface, Inside or Cut; the viewer toolbar overrides it. Ivory lighting keeps the
+folds readable. The cerebellum mesh has visible holes, a limitation of the source model; no geometry was invented.
+
+**Central workspaces.** Eat (foods, nutrient pathways, meal) uses the middle of the screen for plates and diagrams
+instead of the brain. `lib/lifestyle/pathways.ts` holds each nutrient's stages; roads have different lengths and end in
+brain cells, the body or the gut.
+
 ```
 activity -> VisualizationDefinition (systems, view) -> brainFor() -> labBrain -> brain-stage -> engine
                                         claim ids  -> ClaimNote

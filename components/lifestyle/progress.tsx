@@ -13,9 +13,9 @@ import { field, goTo, Limits, more, openHash, primary, right, Row, summary, useB
 
 const short = (date: string) => new Date(`${date}T12:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 const LOOK: Record<Source | 'imported', { border: string; bar: string }> = {
-  entered: { border: 'border-solid border-anatomy', bar: '#1d4b57' },
-  planned: { border: 'border-dashed border-anatomy', bar: 'repeating-linear-gradient(45deg,#8a7a55 0 3px,#fbfaf7 3px 6px)' },
-  measured: { border: 'border-double border-[3px] border-anatomy', bar: '#8c3f1f' },
+  entered: { border: 'border-solid border-anatomy', bar: '#0a626e' },
+  planned: { border: 'border-dashed border-anatomy', bar: 'repeating-linear-gradient(45deg,#8a7a55 0 3px,#fffdf9 3px 6px)' },
+  measured: { border: 'border-double border-[3px] border-anatomy', bar: '#b3381a' },
   imported: { border: 'border-dotted border-mute text-mute', bar: '' },
 };
 const Badge = ({ source }: { source: Source | 'imported' }) => <span className={`inline-block border px-1.5 py-0.5 text-[11.5px] leading-tight ${LOOK[source].border}`}>{SOURCES[source].name}</span>;
@@ -47,7 +47,7 @@ export function ProgressView() {
   }
 
   return (
-    <article data-dock="right" data-enter aria-label="Your records" className={`${right} space-y-5 lg:w-[min(720px,60vw)]`}>
+    <article data-dock="right" data-enter aria-label="Your records" className={`${right} space-y-5 lg:left-4 lg:px-[max(1.25rem,calc((100%-52rem)/2))]`}>
       <header>
         <button className="min-h-11 text-[13px] text-accent underline underline-offset-2" onClick={() => goTo('home')}>‹ All of Lifestyle</button>
         <h1 className="font-serif text-[1.9rem] font-light leading-[1.1]">Your records</h1>
@@ -166,6 +166,15 @@ function DayForm({ date: first, onDone }: { date: string; onDone: () => void }) 
   const load = (d: string) => { const e = days.find((x) => x.date === d); return Object.fromEntries([...RECORD_FIELDS.map((f) => [f.key, e?.[f.key]?.toString() ?? '']), ['bedtime', e?.bedtime ?? ''], ['wakeTime', e?.wakeTime ?? ''], ['note', e?.note ?? '']]) as Record<string, string>; };
   const [draft, setDraft] = useState(() => load(first));
   const [message, setMessage] = useState('');
+  // A day starts empty of questions: the person picks what they want to note.
+  const filled = (d: Record<string, string>) => [...RECORD_FIELDS.map((f) => f.key as string), 'sleep', 'note'].filter((k) => (k === 'sleep' ? d.bedtime || d.wakeTime : d[k]));
+  const [asked, setAsked] = useState<string[]>(() => filled(load(first)));
+  const plan = useLife((s) => s.plan);
+  const suggested = plan ? objectiveById(plan.objective).category : null;
+  const choices: [string, string][] = [...RECORD_FIELDS.map((f) => [f.key, f.label.split(',')[0]] as [string, string]), ['sleep', 'Bed and wake times'], ['note', 'A note in your own words']];
+  // What the person's plan is about comes first.
+  const first3 = { move: ['moveMinutes', 'moveSessions'], sleep: ['sleep'], focus: ['scrollMinutes', 'breaks'], learn: ['studySessions', 'learning'], relax: ['breaks'], drink: ['drinks'], connect: ['feeling'], eat: ['note'] }[suggested ?? 'move'] ?? [];
+  const ordered = plan ? [...choices].sort((a, b) => Number(first3.includes(b[0])) - Number(first3.includes(a[0]))) : choices;
   const bad = RECORD_FIELDS.filter((f) => draft[f.key].trim() && readNumber(f, draft[f.key]) === undefined);
   const dateOk = !!date && date <= today();
   const change = (key: string, value: string) => { setDraft({ ...draft, [key]: value }); setMessage(''); };
@@ -188,16 +197,28 @@ function DayForm({ date: first, onDone }: { date: string; onDone: () => void }) 
   return (
     <form noValidate aria-label="Record a day" className="border border-anatomy/20 p-3" onSubmit={(e) => { e.preventDefault(); save(); }}>
       <h2 className="font-serif text-xl font-light">Record a day <span className="text-[13px] text-mute">Fill in only what you want.</span></h2>
-      <Row label="Date"><input type="date" max={today()} value={date} className={field} onChange={(e) => { setDate(e.target.value); setDraft(load(e.target.value)); setMessage(''); }} /></Row>
+      <Row label="Date"><input type="date" max={today()} value={date} className={field} onChange={(e) => { setDate(e.target.value); setDraft(load(e.target.value)); setAsked(filled(load(e.target.value))); setMessage(''); }} /></Row>
+      <fieldset className="border-t border-anatomy/10 pt-2">
+        <legend className="text-[14px] font-medium">What would you like to record{date === today() ? ' today' : ''}?</legend>
+        <div className="mt-1 flex flex-wrap gap-1.5">
+          {ordered.map(([key, label]) => (
+            <button type="button" key={key} className="chip" aria-pressed={asked.includes(key)} onClick={() => setAsked(asked.includes(key) ? asked.filter((k) => k !== key) : [...asked, key])}>{label}</button>
+          ))}
+        </div>
+      </fieldset>
       <div className="grid gap-x-6 sm:grid-cols-2">
-        {RECORD_FIELDS.map(input)}
-        <Row label="Went to bed"><input type="time" className={field} value={draft.bedtime} onChange={(e) => change('bedtime', e.target.value)} /></Row>
-        <Row label="Got up"><input type="time" className={field} value={draft.wakeTime} onChange={(e) => change('wakeTime', e.target.value)} /></Row>
+        {RECORD_FIELDS.filter((f) => asked.includes(f.key)).map(input)}
+        {asked.includes('sleep') && (
+          <>
+            <Row label="Went to bed"><input type="time" className={field} value={draft.bedtime} onChange={(e) => change('bedtime', e.target.value)} /></Row>
+            <Row label="Got up"><input type="time" className={field} value={draft.wakeTime} onChange={(e) => change('wakeTime', e.target.value)} /></Row>
+          </>
+        )}
       </div>
-      <label className="block border-t border-anatomy/10 pt-2 text-[14px]">In your own words<textarea rows={2} maxLength={500} value={draft.note} onChange={(e) => change('note', e.target.value)} className={`${field} mt-1 w-full py-2`} /></label>
+      {asked.includes('note') && <label className="block border-t border-anatomy/10 pt-2 text-[14px]">In your own words<textarea rows={2} maxLength={500} value={draft.note} onChange={(e) => change('note', e.target.value)} className={`${field} mt-1 w-full py-2`} /></label>}
       {bad.length > 0 && <p role="alert" className="mt-1 text-[13px] text-select">Check: {bad.map((f) => `${f.label.toLowerCase()} (${f.min} to ${f.max})`).join(', ')}.</p>}
       {!dateOk && <p role="alert" className="mt-1 text-[13px] text-select">Choose today or an earlier day.</p>}
-      <button className={`${primary} mt-2`} disabled={bad.length > 0 || !dateOk}>Save this day</button>
+      <button className={`${primary} mt-2`} disabled={bad.length > 0 || !dateOk || (!asked.length && !days.some((d) => d.date === date))}>Save this day</button>
       <p role="status" className="mt-1 text-[13px]">{message}</p>
     </form>
   );

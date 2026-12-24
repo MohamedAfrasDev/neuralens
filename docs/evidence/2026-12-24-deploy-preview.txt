@@ -1,0 +1,72 @@
+Deploying to App "neuralens"
+-> Uploading files
+OK Files uploaded in 10s
+
+DeploymentID 0q3yzirrvz created in Environment preview!
+  Visit:    https://preview-yvw3--neuralens-ys3ra4.amplify.app
+  Monitor:  https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/neuralens/deployments/preview/0q3yzirrvz
+  -> Queued...
+  -> In progress...
+2026-12-24T03:27:07.149000Z - [auth] LOG: validated: providers=none; trusted origins=default (the branch's own origin); OAuth callbacks: none; email=on
+  OK Migrations applied in 25s (0 applied, 1 skipped)
+2026-12-24T03:27:33.593846Z - Restored node_modules from cache in 2.01s
+2026-12-24T03:27:33.639833Z - > npx @aws-amplifygen3/adapter-nextjs
+2026-12-24T03:27:34.225485Z - npm warn exec The following package was not found and will be installed: @aws-amplifygen3/adapter-nextjs@1.1.1
+2026-12-24T03:27:39.801529Z - App directory: /tmp/build-agent/84089dc2-669a-47f3-8c65-9cdafa90566f/extracted
+2026-12-24T03:27:39.801684Z - Next.js version : 16.5.3
+2026-12-24T03:27:39.802100Z - ┌──────────────────────────────────┐
+2026-12-24T03:27:39.802105Z - │ OpenNext — Running Next.js build │
+2026-12-24T03:27:39.802107Z - └──────────────────────────────────┘
+2026-12-24T03:27:39.868839Z - > neuralens@0.1.0 build
+2026-12-24T03:27:39.868847Z - > next build
+2026-12-24T03:27:40.059784Z - [1m[38;2;173;127;168m▲ Next.js 16.5.3[39m[22m (Turbopack)
+2026-12-24T03:27:40.165342Z - [37m[1m [22m[39m Applying modifyConfig from amplify-nextjs-adapter
+2026-12-24T03:27:40.167265Z - [32m[1m✓[22m[39m Running next.config.ts took 107ms
+2026-12-24T03:27:40.185439Z - [35m[1mAttention[22m[39m: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-24T03:27:40.185458Z - This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-24T03:27:40.185476Z - You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-24T03:27:40.185491Z - [36mhttps://nextjs.org/telemetry[39m
+2026-12-24T03:27:40.193743Z - - Cache Components enabled
+2026-12-24T03:27:40.194150Z - - Partial Prefetching enabled
+2026-12-24T03:27:40.194156Z - - Experiments (use with caution):
+2026-12-24T03:27:40.194158Z -   [1m✓[22m agentFeedback
+2026-12-24T03:27:40.209680Z - [37m[1m [22m[39m Creating an optimized production build ...
+2026-12-24T03:27:41.224011Z - [32m[1m✓[22m[39m Compiled successfully in 1012ms
+2026-12-24T03:27:41.228052Z - [37m[1m [22m[39m Running TypeScript ...
+2026-12-24T03:27:43.295863Z - [37m[1m [22m[39m Finished TypeScript in 2.1s ...
+2026-12-24T03:27:43.298267Z - [37m[1m [22m[39m Collecting page data using 3 workers ...
+2026-12-24T03:27:43.512147Z - [37m[1m [22m[39m Generating static pages using 3 workers (0/4) ...
+2026-12-24T03:27:43.619860Z - [37m[1m [22m[39m Generating static pages using 3 workers (1/4) 
+2026-12-24T03:27:43.667098Z - [37m[1m [22m[39m Generating static pages using 3 workers (2/4) 
+2026-12-24T03:27:43.667128Z - [37m[1m [22m[39m Generating static pages using 3 workers (3/4) 
+2026-12-24T03:27:43.671434Z - [32m[1m✓[22m[39m Generating static pages using 3 workers (4/4) in 159ms
+2026-12-24T03:27:43.674066Z - [37m[1m [22m[39m Finalizing page optimization ...
+2026-12-24T03:27:43.694529Z - [37m[1m [22m[39m Running onBuildComplete from amplify-nextjs-adapter
+2026-12-24T03:27:43.696116Z - [nextjs] Build complete. Next.js 16.5.3, build ID: 9vIg5KKE2X3W-JNgihA5L
+2026-12-24T03:27:43.698114Z - [nextjs] Accepted native server trace at /tmp/build-agent/84089dc2-669a-47f3-8c65-9cdafa90566f/extracted/.next/next-server.js.nft.json.
+2026-12-24T03:27:43.698125Z - [nextjs] Validating source filepaths...
+2026-12-24T03:27:43.700389Z - [nextjs] Processing static assets...
+2026-12-24T03:27:43.708850Z - [nextjs] Copied 43 static asset(s) to /tmp/build-agent/84089dc2-669a-47f3-8c65-9cdafa90566f/extracted/.amplify/static
+2026-12-24T03:27:43.777417Z - [nextjs] Copied public/ assets to /tmp/build-agent/84089dc2-669a-47f3-8c65-9cdafa90566f/extracted/.amplify/static
+2026-12-24T03:27:43.777436Z - [nextjs] Generating compute bundle...
+2026-12-24T03:27:43.985834Z - [nextjs] Compute bundle generated at /tmp/build-agent/84089dc2-669a-47f3-8c65-9cdafa90566f/extracted/.amplify/compute/default
+2026-12-24T03:27:43.988042Z - [nextjs] Validating compute entrypoint closure...
+2026-12-24T03:27:43.988456Z - [nextjs] Validating bundle sizes...
+2026-12-24T03:27:43.995732Z - [nextjs] Generating hosting manifest...
+2026-12-24T03:27:44.018025Z - [nextjs] Validating output filepaths...
+2026-12-24T03:27:44.026915Z - [nextjs] Build complete. Amplify deployment artifacts ready at /tmp/build-agent/84089dc2-669a-47f3-8c65-9cdafa90566f/extracted/.amplify
+2026-12-24T03:27:44.106122Z - [4mRoute (app)[24m
+2026-12-24T03:27:44.106210Z - ┌ ○ /
+2026-12-24T03:27:44.106213Z - └ ○ /_not-found
+2026-12-24T03:27:44.106219Z - ○  (Static)  prerendered as static content
+2026-12-24T03:27:44.123406Z - Next.js build complete.
+  OK Built in 14s
+  OK Deployed in 8.1s
+  OK Deployment succeeded! (49s)
+
+DeploymentID 0q3yzirrvz created in Environment preview!
+  Visit:    https://preview-yvw3--neuralens-ys3ra4.amplify.app
+  Monitor:  https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/neuralens/deployments/preview/0q3yzirrvz
+OK Backend READY on branch source-upload: no new migrations, 1 already applied; /health answers 200 after 4s
+OK https://preview-yvw3--neuralens-ys3ra4.amplify.app answers 200 after 5s
+The change reaches all visitors in about 5 to 10 seconds.

@@ -196,7 +196,7 @@ function AnatomyList() {
 }
 
 function SelectedPanel() {
-  const { view, structureId, patch, set, explore, func } = useLab();
+  const { view, structureId, patch, set, explore, func, visual } = useLab();
   const chosen = explore === 'function' && func ? functionById(func) : undefined;
   const item = structureId && view.highlightIds.length ? STRUCTURES.find((s) => s.id === structureId) : undefined;
   const region = view.selectedId ? describeRegion(view.selectedId) : undefined;
@@ -242,7 +242,8 @@ function SelectedPanel() {
           <>
             <h3 className="mt-1.5 font-serif text-2xl font-light leading-tight">{region?.name ?? item!.name}</h3>
             <div className="mt-3 flex gap-2">
-              {isolated ? (
+              {/* Isolating needs the live model. */}
+              {visual !== '3d' ? null : isolated ? (
                 <button className="chip flex-1" onClick={() => patch({ isolatedIds: null })}>
                   Show all
                 </button>
@@ -289,7 +290,7 @@ function SelectedPanel() {
       ) : (
         <>
           {hidden && <p className="mt-3 text-xs text-select">{hidden}</p>}
-          {!solid && !region && (
+          {visual === '3d' && !solid && !region && (
             <p className="mt-3 text-xs text-mute">
               {ids.length === 1
                 ? 'Not validated as a closed volume, so only Focus is available.'

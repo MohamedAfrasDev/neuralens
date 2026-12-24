@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { BrainEngine, viewPose, type Pose } from '@/engine/BrainEngine';
 import { WHITE_MATTER, WHITE_MATTER_ID } from '@/engine/section';
-import { DEFAULT_STATE, isolatedVolume, type ClipAxis, type ViewState } from '@/engine/state';
+import { DEFAULT_STATE, isHidden, isolatedVolume, type ClipAxis, type ViewState } from '@/engine/state';
 import { idsOf, structure } from '@/lib/anatomy';
 import { COMPARISONS } from '@/lib/compare';
 import { current, nodeAt, validPath } from '@/lib/graph';
@@ -18,6 +18,11 @@ import { ANCHORS, RELATIONS } from '@/lib/relations';
 import { labelOf } from '@/lib/part-info';
 import { scenarioById } from '@/lib/scenarios';
 import { useLab, type Module } from '@/lib/store';
+import { MAX_CONTEXT_LOSSES, probeWebGL, requestedMode } from '@/lib/visual-support';
+import { describeRegion } from '@/engine/regions';
+import { StaticBrain, type Shot } from './static-brain';
+
+const SEE_THROUGH = 0.15;
 
 const ASSETS = {
   modelUrl: '/assets/brain.glb',
@@ -32,6 +37,16 @@ const FACING: Record<ClipAxis, [string, string]> = {
   coronal: ['Seen from the front · patient right is screen-left', 'Seen from behind · patient right is screen-right'],
   axial: ['Seen from above · patient right is screen-right', 'Seen from below · patient right is screen-left'],
 };
+
+/** The same answer to a click or tap on either version of the brain. */
+function chooseRegion(id: string | null) {
+  const s = useLab.getState();
+  // While isolated, a click on empty space keeps the selection so Show all stays reachable.
+  if (s.module === 'scenarios') return s.set({ inspectId: id });
+  if (s.module !== 'explorer' || (!id && s.view.isolatedIds)) return;
+  s.patch({ selectedId: id === WHITE_MATTER_ID ? null : id, highlightIds: [] });
+  s.set(id ? { structureId: null } : { structureId: null, func: null });
+}
 
 /** The explorer's side panels and bars are fixed sizes, so its framing is worked out from them. */
 function explorerFraming(width: number, height: number, isolated: boolean) {
@@ -79,6 +94,11 @@ export default function BrainStage() {
   const { chapter, preview, func, explore } = useLab();
   const { lifePage, lifeLook, lifeMarks } = useLab();
   const sectionReady = useLab((s) => s.section.status === 'ready');
+  const visual = useLab((s) => s.visual);
+  const attempt = useLab((s) => s.attempt);
+  const losses = useRef(0);
+  /** Where the illustrated version draws, and from which direction. */
+  const shot = useRef<Shot>({ x: 0, y: 0, zoom: 1, pose: { ...viewPose('default') } });
 
   const scenario = scenarioById(scenarioId);
   const node = current(scenario, validPath(scenario, paths[scenarioId]));
@@ -122,7 +142,11 @@ export default function BrainStage() {
       const ends = activeLink && node.relations.includes(activeLink) ? [RELATIONS[activeLink].from, RELATIONS[activeLink].to] : null;
       const primary = ends ?? node.primary;
       const supporting = ends ? [...node.primary, ...node.supporting].filter((id) => !ends.includes(id)) : node.supporting;
-      return { ...base, cortexOpacity: cortex, highlightIds: idsOf(...primary), supportIds: idsOf(...supporting), selectedId: inspectId };
+      const shown = [idsOf(...primary), idsOf(...supporting)];
+      // Unless the reader has set it, the outer surface stays solid when everything marked is on it.
+      // Lines between areas are drawn over the surface, so they are no reason to open it.
+      const solid = cortex ?? (shown.flat().some(isHidden) ? SEE_THROUGH : 1);
+      return { ...base, cortexOpacity: solid, highlightIds: shown[0], supportIds: shown[1], selectedId: inspectId };
     }
     if (comparing) return base;
     if (living) {
@@ -136,7 +160,8 @@ export default function BrainStage() {
         ...(cut && { clip: { axis: 'sagittal', position: 0.5, flip: false }, sectionStyle: atlas ? 'regions' : 'blend', shadeInside: true }),
       };
     }
-    if (experimenting) return labBrain ? { ...base, cortexOpacity: 0.15, highlightIds: labBrain.primary, supportIds: labBrain.supporting } : base;
+    const hidden = !!labBrain && [...labBrain.primary, ...labBrain.supporting].some(isHidden);
+    if (experimenting) return labBrain ? { ...base, cortexOpacity: hidden ? SEE_THROUGH : 1, highlightIds: labBrain.primary, supportIds: labBrain.supporting } : base;
     return base;
   }, [lab, module, view, node, labBrain, understanding, experimenting, comparing, living, lifeLook, cortex, inspectId, activeLink, chapter, preview, cutAt, sectionReady]);
 
@@ -174,31 +199,59 @@ export default function BrainStage() {
     targets.current = new Map(callouts.map((c) => [c.name, c.ids]));
   });
 
+  // Registered first, so a view asked for in the same commit is not missed.
+  useEffect(() => {
+    const look = (e: Event) => {
+      shot.current.pose = (e as CustomEvent<Shot['pose']>).detail;
+    };
+    window.addEventListener('brain:look', look);
+    return () => window.removeEventListener('brain:look', look);
+  }, []);
+
   useEffect(() => {
     const { set } = useLab.getState();
+    const forced = requestedMode(window.location.search);
+    if (forced) return set({ visual: forced, visualReason: 'chosen' });
+    // An unsupported device is not asked to build a renderer at all.
+    if (!probeWebGL()) return set({ visual: 'static', visualReason: 'unsupported' });
     let engine: BrainEngine;
     try {
       engine = new BrainEngine(host.current!);
-    } catch (e) {
-      set({ error: `WebGL is unavailable: ${(e as Error).message}` });
-      return;
+    } catch {
+      return set({ visual: 'static', visualReason: 'failed' });
     }
     engineRef.current = engine;
-    set({ engine });
+    set({ engine, visual: '3d', visualReason: null, status: 'Starting' });
+    let disposed = false;
+    const close = () => {
+      if (disposed) return;
+      disposed = true;
+      engine.dispose();
+      engineRef.current = null;
+      set({ engine: null, report: null, regions: [] });
+    };
+    const canvas = host.current!.querySelector('canvas')!;
+    canvas.addEventListener('webglcontextlost', (e) => {
+      // Asking for it back; until then the illustrations stand in.
+      e.preventDefault();
+      if (disposed) return;
+      losses.current += 1;
+      engine.paused = true;
+      set({ visual: 'static', visualReason: 'lost' });
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      // Rebuilt from scratch: textures made on the lost context do not come back by themselves.
+      if (!disposed && losses.current < MAX_CONTEXT_LOSSES) set({ attempt: useLab.getState().attempt + 1 });
+    });
+    // Lets tools/render-fallback.mjs drive the model. Never part of a production build.
+    if (process.env.NODE_ENV !== 'production') (window as unknown as { __lab: typeof useLab }).__lab = useLab;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     engine.animate = !reduced;
     engine.setInteractive(false);
     engine.onHover = (id, x, y) => setHover(id ? { id, x, y } : null);
     engine.onSection = (status, message) => set({ section: { status, message } });
     engine.onCut = (cut) => set({ cut });
-    engine.onSelect = (id) => {
-      const s = useLab.getState();
-      // While isolated, a click on empty space keeps the selection so Show all stays reachable.
-      if (s.module === 'scenarios') return s.set({ inspectId: id });
-      if (s.module !== 'explorer' || (!id && s.view.isolatedIds)) return;
-      s.patch({ selectedId: id === WHITE_MATTER_ID ? null : id, highlightIds: [] });
-      s.set(id ? { structureId: null } : { structureId: null, func: null });
-    };
+    engine.onSelect = chooseRegion;
     // A volume that fails to load must not leave the open patch looking like an isolated solid.
     engine.onVolumeError = (id) => {
       const s = useLab.getState();
@@ -208,7 +261,9 @@ export default function BrainStage() {
       .load(ASSETS, (status) => set({ status }))
       .then((r) => set({ report: r, regions: engine.getRegions() }))
       .catch((e: Error) => {
-        if (e.name !== 'AbortError') set({ error: e.message });
+        if (e.name === 'AbortError') return;
+        close();
+        set({ visual: 'static', visualReason: 'failed' });
       });
 
     const abort = new AbortController();
@@ -251,16 +306,30 @@ export default function BrainStage() {
     return () => {
       abort.abort();
       flight.current?.kill();
-      engine.dispose();
-      engineRef.current = null;
-      set({ engine: null, report: null, regions: [] });
+      close();
     };
-  }, []);
+  }, [attempt]);
+
+  // Without the model, the region list the explorer searches comes from its manifest.
+  useEffect(() => {
+    if (visual === '3d') return;
+    const abort = new AbortController();
+    // Cut pictures are ready-made, so the story and toolbar need not wait for a section download.
+    useLab.getState().set({ section: { status: 'ready' } });
+    fetch(ASSETS.manifestUrl, { signal: abort.signal })
+      .then((r) => r.json() as Promise<{ meshes: { id: string }[] }>)
+      .then(({ meshes }) => useLab.getState().set({ regions: meshes.map((m) => describeRegion(m.id)) }))
+      .catch(() => {});
+    return () => {
+      abort.abort();
+      useLab.getState().set({ section: { status: 'idle' } });
+    };
+  }, [visual]);
 
   // The story drives the camera until the laboratory opens.
   useEffect(() => {
     const engine = engineRef.current;
-    if (!engine || !report) return;
+    if (visual === '3d' && (!engine || !report)) return;
     const ease = gsap.parseEase('power2.inOut');
     const apply = () => {
       const { lab, module, preview, view } = useLab.getState();
@@ -269,7 +338,8 @@ export default function BrainStage() {
       const { clientWidth: width, clientHeight: height } = host.current;
       if (lab) {
         const f = frame.current;
-        engine.setFraming(f.x, f.y, f.zoom);
+        Object.assign(shot.current, { x: f.x, y: f.y, zoom: f.zoom });
+        engine?.setFraming(f.x, f.y, f.zoom);
         return;
       }
       const from = Math.min(CHAPTERS.length - 2, Math.floor(story.s));
@@ -286,11 +356,14 @@ export default function BrainStage() {
       const still = 1 - gsap.utils.clamp(0, 1, story.s / 0.5);
       // A camera flight from a button press has finished its job once the story moves the camera.
       flight.current?.kill();
-      engine.setPose({
+      const pose = {
         azimuth: a.pose.azimuth + turn * t + story.px * 16 * still,
         elevation: mix(a.pose.elevation, b.pose.elevation, t) + story.py * 10 * still,
-      });
-      engine.setFraming(mix(a.frame.x, b.frame.x, t), mix(a.frame.y, b.frame.y, t), mix(a.frame.zoom, b.frame.zoom, t));
+      };
+      const [x, y, zoom] = [mix(a.frame.x, b.frame.x, t), mix(a.frame.y, b.frame.y, t), mix(a.frame.zoom, b.frame.zoom, t)];
+      Object.assign(shot.current, { x, y, zoom, pose });
+      engine?.setPose(pose);
+      engine?.setFraming(x, y, zoom);
       // Labels may go anywhere the brain can be.
       area.current = { left: 0, top: 64, right: width, bottom: width < 1024 ? height * 0.46 : height };
     };
@@ -300,7 +373,7 @@ export default function BrainStage() {
       const f = frame.current;
       const { lab, preview, section, cut } = useLab.getState();
       const clip = lab ? null : cutPosition(story.s);
-      if (!lab && story.s > 1.6 && story.s < 4) engine.preloadSection();
+      if (!lab && story.s > 1.6 && story.s < 4) engine?.preloadSection();
       // Never a hollow surface clip: the plane waits until the capped section has loaded.
       const usable = section.status === 'ready' ? clip : null;
       if (usable !== cutRef.current) {
@@ -316,7 +389,7 @@ export default function BrainStage() {
     return () => {
       gsap.ticker.remove(tick);
     };
-  }, [report]);
+  }, [report, visual]);
 
   const isolated = effective.isolatedIds !== null;
 
@@ -410,12 +483,12 @@ export default function BrainStage() {
 
   // Fly to the view that suits the current module or moment.
   useEffect(() => {
-    if (!report || !lab) return;
+    if ((!report && visual === '3d') || !lab) return;
     if (module === 'explorer' && useLab.getState().view.clip.axis) return;
     if (module === 'lifestyle' && lifeLook.cut) return;
     const chosen = module === 'explorer' && explore === 'function' && func ? functionById(func).view : null;
     window.dispatchEvent(new CustomEvent('brain:look', { detail: chosen ?? (typeof look === 'string' ? viewPose(look) : look) }));
-  }, [module, node, lab, report, look, func, explore, lifeLook.cut]);
+  }, [module, node, lab, report, look, func, explore, lifeLook.cut, visual]);
 
   // Callouts follow their structure on every rendered frame.
   useEffect(() => {
@@ -463,7 +536,7 @@ export default function BrainStage() {
 
   return (
     <>
-      <div aria-hidden className="fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#e4e2dc_0%,#c6c3bb_88%)]" />
+      <div aria-hidden className="fixed inset-0 z-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_44%,#fffaf1_0%,transparent_70%),radial-gradient(ellipse_70%_60%_at_12%_8%,#ffd9bd_0%,transparent_65%),radial-gradient(ellipse_75%_70%_at_92%_96%,#b9dfe0_0%,transparent_65%),linear-gradient(150deg,#f8e9da_0%,#ece3ee_55%,#d9e4ec_100%)]" />
       {/* White paper behind the first two chapters. It scrolls with them, under the brain, so the brain is never
           cut by an edge. Heights follow the sections in story.tsx: 100svh, then 170svh. */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[270svh]">
@@ -472,15 +545,26 @@ export default function BrainStage() {
         <div className="absolute inset-x-0 bottom-0 h-[34svh] bg-gradient-to-b from-ink to-transparent" />
       </div>
       {/* Evening light for the 24-hour explorer, which sets --night. */}
-      <div aria-hidden className="fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#cfd3dc_0%,#a3acc0_88%)]" style={{ opacity: 'var(--night, 0)' }} />
+      <div aria-hidden className="fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#c9c8e8_0%,#8b8fc0_90%)]" style={{ opacity: 'var(--night, 0)' }} />
       <div
         ref={host}
-        role="img"
-        aria-label={shownNames ? `3D model of a human brain. Marked: ${shownNames}.` : '3D model of a human brain.'}
-        className={`fixed inset-0 z-0 ${
-          lab ? '' : 'pointer-events-none'
-        }`}
+        role={visual === '3d' ? 'img' : undefined}
+        aria-label={visual !== '3d' ? undefined : shownNames ? `3D model of a human brain. Marked: ${shownNames}.` : '3D model of a human brain.'}
+        className={`fixed inset-0 z-0 ${lab ? '' : 'pointer-events-none'} ${visual === '3d' ? '' : 'invisible'}`}
       />
+      {visual === 'static' && (
+        <StaticBrain
+          state={effective}
+          shot={shot}
+          callouts={callouts}
+          labels={labels}
+          area={area}
+          comparing={comparing}
+          slots={slots}
+          marks={marks}
+          onSelect={chooseRegion}
+        />
+      )}
       <div aria-hidden className="pointer-events-none fixed inset-0 z-[5] overflow-hidden">
         {callouts.map(({ name: id }) => (
           <div

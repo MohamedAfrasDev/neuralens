@@ -20,7 +20,7 @@ export const ACTIVITY: Record<Activity, { label: string; icon: IconName; colour:
   sleep: { label: 'Sleep', icon: 'bed', colour: 'bg-[#d5d9e8]' },
   test: { label: 'Attention task', icon: 'target', colour: 'bg-[#f0d6e4]' },
   done: { label: 'Completed', icon: 'check', colour: 'bg-panel border border-anatomy/25' },
-  free: { label: 'Unallocated', icon: 'blank', colour: 'bg-[repeating-linear-gradient(45deg,#e8e5df_0_4px,#fff_4px_8px)]' },
+  free: { label: 'Unallocated', icon: 'blank', colour: 'bg-[repeating-linear-gradient(45deg,#f1e6da_0_4px,#fff_4px_8px)]' },
 };
 
 export const activityOf = (task: Task, chapter: string): Activity =>
@@ -59,7 +59,7 @@ export function Tracks({ scenario, paths, position, max, after, onSeek }: Props)
       <div className="grid grid-cols-[1.75rem_1fr] items-center gap-x-2 gap-y-1">
         {rows.map(({ side, blocks }) => (
           <div key={side} className="contents">
-            <span className={`grid size-7 place-items-center font-serif text-[15px] italic text-white ${side === 'a' ? 'bg-[#8c3f1f]' : 'bg-[#1d4b57]'}`}>{side.toUpperCase()}</span>
+            <span className={`grid size-7 place-items-center font-serif text-[15px] italic text-white ${side === 'a' ? 'bg-[#b3381a]' : 'bg-[#0a626e]'}`}>{side.toUpperCase()}</span>
             <ol className="relative h-11" aria-label={`Events in path ${side.toUpperCase()}`}>
               {blocks.map((b) => {
                 const now = position >= b.start && (position < b.end || (position >= max && b.end === max));

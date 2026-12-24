@@ -3,6 +3,7 @@
  * one activity, or two that a person can really do together. Nothing here says a day is good or bad.
  */
 import type { VisualizationDefinition } from './types';
+import type { Moved, Purpose } from '@/lib/routine';
 
 export const DAY = 1440;
 export const STEP = 15;
@@ -53,7 +54,7 @@ export const KINDS: Record<Kind, KindInfo> = {
     b('Keeping balance', 'The cerebellum helps time and correct each step.', 'move-cerebellum', ['balance'], ['motor'], { azimuth: -140, elevation: 0 }),
   ] },
   sport: { name: 'Sport or exercise', icon: 'volleyball', colour: '#1d4b7a', metric: 'movement', usual: 60, learn: { label: 'Learn about sport', hash: '#/lifestyle/move/sport' }, beats: [
-    b('Watch, choose, act', 'You follow the game and pick what to do next.', 'skill-plasticity', ['attention', 'goals'], ['seeing'], { azimuth: -50, elevation: 36 }),
+    b('Choosing and adjusting', 'Your brain sends the movements and keeps correcting them as you go.', 'move-cerebellum', ['motor', 'balance'], ['seeing'], { azimuth: -50, elevation: 36 }),
     b('Working harder', 'Your heart beats faster and blood flow to the brain changes.', 'move-flow', ['motor', 'body'], ['awake'], { azimuth: -75, elevation: 18 }),
     b('Practised moves', 'Actions you repeat need less and less thought.', 'skill-plasticity', ['habits'], ['balance', 'motor'], { azimuth: -95, elevation: 10 }),
   ] },
@@ -69,7 +70,7 @@ export const KINDS: Record<Kind, KindInfo> = {
     b('Marks become words', 'A part of the visual system learned to recognise words.', 'learn-reading', ['reading'], ['seeing'], { azimuth: -80, elevation: -16 }),
     b('Words become meaning', 'Language areas join the words together.', 'people-language', ['hearing', 'speech'], ['reading']),
   ] },
-  scrolling: { name: 'Scrolling', icon: 'smartphone', colour: '#8c3f1f', metric: 'scrolling', usual: 45, learn: { label: 'Learn about scrolling', hash: '#/lifestyle/focus/scrolling' }, beats: [
+  scrolling: { name: 'Scrolling', icon: 'smartphone', colour: '#b3381a', metric: 'scrolling', usual: 45, learn: { label: 'Learn about scrolling', hash: '#/lifestyle/focus/scrolling' }, beats: [
     b('Something new', 'Each swipe brings a new picture, and your attention follows.', 'attention-systems', ['seeing', 'attention'], [], { azimuth: -35, elevation: 24 }),
     b('Worth another look?', 'Your brain learns what is worth seeking again. That is true of many things, not only phones.', 'reward-circuit', ['reward'], ['goals', 'habits'], { azimuth: -110, elevation: 4 }),
   ] },
@@ -218,6 +219,53 @@ export function limitScrolling(list: readonly RoutineActivity[], total: number):
     }
   }
   return sorted(out);
+}
+
+/** What a purpose given to freed time looks like in a day. "Other" has no kind, so it stays unallocated. */
+const PURPOSE_KIND: Partial<Record<Purpose, Kind>> = { Movement: 'walk', 'Study or work': 'study', Rest: 'rest', Reading: 'reading', 'Social time': 'social', Hobbies: 'hobby' };
+
+/**
+ * Puts purposes into the minutes that cutting scrolling freed, so tables, charts and timelines all read one
+ * schedule. Only freed minutes are filled, and never on top of something that cannot share the time.
+ */
+export function redistribute(original: readonly RoutineActivity[], limited: readonly RoutineActivity[], moved: Moved) {
+  const gaps = original
+    .filter((x) => x.kind === 'scrolling')
+    .flatMap((x) => {
+      const kept = limited.find((y) => y.id === x.id)?.duration ?? 0;
+      return kept < x.duration ? [{ start: x.start + kept, duration: x.duration - kept }] : [];
+    })
+    .sort((p, q) => p.start - q.start);
+  const list = [...limited];
+  let unplaced = 0;
+  for (const [purpose, minutes] of Object.entries(moved) as [Purpose, number][]) {
+    let left = snap(minutes);
+    const kind = PURPOSE_KIND[purpose];
+    for (const gap of kind ? gaps : []) {
+      const duration = Math.min(left, gap.duration);
+      if (duration < STEP) continue;
+      const item = { id: newId(list), kind: kind!, start: gap.start, duration };
+      if (!fits(list, item)) continue;
+      list.push(item);
+      gap.start += duration;
+      gap.duration -= duration;
+      left -= duration;
+    }
+    if (kind) unplaced += left;
+  }
+  return { list: sorted(list), unplaced };
+}
+
+/** The difference between two routines in one sentence, worked out and never typed in. */
+export function difference(what: string, a: number, b: number, days: number): string {
+  if (days === 0) return 'Day zero: nothing has added up yet.';
+  const total = (b - a) * days;
+  const span = `over ${days} ${days === 1 ? 'day' : 'days'}`;
+  const thing = what.toLowerCase();
+  if (!total) return `The same ${thing} ${span}.`;
+  const size = Math.abs(total);
+  if (size % 60) return `${Math.floor(size / 60) ? `${Math.floor(size / 60)} h ` : ''}${size % 60} min ${total < 0 ? 'less' : 'more'} ${thing} ${span}.`;
+  return `${size / 60} ${total < 0 ? 'fewer' : 'more'} ${size === 60 ? 'hour' : 'hours'} of ${thing} ${span}.`;
 }
 
 /** 0 by day, 1 at night, easing over dawn and dusk. A picture of the light outside, nothing more. */

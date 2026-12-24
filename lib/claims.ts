@@ -177,9 +177,9 @@ const SCENARIO_STUDIES = {
     authors: 'Yoo, Gujar, Hu, Jolesz & Walker', year: 2007,
     title: 'The human emotional brain without sleep: a prefrontal amygdala disconnect',
     journal: 'Current Biology', doi: '10.1016/j.cub.2007.08.007',
-    design: 'Functional MRI comparison of sleep-deprived and rested people.',
-    population: 'Healthy study participants.',
-    findings: 'After sleep deprivation, amygdala responses to negative images and coupling with prefrontal cortex differed, as the title describes.',
+    design: 'Imaging study. We could check only the title.',
+    population: 'Not described here: we could check only the title.',
+    findings: 'As the title states, the connection between the prefrontal cortex and the amygdala was disrupted without sleep.',
     limitations: 'One imaging study of acute sleep loss. Only the title-level finding is used here.',
     interval: null,
   }),
@@ -258,11 +258,11 @@ export const CLAIMS: Claim[] = [
   claim('sequence-errors', ['focus'], 'experiment', 'altmann', 'Interruptions of a few seconds doubled or tripled errors in keeping one’s place in a sequence of steps.'),
   claim('interrupt-stress', ['focus', 'switching'], 'experiment', 'mark', 'Interrupted work was finished faster with similar quality, at the price of more stress and effort.'),
   claim('restriction-accumulates', ['sleep'], 'experiment', 'vandongen', 'With 4 or 6 hours in bed for 14 nights, performance deficits accumulated while felt sleepiness rose much less.'),
-  claim('restriction-dose', ['sleep'], 'experiment', 'belenky', 'Over 7 days, shorter time in bed led to slower responses and more lapses; 9 hours stayed at baseline.'),
+  claim('restriction-dose', ['sleep'], 'experiment', 'belenky', 'Over 7 days, 3 to 7 hours in bed slowed responses, and lapses rose at 3 and 5 hours; 9 hours stayed at baseline.'),
   claim('lapses', ['sleep'], 'experiment', 'lim', 'Short-term total sleep deprivation affects lapses of simple attention most.'),
-  claim('sleep-emotion', ['sleep'], 'experiment', 'yoo', 'One imaging study found an altered amygdala and prefrontal response to negative images after sleep deprivation.'),
+  claim('sleep-emotion', ['sleep'], 'experiment', 'yoo', 'One imaging study reported a disrupted link between the prefrontal cortex and the amygdala after sleep deprivation.'),
   claim('sleep-review', ['sleep'], 'mechanism', 'krause', 'Sleep loss affects attention, memory, reward and emotion.'),
-  claim('seven-hours', ['sleep'], 'association', 'watson', 'Experts recommend that adults regularly sleep 7 hours or more.'),
+  claim('seven-hours', ['sleep'], 'guidance', 'watson', 'Experts recommend that adults regularly sleep 7 hours or more.'),
 ];
 
 const ALL = new Map<string, Claim>([...CLAIMS, ...LIFE_CLAIMS].map((c) => [c.id, c]));

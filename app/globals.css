@@ -1,14 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* A printed anatomy monograph: paper, ink, hairlines, and two pigments. */
+/* A specimen under gallery light: warm paper, indigo ink, coral and peacock pigments, and a gilt edge. */
 @theme {
-  --color-ink: #f4f2ed;
-  --color-panel: #fbfaf7;
-  --color-anatomy: #17191d;
-  --color-accent: #1d4b57;
-  --color-select: #8c3f1f;
-  --color-mute: #4c4b46;
+  --color-ink: #fbf6ee;
+  --color-panel: #fffdf9;
+  --color-anatomy: #181a33;
+  --color-accent: #0a626e;
+  --color-select: #b3381a;
+  --color-mute: #4b4860;
+  --color-gold: #e3a13b;
   --radius-xs: 1px;
   --radius-sm: 2px;
   --radius-md: 2px;
@@ -47,8 +48,9 @@ nav[aria-label="Main"] button {
 }
 
 nav[aria-label="Main"] button[aria-current="page"] {
+  color: var(--color-select);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 2px;
   text-underline-offset: 8px;
 }
 
@@ -57,7 +59,7 @@ h1, h2, h3 {
 }
 
 ::selection {
-  background: rgb(140 63 31 / 0.18);
+  background: rgb(227 161 59 / 0.35);
 }
 
 summary {
@@ -76,15 +78,18 @@ input[type="checkbox"] {
 
 @layer base {
   * {
-    border-color: rgb(28 35 48 / 0.12);
+    border-color: rgb(52 44 92 / 0.12);
   }
 }
 
 @layer components {
   .glass {
-    border: 1px solid rgb(23 25 29 / 0.14);
+    border: 1px solid rgb(52 44 92 / 0.14);
     border-radius: 2px;
-    background: rgb(251 250 247 / 0.97);
+    background: rgb(255 253 249 / 0.94);
+    /* Lifted off the stage, with a fine gilt edge along the top. */
+    border-top-color: var(--color-gold);
+    box-shadow: 0 1px 2px rgb(52 44 92 / 0.06), 0 18px 40px -22px rgb(52 44 92 / 0.35);
   }
   /* A running head, as in a book. */
   .eyebrow {
@@ -95,7 +100,7 @@ input[type="checkbox"] {
   }
   .chip {
     min-height: 44px;
-    border: 1px solid rgb(23 25 29 / 0.2);
+    border: 1px solid rgb(52 44 92 / 0.2);
     border-radius: 2px;
     padding: 5px 12px;
     font-size: 13px;
@@ -103,18 +108,20 @@ input[type="checkbox"] {
   }
   .chip:hover:not(:disabled) {
     border-color: var(--color-anatomy);
+    background: rgb(227 161 59 / 0.12);
   }
   .chip[aria-pressed="true"] {
     border-color: var(--color-anatomy);
-    background: var(--color-anatomy);
+    background: linear-gradient(135deg, #322f66, var(--color-anatomy));
     color: var(--color-ink);
+    box-shadow: inset 0 -2px 0 var(--color-gold);
   }
   .chip:disabled {
     opacity: 0.4;
   }
   .scroll-thin {
     scrollbar-width: thin;
-    scrollbar-color: rgb(28 35 48 / 0.22) transparent;
+    scrollbar-color: rgb(52 44 92 / 0.22) transparent;
     overscroll-behavior: contain;
   }
 }
@@ -157,4 +164,16 @@ input[type="checkbox"] {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Particles in the lesson drawings move only while asked to. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-playing] .flow {
+    animation: drift 2.4s ease-in-out infinite;
+  }
+}
+@keyframes drift {
+  from { transform: translate(0, 0); opacity: 0.2; }
+  20%, 80% { opacity: 1; }
+  to { transform: translate(var(--dx), var(--dy)); opacity: 0.2; }
 }
