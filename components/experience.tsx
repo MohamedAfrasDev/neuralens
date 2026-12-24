@@ -64,13 +64,15 @@ export function Experience() {
   const root = useRef<HTMLElement>(null);
   const lab = useLab((s) => s.lab);
   const current = useLab((s) => s.module);
-  const ready = useLab((s) => s.report !== null);
+  const ready = useLab((s) => s.report !== null || s.visual !== '3d');
   const status = useLab((s) => s.status);
-  const error = useLab((s) => s.error);
+  const visual = useLab((s) => s.visual);
   const View = VIEWS[current];
   const science = useLab((s) => s.science);
   const comparing = useLab((s) => s.module === 'scenarios' && s.mode === 'compare');
   const comparingDays = useLab((s) => s.module === 'lifestyle' && s.lifePage === 'compare');
+  // Food lessons are workspaces with their own centre, so the small-screen sheet takes the whole window.
+  const workspace = useLab((s) => s.module === 'lifestyle' && (s.lifePage === 'eat' || s.lifePage === 'progress'));
   const go = (id: Module) => (lab ? useLab.getState().set({ module: id }) : enter(id));
 
   // One controller for the whole story: the scroll position becomes a chapter position, which the
@@ -169,7 +171,7 @@ export function Experience() {
   }
 
   return (
-    <main ref={root} style={{ '--reveal': 0 } as React.CSSProperties}>
+    <main ref={root} data-visual={visual} style={{ '--reveal': 0 } as React.CSSProperties}>
       <BrainStage />
       <AccountSync />
 
@@ -224,12 +226,11 @@ export function Experience() {
         </button>
       </header>
 
-      <Story enter={enter} ready={ready} status={error ? '' : status} />
+      <Story enter={enter} ready={ready} status={status} />
 
-      {error && (
-        <p role="alert" className={`glass fixed left-1/2 z-40 ${lab ? 'bottom-2' : 'top-16'} w-max max-w-[92vw] -translate-x-1/2 px-4 py-2 text-center text-[13px]`}>
-          The 3D brain picture cannot be shown on this device. Everything it shows is also written out in words.
-          <span className="block text-[11.5px] text-mute">{error}</span>
+      {visual === 'text' && (
+        <p role="status" className={`glass fixed left-1/2 z-40 ${lab ? 'bottom-2' : 'top-16'} w-max max-w-[92vw] -translate-x-1/2 px-4 py-2 text-center text-[13px]`}>
+          You’re viewing the words-only version. Everything the brain pictures show is written out.
         </p>
       )}
 
@@ -248,7 +249,7 @@ export function Experience() {
         ) : (
         <div
           key={current}
-          className={`rv-up scroll-thin absolute inset-x-0 bottom-0 flex h-[50%] flex-col gap-3 [@media(max-height:520px)]:h-[75%] overflow-y-auto overflow-x-hidden p-3 lg:contents ${
+          className={`rv-up scroll-thin absolute inset-x-0 bottom-0 flex flex-col gap-3 ${workspace ? 'top-16 max-lg:bg-ink' : 'h-[50%] [@media(max-height:520px)]:h-[75%]'} overflow-y-auto overflow-x-hidden p-3 lg:contents ${
             lab ? 'pointer-events-auto' : ''
           }`}
         >

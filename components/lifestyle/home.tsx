@@ -14,7 +14,6 @@ export function LifestyleHome() {
   const chosen = CATEGORIES.find((c) => c.id === preview);
   useBrain(chosen?.visual ?? null);
   const extra = [
-    { page: 'day', icon: 'sun', title: 'Explore a day in your brain', text: 'Play 24 hours, from waking to sleep.' },
     { page: 'plan', icon: 'route', title: plan ? 'Open your lifestyle plan' : 'Build a personal lifestyle plan', text: 'Choose small things to try.' },
   ] as const;
   return (
@@ -23,7 +22,12 @@ export function LifestyleHome() {
         <p className="eyebrow">Lifestyle Lab</p>
         <h1 className="mt-2 font-serif text-[clamp(1.8rem,2.6vw,2.6rem)] font-light leading-[1.05]">How does your everyday life affect your brain?</h1>
         <p className="mt-3 text-[15.5px] leading-relaxed">Pick something you do every day. See which parts of the brain it is about, and what research can and cannot tell us.</p>
-        <div className="mt-4">
+        <button onClick={() => goTo('day')} className="mt-4 flex w-full items-center gap-3 bg-anatomy p-3 text-left text-ink hover:bg-accent">
+          <LifeIcon name="sun" className="size-7 shrink-0" />
+          <span><span className="block text-[12px] uppercase tracking-wide opacity-80">Start here</span><span className="block font-serif text-[21px] leading-tight">Explore a day in your brain ›</span><span className="block text-[13px] opacity-90">Play 24 hours. Open any activity to learn what it involves.</span></span>
+        </button>
+        <p className="mt-2 text-[13px] text-mute">Or pick a chapter, and try things out.</p>
+        <div className="mt-3">
           {extra.map((e) => (
             <button key={e.page} onClick={() => goTo(e.page)} className="group flex w-full items-center gap-3 border-t border-anatomy/20 py-3 text-left">
               <LifeIcon name={e.icon} className="size-6" />

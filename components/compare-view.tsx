@@ -25,13 +25,13 @@ import { ClaimNote, ModeTabs, pickScenario } from './scenario-parts';
 import { Icon } from './icons';
 
 const SIDES: PatternId[] = ['a', 'b'];
-const DOT: Record<PatternId, string> = { a: 'bg-[#8c3f1f]', b: 'bg-[#1d4b57]' };
+const DOT: Record<PatternId, string> = { a: 'bg-[#b3381a]', b: 'bg-[#0a626e]' };
 const SEGMENT: Record<Segment['id'], string> = {
   sleep: 'bg-[#8d97b0]',
   study: 'bg-[#4f7d5c]',
-  scroll: 'bg-[#8c3f1f]',
+  scroll: 'bg-[#b3381a]',
   other: 'bg-[#b7ac98]',
-  free: 'bg-[repeating-linear-gradient(45deg,#e8e5df_0_4px,#fff_4px_8px)]',
+  free: 'bg-[repeating-linear-gradient(45deg,#f1e6da_0_4px,#fff_4px_8px)]',
 };
 const card = 'glass pointer-events-auto';
 
@@ -79,7 +79,7 @@ function DayBar({ segments, label, plan = [] }: { segments: Segment[]; label: st
       </div>
       <div className="mt-1 flex h-6 overflow-hidden rounded-md border border-anatomy/15" role="group" aria-label={`${label}: a 24-hour day`}>
         {given.map((g) => (
-          <span key={g.purpose} title={`${g.purpose}: ${duration(g.minutes)}`} className="truncate bg-[#5b4b8a] text-center text-[10px] leading-6 text-white" style={{ width: `${(g.minutes / DAY) * 100}%` }}>
+          <span key={g.purpose} title={`${g.purpose}: ${duration(g.minutes)}`} className="truncate bg-[#5a3fa0] text-center text-[10px] leading-6 text-white" style={{ width: `${(g.minutes / DAY) * 100}%` }}>
             {g.minutes >= 90 ? g.purpose : ''}
           </span>
         ))}
@@ -108,7 +108,7 @@ function DayBar({ segments, label, plan = [] }: { segments: Segment[]; label: st
 }
 
 export function CompareView() {
-  const { scenarioId, timeline, values, set, lab, inspectId, regions, ownPatterns, science, system, moved, error } = useLab();
+  const { scenarioId, timeline, values, set, lab, inspectId, regions, ownPatterns, science, system, moved, visual } = useLab();
   // Whether each path ends when its work does, or both are given the same clock time.
   const [basis, setBasis] = useState<'task' | 'time'>('task');
   const scenario = scenarioById(scenarioId);
@@ -248,7 +248,7 @@ export function CompareView() {
                     {title(side)}
                   </h3>
                   <div ref={side === 'a' ? slotA : slotB} className="relative grid h-[clamp(150px,26vh,380px)] place-items-center rounded-2xl border border-anatomy/10">
-                    {error && <p className="px-4 text-center text-[14px]">Would be lit: {at.node.primary.map((id) => AREAS[id].tag).join(', ')}.</p>}
+                    {visual === 'text' && <p className="px-4 text-center text-[14px]">Would be lit: {at.node.primary.map((id) => AREAS[id].tag).join(', ')}.</p>}
                   </div>
                   <p className={`${card} px-3 py-1.5 text-center text-[13px]`} aria-live="polite">
                     {at.over ? <strong>Session completed</strong> : plainStep(scenarioId, at.node.id).headline}
@@ -312,7 +312,7 @@ export function CompareView() {
 
         {nameOfInspected && (
           <p className={`${card} flex items-center gap-2 self-center px-3 py-1.5 text-[12px]`} role="status">
-            <span aria-hidden className="size-2.5 rounded-full bg-[#6a4c93]" />
+            <span aria-hidden className="size-2.5 rounded-full bg-[#6d45b0]" />
             Selected: {nameOfInspected}
             <button className="text-mute underline" onClick={() => set({ inspectId: null })}>
               Clear

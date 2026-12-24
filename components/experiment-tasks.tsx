@@ -115,7 +115,7 @@ function Reaction({ onDone }: TaskProps) {
     );
 
   return (
-    <button onPointerDown={press} className={`${big} ${phase === 'go' ? '!bg-accent text-ink' : ''}`}>
+    <button onPointerDown={press} onClick={(e) => e.detail === 0 && press()} className={`${big} ${phase === 'go' ? '!bg-accent text-ink' : ''}`}>
       <span className="font-serif text-2xl">
         {phase === 'wait' && 'Wait for the light…'}
         {phase === 'go' && 'Now!'}
@@ -216,19 +216,19 @@ function Memory({ onDone }: TaskProps) {
   if (!order.length) return <button className={primary} onClick={() => next(3)}>Start</button>;
   return (
     <>
-      <div className="mx-auto grid max-w-64 grid-cols-3 gap-2">
+      <div className="mx-auto grid w-[min(100%,34rem,calc(100svh-13rem))] grid-cols-3 gap-3 sm:gap-4">
         {Array.from({ length: 9 }, (_, i) => (
           <button
             key={i}
             aria-label={`Square ${i + 1}${lit === i ? ', lit' : ''}`}
             onClick={() => tap(i)}
-            className={`aspect-square rounded-lg border border-anatomy/10 transition-colors active:bg-accent/60 ${
-              lit === i ? 'bg-select shadow-[0_0_24px_#8c3f1f]' : 'bg-ink/70'
+            className={`aspect-square rounded-lg border-2 transition-colors active:bg-accent/60 ${
+              lit === i ? 'border-select bg-select shadow-[0_0_32px_#b3381a]' : 'border-accent/45 bg-accent/10'
             }`}
           />
         ))}
       </div>
-      <p role="status" className="mt-3 text-center text-[13px] text-mute">
+      <p role="status" className="mt-4 text-center text-lg text-mute">
         {watching ? 'Watch…' : `Your turn · ${entered} of ${order.length}`}
       </p>
     </>

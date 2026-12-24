@@ -43,8 +43,8 @@ const TURNS = [['left side', 'left'], ['front', 'anterior'], ['right side', 'rig
 /** Turning without dragging, for keyboards, switches and anyone who finds dragging hard. */
 export function TurnButton({ className }: { className: string }) {
   const [at, setAt] = useState(0);
-  const error = useLab((s) => s.error);
-  if (error) return null;
+  const textOnly = useLab((s) => s.visual === 'text');
+  if (textOnly) return null;
   const [name, next] = TURNS[(at + 1) % TURNS.length];
   return (
     <button
@@ -52,7 +52,7 @@ export function TurnButton({ className }: { className: string }) {
       aria-label={`Turn the brain. Next: ${name}`}
       onClick={() => {
         setAt(at + 1);
-        window.dispatchEvent(new CustomEvent('brain:look', { detail: viewPose(next) }));
+        window.dispatchEvent(new CustomEvent('brain:look', { detail: { ...viewPose(next), chosen: true } }));
       }}
     >
       Turn
@@ -62,20 +62,27 @@ export function TurnButton({ className }: { className: string }) {
 
 /** How to look at the brain. It changes the picture only, never the lesson. */
 export function ViewerBar({ className = '' }: { className?: string }) {
-  const { lifeLook: look, set, labBrain, error, science } = useLab();
+  const { lifeLook: look, set, labBrain, visual, science } = useLab();
   const change = (p: Partial<typeof look>) => set({ lifeLook: { ...look, ...p } });
   const solid = (look.opacity ?? labBrain?.opacity ?? 1) === 1;
-  if (error) return null;
+  if (visual === 'text') return null;
   const button = 'min-h-11 px-3 text-[13px] max-sm:px-1.5 max-sm:text-[12px] hover:bg-anatomy/10 aria-pressed:bg-anatomy aria-pressed:text-ink';
   return (
     <div data-dock="bottom" className={`rv-up order-first shrink-0 lg:pointer-events-none lg:absolute lg:bottom-4 ${className}`}>
       <div role="toolbar" aria-label="How to look at the brain" className="glass mx-auto flex w-fit max-w-full flex-wrap justify-center lg:pointer-events-auto">
-        <button className={button} aria-pressed={!solid && !look.cut} onClick={() => change({ opacity: solid || look.cut ? 0.15 : 1, cut: false })}>
-          See inside
-        </button>
-        <button className={button} aria-pressed={look.cut} onClick={() => change({ cut: !look.cut })}>
-          Cut in half
-        </button>
+        {/* One of three ways of looking. The lesson picks one; the reader can change it. */}
+        <div role="group" aria-label="View" className="flex">
+          <button className={button} aria-pressed={solid && !look.cut} onClick={() => change({ opacity: 1, cut: false })}>
+            Surface
+          </button>
+          <button className={button} aria-pressed={!solid && !look.cut} onClick={() => change({ opacity: 0.15, cut: false })}>
+            Inside
+          </button>
+          <button className={button} aria-pressed={look.cut} onClick={() => change({ cut: true })}>
+            Cut
+          </button>
+        </div>
+        <span aria-hidden className="mx-1 w-px self-stretch bg-anatomy/15" />
         <button className={button} aria-pressed={look.atlas} onClick={() => change({ atlas: !look.atlas })}>
           {science ? 'Atlas colours' : 'Colour map'}
         </button>
@@ -176,6 +183,11 @@ export function Strategies({ ids }: { ids: string[] }) {
               >
                 {added ? <Icon name="check" /> : '+'} {plan ? (added ? 'In your plan' : 'Add to my plan') : added ? 'Chosen for a plan' : 'Choose for a plan'}
               </button>
+              {added && !plan && (
+                <button className="ml-2 min-h-11 text-accent underline underline-offset-2" onClick={() => goTo('plan')}>
+                  Make my plan now ›
+                </button>
+              )}
             </li>
           );
         })}

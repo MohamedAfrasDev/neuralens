@@ -1,4 +1,5 @@
 /** The one place where a lesson becomes something the brain shows. Pure, so it can be tested. */
+import { isHidden } from '@/engine/state';
 import type { LabBrain } from '../store';
 import { system } from './systems';
 import type { VisualizationDefinition } from './types';
@@ -26,7 +27,7 @@ export function brainFor(visual: VisualizationDefinition, science: boolean, focu
     primary: lead.flatMap((id) => system(id).ids),
     supporting: rest.flatMap((id) => system(id).ids),
     relations: [],
-    // The outer surface only turns to glass when something inside has to be seen.
-    opacity: all.some((id) => system(id).deep) ? GHOST : 1,
+    // The outer surface only turns to glass when something hidden has to be seen.
+    opacity: all.some((id) => system(id).ids.some(isHidden)) ? GHOST : 1,
   };
 }

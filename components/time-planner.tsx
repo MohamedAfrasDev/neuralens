@@ -27,7 +27,7 @@ export function TimePlanner({ freed, moved, onChange }: { freed: number; moved: 
       </p>
       <div className="mt-2 flex h-9 overflow-hidden rounded-lg border border-anatomy/20" role="img" aria-label={`Freed time: ${[...given.filter((g) => g.minutes).map((g) => `${g.purpose} ${duration(g.minutes)}`), `unallocated ${duration(unallocated)}`].join(', ')}`}>
         {given.map((g) => g.minutes > 0 && <span key={g.purpose} className={COLOUR[g.purpose]} style={{ width: `${(g.minutes / freed) * 100}%` }} />)}
-        <span className="flex-1 bg-[repeating-linear-gradient(45deg,#e8e5df_0_4px,#fff_4px_8px)]" />
+        <span className="flex-1 bg-[repeating-linear-gradient(45deg,#f1e6da_0_4px,#fff_4px_8px)]" />
       </div>
       <p className="mt-1 text-[13px] font-medium" aria-live="polite">
         Still unallocated: {duration(unallocated)}

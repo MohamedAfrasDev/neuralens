@@ -14,7 +14,7 @@ export function CumulativeChart({ series, values, labels, day, onDay }: {
   day: number;
   onDay: (day: number) => void;
 }) {
-  const sides = [['a', '#8c3f1f'], ['b', '#12707f']] as const;
+  const sides = [['a', '#b3381a'], ['b', '#12707f']] as const;
   const top = Math.max(1, ...sides.map(([s]) => series.value(values[s], MAX_DAYS)));
   const x = (d: number) => PAD.left + (d / MAX_DAYS) * (W - PAD.left - PAD.right);
   const y = (v: number) => H - PAD.bottom - (v / top) * (H - PAD.top - PAD.bottom);
@@ -48,21 +48,21 @@ export function CumulativeChart({ series, values, labels, day, onDay }: {
       >
         {[0, 0.5, 1].map((f) => (
           <g key={f}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(top * f)} y2={y(top * f)} stroke="#17191d" strokeOpacity="0.12" />
-            <text x={PAD.left - 6} y={y(top * f) + 4} textAnchor="end" fontSize="11" fill="#4c4b46">
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(top * f)} y2={y(top * f)} stroke="#181a33" strokeOpacity="0.12" />
+            <text x={PAD.left - 6} y={y(top * f) + 4} textAnchor="end" fontSize="11" fill="#4b4860">
               {show(top * f)}
             </text>
           </g>
         ))}
-        <text x={x(0)} y={H - 8} textAnchor="middle" fontSize="11" fill="#4c4b46">
+        <text x={x(0)} y={H - 8} textAnchor="middle" fontSize="11" fill="#4b4860">
           Start
         </text>
         {DAY_MARKS.filter((d) => d > 1).map((d) => (
-          <text key={d} x={x(d)} y={H - 8} textAnchor={d === MAX_DAYS ? 'end' : 'middle'} fontSize="11" fill="#4c4b46">
+          <text key={d} x={x(d)} y={H - 8} textAnchor={d === MAX_DAYS ? 'end' : 'middle'} fontSize="11" fill="#4b4860">
             Day {d}
           </text>
         ))}
-        <line x1={x(day)} x2={x(day)} y1={PAD.top} y2={H - PAD.bottom} stroke="#17191d" strokeDasharray="4 3" />
+        <line x1={x(day)} x2={x(day)} y1={PAD.top} y2={H - PAD.bottom} stroke="#181a33" strokeDasharray="4 3" />
         {sides.map(([s, colour]) => (
           <g key={s}>
             <path d={`M${x(0)} ${y(0)} L${x(MAX_DAYS)} ${y(series.value(values[s], MAX_DAYS))}`} stroke={colour} strokeWidth="2.5" fill="none" strokeDasharray={s === 'b' ? '8 4' : undefined} />

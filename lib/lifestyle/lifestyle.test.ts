@@ -14,7 +14,8 @@ import { BRAIN_SYSTEMS, type SystemId } from './systems';
 import { CATEGORIES, EXPERIMENT_CONNECTIONS, isTopic, TOPICS, topicFor, topicsOf } from './topics';
 import { STRATEGIES, strategyById } from './strategies';
 import { STORIES, storyById } from './stories';
-import { FOODS, FOOD_GROUPS, JOURNEY, mealSummary, NUTRIENT_IDS, NUTRIENTS, searchFoods } from './foods';
+import { PATHWAY_LIST } from './pathways';
+import { FOODS, FOOD_GROUPS, mealSummary, NUTRIENT_IDS, NUTRIENTS, searchFoods } from './foods';
 import { clockGap, clockPart, clockText, describeSleep, NIGHT, NIGHT_LENGTH, opportunity, parseClock, schematicWave, stageAt, STAGES } from './sleep';
 import * as day from './day';
 import * as plan from './plan';
@@ -62,7 +63,7 @@ describe('lifestyle content', () => {
     for (const s of STORIES) for (const n of s.nodes) for (const id of [...n.primary, ...n.supporting]) expect(BRAIN_SYSTEMS[id as SystemId], `${s.id} ${id}`).toBeTruthy();
   });
   it('makes no forbidden promise', () => {
-    const text = JSON.stringify([TOPICS, STRATEGIES, FOODS, NUTRIENTS, STORIES, day.KINDS, LIFE_CLAIMS]).toLowerCase();
+    const text = JSON.stringify([TOPICS, STRATEGIES, FOODS, NUTRIENTS, PATHWAY_LIST, STORIES, day.KINDS, LIFE_CLAIMS]).toLowerCase();
     for (const phrase of ['boosts your', 'brain health score', 'superfood', 'cures', 'guaranteed', 'detox', 'smarter brain', 'you should lose']) expect(text).not.toContain(phrase);
   });
   it('links only to places that exist', () => {
@@ -96,7 +97,9 @@ describe('visual controller', () => {
     const shown = brainFor(walking, false);
     expect(shown.primary).toContain('dk_lh_precentral');
     expect(shown.supporting).toContain('dk_rh_postcentral');
-    expect(shown.opacity).toBe(GHOST);
+    // Motor cortex, touch and cerebellum are all on the outside, so nothing is turned to glass.
+    expect(shown.opacity).toBe(1);
+    expect(brainFor(topicFor('move', 'running').visual, false).opacity).toBe(GHOST);
     expect(brainFor({ primary: ['attention', 'goals'], view: 'left' }, false).opacity).toBe(1);
   });
   it('brings one system forward and returns to the lesson afterwards', () => {
@@ -138,9 +141,23 @@ describe('food', () => {
     expect(searchFoods('', 'fruit').every((f) => f.group === 'fruit')).toBe(true);
   });
   it('gives each nutrient its own road of six steps', () => {
-    for (const n of NUTRIENT_IDS) expect(NUTRIENTS[n].steps).toHaveLength(JOURNEY.length);
-    expect(new Set(NUTRIENT_IDS.map((n) => NUTRIENTS[n].steps.join())).size).toBe(NUTRIENT_IDS.length);
-    expect(NUTRIENTS.fibre.border).toBe('outside');
+    expect(PATHWAY_LIST.map((p) => p.nutrient)).toEqual(NUTRIENT_IDS);
+    // Roads differ in length, and every step rests on a claim that exists.
+    expect(new Set(PATHWAY_LIST.map((p) => p.stages.length)).size).toBeGreaterThan(1);
+    const known = new Set(LIFE_CLAIMS.map((c) => c.id));
+    for (const p of PATHWAY_LIST) {
+      expect(p.limitations.length).toBeGreaterThan(0);
+      for (const s of p.stages) {
+        expect(s.claims.length).toBeGreaterThan(0);
+        for (const id of [...s.claims, ...(s.branch?.claims ?? [])]) expect(known).toContain(id);
+      }
+    }
+    // Only roads followed into the brain are drawn crossing into it; fibre never leaves the gut.
+    const crossing = ['barrier', 'transport', 'synapse', 'neuron', 'membrane'];
+    for (const p of PATHWAY_LIST.filter((p) => p.ends !== 'brain')) {
+      for (const s of p.stages) expect(crossing).not.toContain(s.scene);
+    }
+    expect(PATHWAY_LIST.find((p) => p.nutrient === 'fibre')!.ends).toBe('gut');
   });
   it('describes a meal by variety and never by score', () => {
     const meal = mealSummary(['red-rice', 'dhal', 'gotukola', 'gotukola', 'unknown']);
@@ -358,5 +375,37 @@ describe('applied migrations', () => {
   it('keep the exact bytes Amplify recorded, whatever git does with line endings', () => {
     const file = readFileSync('migrations/20261223074459_learning_progress_and_saved_comparisons.sql');
     expect(createHash('sha256').update(file).digest('hex')).toBe('7c9ea1aafe0df585ad60f00198c7ad16058137444bce422850fcf5af83bef5ac');
+  });
+});
+
+describe('comparing two routines', () => {
+  const student = day.dayTemplate('student')!.list;
+  const thirty = day.limitScrolling(student, 30);
+
+  it('adds up 90 against 30 minutes of scrolling as 21 hours against 7 over 14 days', () => {
+    const [a, b] = [day.totals(student).scrolling, day.totals(thirty).scrolling];
+    expect([a, b]).toEqual([90, 30]);
+    expect([(a * 14) / 60, (b * 14) / 60]).toEqual([21, 7]);
+    expect(day.difference('Scrolling', a, b, 14)).toBe('14 fewer hours of scrolling over 14 days.');
+    expect(day.difference('Scrolling', a, b, 0)).toBe('Day zero: nothing has added up yet.');
+    expect(day.difference('Scrolling', a, b, 1)).toBe('1 fewer hour of scrolling over 1 day.');
+    expect(day.difference('Scrolling', a, a, 30)).toBe('The same scrolling over 30 days.');
+  });
+
+  it('places freed time only where scrolling was, and keeps the day valid', () => {
+    const { list, unplaced } = day.redistribute(student, thirty, { Movement: 45, Reading: 15 });
+    expect(unplaced).toBe(0);
+    expect(day.validDay(list)).toBe(true);
+    const [before, after] = [day.totals(thirty), day.totals(list)];
+    expect(after.movement - before.movement).toBe(45);
+    expect(after.scrolling).toBe(30);
+    expect(before.free - after.free).toBe(60);
+  });
+
+  it('cannot hand out more time than was freed', () => {
+    const { list, unplaced } = day.redistribute(student, thirty, { Movement: 120 });
+    expect(unplaced).toBe(60);
+    expect(day.validDay(list)).toBe(true);
+    expect(day.redistribute(student, student, { Rest: 30 }).unplaced).toBe(30);
   });
 });

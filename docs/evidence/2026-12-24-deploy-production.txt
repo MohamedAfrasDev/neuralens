@@ -1,0 +1,132 @@
+Deploying to App "neuralens"
+-> Uploading files
+OK Files uploaded in 11s
+
+DeploymentID 7t7kci7pid created in Environment production!
+  Visit:    https://neuralens-ys3ra4.amplify.app
+  Monitor:  https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/neuralens/deployments/production/7t7kci7pid
+  -> Queued...
+  -> In progress...
+2026-12-24T05:04:44.324000Z - [auth] LOG: validated: providers=none; trusted origins=default (the branch's own origin); OAuth callbacks: none; email=on
+  OK Migrations applied in 10s (0 applied, 1 skipped)
+2026-12-24T05:04:55.656435Z - > npm ci
+2026-12-24T05:04:56.576347Z - npm warn ERESOLVE overriding peer dependency
+2026-12-24T05:04:56.577212Z - npm warn While resolving: eslint-plugin-import@2.32.0
+2026-12-24T05:04:56.577220Z - npm warn Found: eslint@10.17.0
+2026-12-24T05:04:56.577223Z - npm warn node_modules/eslint
+2026-12-24T05:04:56.577226Z - npm warn   dev eslint@"^10" from the root project
+2026-12-24T05:04:56.577228Z - npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-12-24T05:04:56.577230Z - npm warn
+2026-12-24T05:04:56.577231Z - npm warn Could not resolve dependency:
+2026-12-24T05:04:56.577233Z - npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-12-24T05:04:56.577235Z - npm warn node_modules/eslint-plugin-import
+2026-12-24T05:04:56.577236Z - npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+2026-12-24T05:04:56.577239Z - npm warn   node_modules/eslint-config-next
+2026-12-24T05:04:56.577240Z - npm warn   1 more (eslint-import-resolver-typescript)
+2026-12-24T05:04:56.577241Z - npm warn
+2026-12-24T05:04:56.577242Z - npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-24T05:04:56.577244Z - npm warn node_modules/eslint
+2026-12-24T05:04:56.577245Z - npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-12-24T05:04:56.577247Z - npm warn   node_modules/eslint-plugin-import
+2026-12-24T05:04:56.577248Z - npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+2026-12-24T05:04:56.577250Z - npm warn     node_modules/eslint-config-next
+2026-12-24T05:04:56.577251Z - npm warn     1 more (eslint-import-resolver-typescript)
+2026-12-24T05:04:56.605320Z - npm warn ERESOLVE overriding peer dependency
+2026-12-24T05:04:56.605797Z - npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+2026-12-24T05:04:56.605806Z - npm warn Found: eslint@10.17.0
+2026-12-24T05:04:56.605809Z - npm warn node_modules/eslint
+2026-12-24T05:04:56.605812Z - npm warn   dev eslint@"^10" from the root project
+2026-12-24T05:04:56.605813Z - npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-12-24T05:04:56.605815Z - npm warn
+2026-12-24T05:04:56.605817Z - npm warn Could not resolve dependency:
+2026-12-24T05:04:56.605818Z - npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-12-24T05:04:56.605820Z - npm warn node_modules/eslint-plugin-jsx-a11y
+2026-12-24T05:04:56.605822Z - npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+2026-12-24T05:04:56.605824Z - npm warn   node_modules/eslint-config-next
+2026-12-24T05:04:56.605825Z - npm warn
+2026-12-24T05:04:56.605827Z - npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-24T05:04:56.605828Z - npm warn node_modules/eslint
+2026-12-24T05:04:56.605829Z - npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-12-24T05:04:56.605830Z - npm warn   node_modules/eslint-plugin-jsx-a11y
+2026-12-24T05:04:56.605832Z - npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+2026-12-24T05:04:56.605833Z - npm warn     node_modules/eslint-config-next
+2026-12-24T05:04:56.632814Z - npm warn ERESOLVE overriding peer dependency
+2026-12-24T05:04:56.633275Z - npm warn While resolving: eslint-plugin-react@7.37.5
+2026-12-24T05:04:56.633283Z - npm warn Found: eslint@10.17.0
+2026-12-24T05:04:56.633286Z - npm warn node_modules/eslint
+2026-12-24T05:04:56.633289Z - npm warn   dev eslint@"^10" from the root project
+2026-12-24T05:04:56.633291Z - npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-12-24T05:04:56.633293Z - npm warn
+2026-12-24T05:04:56.633294Z - npm warn Could not resolve dependency:
+2026-12-24T05:04:56.633296Z - npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-12-24T05:04:56.633297Z - npm warn node_modules/eslint-plugin-react
+2026-12-24T05:04:56.633299Z - npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+2026-12-24T05:04:56.633300Z - npm warn   node_modules/eslint-config-next
+2026-12-24T05:04:56.633302Z - npm warn
+2026-12-24T05:04:56.633303Z - npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-24T05:04:56.633304Z - npm warn node_modules/eslint
+2026-12-24T05:04:56.633306Z - npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-12-24T05:04:56.633307Z - npm warn   node_modules/eslint-plugin-react
+2026-12-24T05:04:56.633309Z - npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+2026-12-24T05:04:56.633310Z - npm warn     node_modules/eslint-config-next
+2026-12-24T05:05:03.679595Z - added 530 packages in 8s
+2026-12-24T05:05:06.639297Z - > npx @aws-amplifygen3/adapter-nextjs
+2026-12-24T05:05:07.964846Z - npm warn exec The following package was not found and will be installed: @aws-amplifygen3/adapter-nextjs@1.1.1
+2026-12-24T05:05:15.216097Z - App directory: /tmp/build-agent/d69cb1b1-793f-4478-b3ac-a120ac8a075c/extracted
+2026-12-24T05:05:15.216321Z - Next.js version : 16.5.3
+2026-12-24T05:05:15.216904Z - ┌──────────────────────────────────┐
+2026-12-24T05:05:15.216913Z - │ OpenNext — Running Next.js build │
+2026-12-24T05:05:15.216916Z - └──────────────────────────────────┘
+2026-12-24T05:05:15.308652Z - > neuralens@0.1.0 build
+2026-12-24T05:05:15.308663Z - > next build
+2026-12-24T05:05:15.573374Z - [1m[38;2;173;127;168m▲ Next.js 16.5.3[39m[22m (Turbopack)
+2026-12-24T05:05:15.713685Z - [37m[1m [22m[39m Applying modifyConfig from amplify-nextjs-adapter
+2026-12-24T05:05:15.716288Z - [32m[1m✓[22m[39m Running next.config.ts took 142ms
+2026-12-24T05:05:15.732795Z - [35m[1mAttention[22m[39m: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-24T05:05:15.732812Z - This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-24T05:05:15.732815Z - You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-24T05:05:15.732836Z - [36mhttps://nextjs.org/telemetry[39m
+2026-12-24T05:05:15.744503Z - - Cache Components enabled
+2026-12-24T05:05:15.744614Z - - Partial Prefetching enabled
+2026-12-24T05:05:15.744690Z - - Experiments (use with caution):
+2026-12-24T05:05:15.744733Z -   [1m✓[22m agentFeedback
+2026-12-24T05:05:15.784539Z - [37m[1m [22m[39m Creating an optimized production build ...
+2026-12-24T05:05:17.927690Z - [32m[1m✓[22m[39m Compiled successfully in 2.1s
+2026-12-24T05:05:17.930630Z - [37m[1m [22m[39m Running TypeScript ...
+2026-12-24T05:05:25.738088Z - [37m[1m [22m[39m Finished TypeScript in 7.8s ...
+2026-12-24T05:05:25.742319Z - [37m[1m [22m[39m Collecting page data using 3 workers ...
+2026-12-24T05:05:26.039959Z - [37m[1m [22m[39m Generating static pages using 3 workers (0/4) ...
+2026-12-24T05:05:26.111268Z - [37m[1m [22m[39m Generating static pages using 3 workers (1/4) 
+2026-12-24T05:05:26.250254Z - [37m[1m [22m[39m Generating static pages using 3 workers (2/4) 
+2026-12-24T05:05:26.253859Z - [37m[1m [22m[39m Generating static pages using 3 workers (3/4) 
+2026-12-24T05:05:26.259989Z - [32m[1m✓[22m[39m Generating static pages using 3 workers (4/4) in 220ms
+2026-12-24T05:05:26.263277Z - [37m[1m [22m[39m Finalizing page optimization ...
+2026-12-24T05:05:26.294031Z - [37m[1m [22m[39m Running onBuildComplete from amplify-nextjs-adapter
+2026-12-24T05:05:26.296290Z - [nextjs] Build complete. Next.js 16.5.3, build ID: j2K7AYx_KumNAr1IfUMf2
+2026-12-24T05:05:26.299190Z - [nextjs] Accepted native server trace at /tmp/build-agent/d69cb1b1-793f-4478-b3ac-a120ac8a075c/extracted/.next/next-server.js.nft.json.
+2026-12-24T05:05:26.299203Z - [nextjs] Validating source filepaths...
+2026-12-24T05:05:26.302274Z - [nextjs] Processing static assets...
+2026-12-24T05:05:26.314281Z - [nextjs] Copied 43 static asset(s) to /tmp/build-agent/d69cb1b1-793f-4478-b3ac-a120ac8a075c/extracted/.amplify/static
+2026-12-24T05:05:26.450311Z - [nextjs] Copied public/ assets to /tmp/build-agent/d69cb1b1-793f-4478-b3ac-a120ac8a075c/extracted/.amplify/static
+2026-12-24T05:05:26.450330Z - [nextjs] Generating compute bundle...
+2026-12-24T05:05:26.737413Z - [nextjs] Compute bundle generated at /tmp/build-agent/d69cb1b1-793f-4478-b3ac-a120ac8a075c/extracted/.amplify/compute/default
+2026-12-24T05:05:26.740452Z - [nextjs] Validating compute entrypoint closure...
+2026-12-24T05:05:26.741945Z - [nextjs] Validating bundle sizes...
+2026-12-24T05:05:26.751674Z - [nextjs] Generating hosting manifest...
+2026-12-24T05:05:26.780606Z - [nextjs] Validating output filepaths...
+2026-12-24T05:05:26.792665Z - [nextjs] Build complete. Amplify deployment artifacts ready at /tmp/build-agent/d69cb1b1-793f-4478-b3ac-a120ac8a075c/extracted/.amplify
+2026-12-24T05:05:26.915593Z - [4mRoute (app)[24m
+2026-12-24T05:05:26.915605Z - ┌ ○ /
+2026-12-24T05:05:26.915607Z - └ ○ /_not-found
+2026-12-24T05:05:26.915749Z - ○  (Static)  prerendered as static content
+2026-12-24T05:05:26.935405Z - Next.js build complete.
+  OK Built in 35s
+  OK Deployed in 8.5s
+  OK Deployment succeeded! (55s)
+
+DeploymentID 7t7kci7pid created in Environment production!
+  Visit:    https://neuralens-ys3ra4.amplify.app
+  Monitor:  https://ap-south-1.console.aws.amazon.com/amplifygen3/apps/neuralens/deployments/production/7t7kci7pid
+OK Backend READY on branch production: no new migrations, 1 already applied; /health answers 200 after 1s
+OK https://neuralens-ys3ra4.amplify.app answers 200 after 3s
+The change reaches all visitors in about 5 to 10 seconds.

@@ -39,6 +39,14 @@ describe('appearance', () => {
     const s = { ...DEFAULT_STATE, cortexOpacity: 0, selectedId: cortex.id };
     expect(resolveAppearance(cortex, s).visible).toBe(false);
   });
+  it('draws a marked outer area as tinted glass in a see-through brain, and keeps inside areas solid', () => {
+    const outer = describeRegion('dk_lh_superiorparietal');
+    const marked = { ...DEFAULT_STATE, highlightIds: [outer.id, cortex.id] };
+    expect(resolveAppearance(outer, marked).opacity).toBe(1);
+    const through = { ...marked, cortexOpacity: 0.15 };
+    expect(resolveAppearance(outer, through).opacity).toBe(0.55);
+    expect(resolveAppearance(cortex, through).opacity).toBe(1);
+  });
   it('keeps subcortical independent of cortex opacity', () => {
     expect(resolveAppearance(deep, { ...DEFAULT_STATE, cortexOpacity: 0 })).toEqual({ visible: true, opacity: 1 });
     expect(resolveAppearance(deep, { ...DEFAULT_STATE, showSubcortical: false }).visible).toBe(false);
@@ -193,11 +201,12 @@ it('every reconstructed volume is edge-closed and carries its region_id', () => 
   }
 }, 20_000);
 
-it('draws closed volumes for whatever stands out, so no open patch shows its inside', () => {
-  const [a, b] = Object.keys(VOLUMES).filter((id) => id.startsWith('dk_'));
-  const ghosted = { ...DEFAULT_STATE, cortexOpacity: 0.12, highlightIds: [a, b] };
-  expect(solidRegions(ghosted)).toEqual([a, b]);
-  expect(solidRegions({ ...ghosted, highlightIds: [], selectedId: a })).toEqual([a]);
+it('draws closed volumes for focused parcels and for deep or cerebellar parts that stand out', () => {
+  const [a, b, inside] = ['dk_lh_superiorparietal', 'dk_lh_superiorfrontal', 'dk_lh_insula'];
+  const cerebellum = 'sub_left_cerebellum_cortex';
+  const ghosted = { ...DEFAULT_STATE, cortexOpacity: 0.12, highlightIds: [a, b, inside, cerebellum] };
+  // Seen through glass, an outer patch stays on the shell. An inside one needs its thickness, or it looks torn.
+  expect(solidRegions(ghosted)).toEqual([inside, cerebellum]);
   expect(solidRegions({ ...DEFAULT_STATE, isolatedIds: [a], focus: true })).toEqual([a]);
   // Nothing extra is downloaded while the surface is opaque or being cut.
   expect(solidRegions({ ...ghosted, cortexOpacity: 1 })).toEqual([]);

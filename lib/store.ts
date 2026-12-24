@@ -10,7 +10,9 @@ import type { SystemId } from '@/lib/systems';
 import type { FunctionId } from '@/lib/functions';
 import type { BrainEngine, LoadReport, Pose, SectionStatus, ViewDirection } from '@/engine/BrainEngine';
 import type { LifePage } from '@/lib/lifestyle/types';
+import type { NutrientId } from '@/lib/lifestyle/foods';
 import { PLAIN_LOOK, type LifeLook } from '@/lib/lifestyle/visual';
+import type { VisualMode, VisualReason } from '@/lib/visual-support';
 
 export type Module = 'explorer' | 'scenarios' | 'lifestyle' | 'experiments' | 'research' | 'journal';
 export type ScenarioMode = 'understand' | 'compare' | 'experiment';
@@ -70,8 +72,8 @@ interface Store {
   science: boolean;
   network: boolean;
   activeLink: RelationId | null;
-  /** Cortex opacity in the scenario views. */
-  cortex: number;
+  /** Cortex opacity chosen in the scenario views; null lets the step decide. */
+  cortex: number | null;
   timeline: { view: TimelineView; position: number; playing: boolean; speed: number; linked: boolean };
   /** Inputs per scenario; missing means the defaults. */
   values: Record<string, Record<PatternId, Values>>;
@@ -80,6 +82,11 @@ interface Store {
   /** Where in the Lifestyle Lab the person is, and which lesson is open there. */
   lifePage: LifePage;
   lifeTopic: string | null;
+  /** The food, nutrient road and plate being looked at, kept while moving between lessons. */
+  lifeFood: string;
+  lifeNutrient: NutrientId;
+  lifeStage: number;
+  meal: string[];
   lifeLook: LifeLook;
   lifeMarks: SideMarks | null;
   /** What the Cognitive Lab or the Lifestyle Lab is explaining on the brain, or nothing marked. */
@@ -91,7 +98,11 @@ interface Store {
   regions: RegionInfo[];
   report: LoadReport | null;
   status: string;
-  error: string | null;
+  /** 3D, illustrations or words, and why it is not 3D. */
+  visual: VisualMode;
+  visualReason: VisualReason;
+  /** Raised to try starting the 3D model again. */
+  attempt: number;
   section: { status: SectionStatus; message?: string };
   /** Regions the current cross-section passes through. */
   cut: string[];
@@ -120,12 +131,16 @@ export const useLab = create<Store>()((set) => ({
   science: false,
   network: true,
   activeLink: null,
-  cortex: 0.14,
+  cortex: null,
   timeline: { view: 'session', position: 0, playing: false, speed: 1, linked: true },
   values: {},
   slots: {},
   lifePage: 'home',
   lifeTopic: null,
+  lifeFood: 'dhal',
+  lifeNutrient: 'carbohydrate',
+  lifeStage: 0,
+  meal: [],
   lifeLook: PLAIN_LOOK,
   lifeMarks: null,
   labBrain: null,
@@ -134,7 +149,9 @@ export const useLab = create<Store>()((set) => ({
   regions: [],
   report: null,
   status: 'Starting',
-  error: null,
+  visual: '3d',
+  visualReason: null,
+  attempt: 0,
   section: { status: 'idle' },
   cut: [],
   set: (partial) => set(partial),
