@@ -248,7 +248,7 @@ export function CompareView() {
                     {title(side)}
                   </h3>
                   <div ref={side === 'a' ? slotA : slotB} className="relative grid h-[clamp(150px,26vh,380px)] place-items-center rounded-2xl border border-anatomy/10">
-                    {visual === 'text' && <p className="px-4 text-center text-[14px]">Would be lit: {at.node.primary.map((id) => AREAS[id].tag).join(', ')}.</p>}
+                    {visual === 'text' && <p className="px-4 text-center text-[14px]">Areas in this moment: {at.node.primary.map((id) => AREAS[id].tag).join(', ')}.</p>}
                   </div>
                   <p className={`${card} px-3 py-1.5 text-center text-[13px]`} aria-live="polite">
                     {at.over ? <strong>Session completed</strong> : plainStep(scenarioId, at.node.id).headline}

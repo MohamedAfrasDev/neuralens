@@ -18,10 +18,10 @@ export type Module = 'explorer' | 'scenarios' | 'lifestyle' | 'experiments' | 'r
 export type ScenarioMode = 'understand' | 'compare' | 'experiment';
 /** Each with a short name for narrow windows and a fuller one where there is room. */
 export const MODULES: [Module, string, string][] = [
-  ['explorer', 'Brain', 'Explore the brain'],
-  ['scenarios', 'Habits', 'Understand habits'],
   ['lifestyle', 'Lifestyle', 'Lifestyle'],
+  ['scenarios', 'Habits', 'Understand habits'],
   ['experiments', 'Experiments', 'Try experiments'],
+  ['explorer', 'Brain', 'Explore the brain'],
   ['research', 'Research', 'The science'],
   ['journal', 'Journal', 'My journal'],
 ];

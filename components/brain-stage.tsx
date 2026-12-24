@@ -48,8 +48,15 @@ function chooseRegion(id: string | null) {
   s.set(id ? { structureId: null } : { structureId: null, func: null });
 }
 
+/** A phone held sideways: too low for a sheet, so the panels take the right half. Matches `short-wide` in CSS. */
+const sideways = (width: number, height: number) => width < 1024 && height <= 520 && width > height;
+
 /** The explorer's side panels and bars are fixed sizes, so its framing is worked out from them. */
 function explorerFraming(width: number, height: number, isolated: boolean) {
+  if (sideways(width, height)) {
+    const free = Math.min(width / 2, height - 56);
+    return { x: -0.25, y: (56 + (height - 56) / 2) / height - 0.5, zoom: Math.min(1, free / Math.min(width, height)) };
+  }
   if (width < 1024) {
     // The explorer's toolbar takes a second row under the header here.
     const top = 104;
@@ -66,6 +73,7 @@ function explorerFraming(width: number, height: number, isolated: boolean) {
 /** The window minus whatever panels are marked as covering it. Offsets ignore entrance animations. */
 function openArea(width: number, height: number) {
   // Below this width the panels are a sheet over the lower half of the screen.
+  if (sideways(width, height)) return { left: 0, top: 56, right: width / 2, bottom: height };
   if (width < 1024) return { left: 0, top: 56, right: width, bottom: height * (height <= 520 ? 0.25 : 0.5) };
   const panels = [...document.querySelectorAll<HTMLElement>('[data-dock]')].map((el) => ({
     dock: el.dataset.dock as Dock,

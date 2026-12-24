@@ -15,6 +15,18 @@ const nextConfig: NextConfig = {
   // The framework's on-screen badge is not part of the product.
   devIndicators: false,
   partialPrefetching: true,
+  // Amplify Gen 3 takes response headers from the framework, not from amplify.jsonc.
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      ],
+    },
+  ],
   turbopack: {
     rules: {
       "*.css": {

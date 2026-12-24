@@ -23,7 +23,7 @@ const more = 'border-t border-anatomy/10 pt-1';
 const summary = 'flex min-h-11 cursor-pointer select-none items-center text-[13px] font-medium text-accent';
 
 export function Understand({ scenario }: { scenario: Scenario }) {
-  const { paths, ownPatterns, set, lab, inspectId, network, activeLink, cortex, regions, science } = useLab();
+  const { paths, ownPatterns, set, lab, inspectId, network, activeLink, cortex, regions, science, visual } = useLab();
   const [playing, setPlaying] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const [said, setSaid] = useState<{ text: string; claim?: string } | null>(null);
@@ -213,7 +213,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
       </div>
 
       <aside data-dock="right" aria-label="Brain areas in this moment" className="rv-right glass scroll-thin shrink-0 p-3 lg:pointer-events-auto lg:absolute lg:right-4 lg:top-16 lg:max-h-[calc(100%-13rem)] lg:w-64 lg:overflow-y-auto xl:w-72">
-        <h2 className="font-serif text-lg font-light">Lit up on the brain</h2>
+        <h2 className="font-serif text-lg font-light">Brain areas involved</h2>
         <ul className="mt-1.5 space-y-1.5">
           {areas.map(([id, main]) => (
             <li key={id}>
@@ -258,7 +258,7 @@ export function Understand({ scenario }: { scenario: Scenario }) {
                     {activeLink === id && (
                       <div className="mt-1 space-y-1 px-1 text-[12.5px] leading-relaxed">
                         <p>{LINKS[id].simple}</p>
-                        <p className="text-[11.5px] text-mute">The line is a drawing of an idea. It is not a nerve or a signal.</p>
+                        <p className="text-[11.5px] text-mute">{visual === '3d' ? 'The line is a drawing of an idea. It is not a nerve or a signal.' : 'This is an idea about areas working together. The joining line is only drawn in 3D.'}</p>
                         <details open={science || undefined}>
                           <summary className={summary}>Learn the science</summary>
                           <div className="space-y-1 text-[12px]">
@@ -313,26 +313,29 @@ export function Understand({ scenario }: { scenario: Scenario }) {
               ))}
             </ul>
           </details>
-          <details className={more}>
-            <summary className={summary}>View settings</summary>
-            <div className="pb-1">
-              <label className="flex min-h-11 items-center gap-2 text-[13px]">
-                <input type="checkbox" className="size-5" checked={network} onChange={(e) => set({ network: e.target.checked })} />
-                Show the joining lines
-              </label>
-              <label className="block text-[13px]">
-                <span className="flex justify-between text-mute">
-                  Outer brain <span className="tabular-nums">{cortex === null ? 'chosen for you' : `${Math.round(cortex * 100)}% solid`}</span>
-                </span>
-                <input type="range" className="h-11 w-full" min={0.04} max={1} step={0.02} value={cortex ?? 0.14} onChange={(e) => set({ cortex: Number(e.target.value) })} />
-              </label>
-              {cortex !== null && (
-                <button className="chip" onClick={() => set({ cortex: null })}>
-                  Reset
-                </button>
-              )}
-            </div>
-          </details>
+          {/* Illustrations are fixed pictures, so these would do nothing there. */}
+          {visual === '3d' && (
+            <details className={more}>
+              <summary className={summary}>View settings</summary>
+              <div className="pb-1">
+                <label className="flex min-h-11 items-center gap-2 text-[13px]">
+                  <input type="checkbox" className="size-5" checked={network} onChange={(e) => set({ network: e.target.checked })} />
+                  Show the joining lines
+                </label>
+                <label className="block text-[13px]">
+                  <span className="flex justify-between text-mute">
+                    Outer brain <span className="tabular-nums">{cortex === null ? 'chosen for you' : `${Math.round(cortex * 100)}% solid`}</span>
+                  </span>
+                  <input type="range" className="h-11 w-full" min={0.04} max={1} step={0.02} value={cortex ?? 0.14} onChange={(e) => set({ cortex: Number(e.target.value) })} />
+                </label>
+                {cortex !== null && (
+                  <button className="chip" onClick={() => set({ cortex: null })}>
+                    Reset
+                  </button>
+                )}
+              </div>
+            </details>
+          )}
         </div>
       </aside>
     </>

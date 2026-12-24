@@ -18,10 +18,14 @@ export interface Group {
   /** What these parts add, in one sentence. */
   role: string;
   ids: string[];
+  /** Set where the atlas parcels shown are larger or smaller than the area named. */
+  approx?: string;
 }
 
 export interface BrainFunction {
   id: FunctionId;
+  /** One everyday moment that uses it. An illustration, not a test of anyone. */
+  example: string;
   title: string;
   /** Short form for the landing page. */
   short: string;
@@ -33,25 +37,25 @@ export interface BrainFunction {
   view: { azimuth: number; elevation: number };
   /** Ghost the outer surface so parts inside can be seen. */
   ghost: boolean;
-  link?: { label: string; hash: string };
 }
 
-const g = (tag: string, name: string, role: string, ids: string[]): Group => ({ tag, name, role, ids });
+const g = (tag: string, name: string, role: string, ids: string[], approx?: string): Group => ({ tag, name, role, ids, approx });
 
 export const FUNCTIONS: BrainFunction[] = [
   {
-    id: 'planning', title: 'Thinking and planning', short: 'Planning', icon: 'target',
+    id: 'planning',
+    example: 'working out what to pack before a trip.', title: 'Thinking and planning', short: 'Planning', icon: 'target',
     question: 'How do I plan and decide?',
     plain: 'Your brain helps you hold a goal in mind and decide what to do next.',
     groups: [
-      g('Holding a goal', 'Prefrontal cortex', 'Helps keep goals and rules in mind.', cortex('superiorfrontal', 'rostralmiddlefrontal', 'frontalpole')),
+      g('Holding a goal', 'Prefrontal cortex', 'Helps keep goals and rules in mind.', cortex('superiorfrontal', 'rostralmiddlefrontal', 'frontalpole'), 'three frontal parcels stand for a larger region.'),
       g('Noticing a clash', 'Anterior cingulate', 'Helps notice when two choices pull different ways.', cortex('caudalanteriorcingulate')),
     ],
     view: { azimuth: -130, elevation: 22 }, ghost: false,
-    link: { label: 'See it when you switch tasks', hash: '#/scenarios/switching/understand' },
   },
   {
-    id: 'memory', title: 'Learning and memory', short: 'Memory', icon: 'book',
+    id: 'memory',
+    example: 'recalling something you learned in class.', title: 'Learning and memory', short: 'Memory', icon: 'book',
     question: 'How do I remember things?',
     plain: 'Your brain helps you learn new things and remember information.',
     groups: [
@@ -60,21 +64,21 @@ export const FUNCTIONS: BrainFunction[] = [
       g('Setting', 'Parahippocampal gyrus', 'Helps remember where something happened.', cortex('parahippocampal')),
     ],
     view: { azimuth: -90, elevation: -4 }, ghost: true,
-    link: { label: 'Try the memory experiment', hash: '#/experiments/memory' },
   },
   {
-    id: 'attention', title: 'Paying attention', short: 'Attention', icon: 'pointer',
+    id: 'attention',
+    example: 'looking for a friend in a crowd.', title: 'Paying attention', short: 'Attention', icon: 'pointer',
     question: 'How do I concentrate?',
     plain: 'Your brain helps you point your attention at one thing and notice others.',
     groups: [
       g('Pointing attention', 'Superior and inferior parietal', 'Help guide attention and shift it.', cortex('superiorparietal', 'inferiorparietal')),
-      g('Choosing a target', 'Caudal middle frontal', 'Helps direct gaze and attention to what you chose.', cortex('caudalmiddlefrontal')),
+      g('Choosing a target', 'Caudal middle frontal', 'Helps direct gaze and attention to what you chose.', cortex('caudalmiddlefrontal'), 'the area that directs gaze is only part of this parcel.'),
     ],
     view: { azimuth: -55, elevation: 40 }, ghost: false,
-    link: { label: 'Try the attention experiment', hash: '#/experiments/attention' },
   },
   {
-    id: 'emotion', title: 'Emotions', short: 'Emotions', icon: 'message',
+    id: 'emotion',
+    example: 'feeling your heart race before you speak to a group.', title: 'Emotions', short: 'Emotions', icon: 'message',
     question: 'How do I experience emotions?',
     plain: 'Your brain helps you notice what matters to you and how you feel about it.',
     groups: [
@@ -83,42 +87,42 @@ export const FUNCTIONS: BrainFunction[] = [
       g('Managing feelings', 'Front of the cingulate', 'Helps regulate emotional responses.', cortex('rostralanteriorcingulate')),
     ],
     view: { azimuth: -105, elevation: 6 }, ghost: true,
-    link: { label: 'See it on a short night', hash: '#/scenarios/sleep/understand' },
   },
   {
-    id: 'senses', title: 'Seeing and hearing', short: 'Seeing and hearing', icon: 'speaker',
+    id: 'senses',
+    example: 'watching a bus arrive and hearing it stop.', title: 'Seeing and hearing', short: 'Seeing and hearing', icon: 'speaker',
     question: 'How do I see and hear?',
     plain: 'Your brain turns signals from your eyes and ears into things you recognise.',
     groups: [
       g('Seeing', 'Occipital lobe', 'The main site of early visual processing.', cortex('pericalcarine', 'cuneus', 'lingual', 'lateraloccipital')),
       g('Recognising', 'Fusiform gyrus', 'Helps recognise faces and written words.', cortex('fusiform')),
-      g('Hearing', 'Auditory cortex', 'Helps make sense of sounds and speech.', cortex('transversetemporal', 'superiortemporal')),
+      g('Hearing', 'Auditory cortex', 'Helps make sense of sounds and speech.', cortex('transversetemporal', 'superiortemporal'), 'the superior temporal parcel holds much more than hearing areas.'),
     ],
     view: { azimuth: -55, elevation: 6 }, ghost: false,
   },
   {
-    id: 'movement', title: 'Movement', short: 'Movement', icon: 'return',
+    id: 'movement',
+    example: 'catching a ball.', title: 'Movement', short: 'Movement', icon: 'return',
     question: 'How does my brain help me move?',
     plain: 'Your brain plans movements, sends them out and keeps them smooth.',
     groups: [
       g('Sending the move', 'Motor cortex', 'Carries out movements you choose.', cortex('precentral', 'paracentral')),
-      g('Practised actions', 'Basal ganglia', 'Help select movements and build habits.', deep('caudate', 'putamen')),
+      g('Practised actions', 'Basal ganglia', 'Help select movements and build habits.', deep('caudate', 'putamen'), 'shows two of the basal ganglia, not all of them.'),
       g('Balance and timing', 'Cerebellum', 'Helps with balance, timing and correction.', deep('cerebellum_cortex')),
     ],
     view: { azimuth: -70, elevation: 28 }, ghost: true,
-    link: { label: 'Try the reaction experiment', hash: '#/experiments/reaction' },
   },
   {
-    id: 'sleep', title: 'Sleep', short: 'Sleep', icon: 'moon',
+    id: 'sleep',
+    example: 'feeling drowsy late at night and waking in the morning.', title: 'Sleep', short: 'Sleep', icon: 'moon',
     question: 'What happens when I sleep?',
     plain: 'Your brain moves between being awake and asleep, again and again.',
     groups: [
-      g('Awake and asleep', 'Brain stem', 'Helps regulate sleeping and waking.', ['sub_brain_stem']),
+      g('Awake and asleep', 'Brain stem', 'Helps regulate sleeping and waking.', ['sub_brain_stem'], 'the sleep and waking cell groups are tiny parts of the brain stem.'),
       g('Alertness', 'Thalamus', 'Supports alertness and sleep.', deep('thalamus_proper')),
-      g('Daily rhythm', 'Ventral diencephalon', 'Includes the hypothalamus region, which helps set sleep cycles.', deep('ventraldc')),
+      g('Daily rhythm', 'Ventral diencephalon', 'Includes the hypothalamus region, which helps set sleep cycles.', deep('ventraldc'), 'the hypothalamus is a small part of this piece of the atlas.'),
     ],
     view: { azimuth: -90, elevation: 2 }, ghost: true,
-    link: { label: 'See a late night', hash: '#/scenarios/sleep/understand' },
   },
 ];
 

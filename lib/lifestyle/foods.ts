@@ -89,44 +89,43 @@ export interface Nutrient {
   /** What it does in the body and, where a source supports it, the brain. */
   role: string;
   science: string;
-  piece: string;
   claims: string[];
   limit: string;
 }
 
 export const NUTRIENTS: Record<NutrientId, Nutrient> = {
   carbohydrate: {
-    name: 'Carbohydrate', piece: 'Glucose', what: 'Starches and sugars in rice, bread, fruit and pulses.',
+    name: 'Carbohydrate', what: 'Starches and sugars in rice, bread, fruit and pulses.',
     role: 'Becomes glucose, the brain’s main fuel.', science: 'Glucose is the principal energy substrate of the brain and its supply is tightly regulated.',
     claims: ['food-digest', 'food-carb', 'food-glucose', 'food-barrier'], limit: 'More sugar does not mean more brain power. The supply is kept steady.',
   },
   protein: {
-    name: 'Protein', piece: 'Amino acids', what: 'In pulses, fish, eggs, meat, milk, nuts and some grains.',
+    name: 'Protein', what: 'In pulses, fish, eggs, meat, milk, nuts and some grains.',
     role: 'Gives amino acids. The brain uses some to make signalling chemicals.', science: 'Tryptophan and tyrosine are precursors of serotonin and the catecholamines.',
     claims: ['food-digest', 'food-protein', 'food-amino', 'food-barrier'], limit: 'Because they compete for one door, a single food does not simply raise serotonin.',
   },
   fat: {
-    name: 'Fats', piece: 'Fatty acids', what: 'In oils, nuts, coconut, milk, meat and fish.',
+    name: 'Fats', what: 'In oils, nuts, coconut, milk, meat and fish.',
     role: 'Stores energy and helps the body take in vitamins A, D and E.', science: 'Dietary fat provides fatty acids and aids uptake of fat-soluble vitamins. Glucose, not fat, is the brain’s main fuel.',
-    claims: ['food-digest', 'food-fat', 'food-glucose'], limit: 'This road mostly ends outside the brain. Omega-3 has its own road.',
+    claims: ['food-digest', 'food-lymph', 'food-fat', 'food-glucose'], limit: 'This road mostly ends outside the brain. Omega-3 has its own road.',
   },
   omega3: {
-    name: 'Essential fatty acids', piece: 'DHA, an omega-3', what: 'Fats the body cannot make. Oily fish is the best source of omega-3.',
+    name: 'Essential fatty acids', what: 'Fats the body cannot make. Oily fish is the best source of omega-3.',
     role: 'DHA is part of the outer skin of brain cells.', science: 'DHA is enriched in brain phospholipids. In mice it is transported by Mfsd2a as lysophosphatidylcholine.',
     claims: ['food-digest', 'food-omega-source', 'food-dha', 'food-omega-trials'], limit: 'Being needed is not the same as more being better. Supplements did not improve thinking in healthy older people.',
   },
   vitamins: {
-    name: 'Vitamins', piece: 'B vitamins', what: 'Many different helpers, found across many foods.',
+    name: 'Vitamins', what: 'Many different helpers, found across many foods.',
     role: 'B vitamins help release energy from food and help nerves work.', science: 'B vitamins act as co-enzymes in energy metabolism and in the synthesis of neurochemicals.',
     claims: ['food-bvit', 'food-b-source', 'food-a-source', 'food-c-source'], limit: 'Vitamins are not one thing. This road shows B vitamins only. Extra vitamins are not shown to sharpen a well-fed brain.',
   },
   minerals: {
-    name: 'Minerals', piece: 'Iron', what: 'Such as iron, iodine, magnesium and potassium.',
+    name: 'Minerals', what: 'Such as iron, iodine, magnesium and potassium.',
     role: 'Iron helps the blood carry oxygen, which every cell needs.', science: 'Iron supports red blood cells. In early life, iron shortage affects myelination and hippocampal energy metabolism.',
     claims: ['food-iron', 'food-iodine', 'food-mineral', 'food-early'], limit: 'Too much iron can be harmful. If you think you are low, see a health professional and do not guess.',
   },
   fibre: {
-    name: 'Fibre', piece: 'Fibre', what: 'The part of plants that the body does not break down.',
+    name: 'Fibre', what: 'The part of plants that the body does not break down.',
     role: 'Helps the gut work and feeds the microbes that live there.', science: 'Effects depend on solubility, viscosity and fermentability of the fibre.',
     claims: ['food-carb', 'food-fibre', 'food-fibre-source'], limit: 'This road ends in the gut. Links between the gut and thinking in people are still being studied.',
   },

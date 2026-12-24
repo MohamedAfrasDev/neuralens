@@ -167,7 +167,7 @@ export function DayExplorer() {
                   <h1 className="font-serif text-[1.55rem] font-light leading-tight">{moment.beat.title}</h1>
                 </div>
               </div>
-              <ActivityScene kind={lead.kind} />
+              <ActivityScene kind={lead.kind} waking={lead.kind === 'sleep' && (lead.start + lead.duration - clock + 1440) % 1440 <= 30} />
               <p className="text-[15.5px] leading-relaxed">{moment.beat.simple}</p>
               <button className="chip w-full !text-left" onClick={() => openHash(KINDS[lead.kind].learn.hash)}>{KINDS[lead.kind].learn.label} ›</button>
               <ul className="text-[13px]">

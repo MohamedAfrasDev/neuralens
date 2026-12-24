@@ -5,7 +5,7 @@
 import { createJSONStorage } from 'zustand/middleware';
 
 const OFF = 'neuro.saving-off.v1';
-export const RECORD_KEYS = ['neuro.journal.v1', 'neuro.lifestyle.v1'];
+export const RECORD_KEYS = ['neuro.journal.v1', 'neuro.lifestyle.v1', 'neuro.paths.v1'];
 
 const store = () => (typeof window === 'undefined' ? null : window.localStorage);
 const quietly = <T,>(run: () => T, otherwise: T): T => {

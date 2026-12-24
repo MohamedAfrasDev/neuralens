@@ -91,3 +91,21 @@ The Lifestyle Lab's code was written without the skill. The skill was loaded for
 
 Evidence files mask 12-digit numbers as account IDs, and the Windows user name. This also masks the first digits of the migration's timestamp
 in the deployment log.
+
+## 2026-12-24: hosting review during the refinement pass (no deployment)
+
+The refinement code (nutrient pathways, fallback fixes, learning paths, drawings) was written without the skill.
+The skill was loaded through Claude Code's Skill tool for a review only; nothing was deployed or provisioned.
+
+- Read: `SKILL.md`, `core-app.md`, `core-routes.md`, the upload rules in `deployment-deploy.md`.
+- From it: response headers have to come from Next.js `headers()` because `amplify.jsonc` has no setting for
+  them; a deploy uploads uncommitted files too, except ignored paths.
+- Changed: four headers in `next.config.ts` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+  `Permissions-Policy`), and `.claude/` added to `.amplifyignore`. Not yet deployed.
+- Read-only check of production with `curl -sI`: HTTPS with HSTS and `nosniff` already present; files under
+  `/assets/` are served `max-age=0, s-maxage=3600` with an ETag. Their names are not content-hashed, so no
+  longer browser caching was added.
+- Not done: no Content-Security-Policy (it needs its own test pass, including the backend's address).
+
+**For the organizers:** the rules ask for proof that the skill was installed and used, without saying what form
+it should take, and the core app was built before it was installed. Worth confirming that this record is enough.

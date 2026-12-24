@@ -13,8 +13,9 @@ import { useLab } from '@/lib/store';
 import { Icon } from '../icons';
 import { ReadAloud } from '../read-aloud';
 import { ClaimNote } from '../scenario-parts';
+import { FoodArt } from './food-art';
 import { LifeIcon, Plate } from './life-icon';
-import { MicroScene } from './micro-scene';
+import { PathwayScene } from './pathway-scene';
 import { field, goTo, more, summary } from './parts';
 
 const GROUPS = Object.entries(FOOD_GROUPS) as [FoodGroup, (typeof FOOD_GROUPS)[FoodGroup]][];
@@ -152,7 +153,7 @@ function Explorer({ topic, footer }: { topic: ActivityDefinition; footer: React.
                 if (window.innerWidth < 1024) requestAnimationFrame(() => panel.current?.scrollIntoView({ block: 'nearest' }));
               }}
             >
-              <LifeIcon name={f.icon} className="size-7" />
+              <FoodArt id={f.id} className="size-12" />
               <span>{f.name}</span>
             </button>
           </li>
@@ -220,6 +221,7 @@ function Journey({ topic, footer }: { topic: ActivityDefinition; footer: React.R
             <h2 className="font-serif text-2xl font-light">{stage.title}</h2>
             <p className="text-[15px] leading-relaxed">{stage.explanation}</p>
             {science && <p className="border-t border-anatomy/15 pt-2 text-[13.5px] leading-relaxed">{stage.scientific}</p>}
+            <p className="text-[13px] leading-relaxed text-mute"><strong className="font-medium text-anatomy">What this step does not show.</strong> {stage.limit}</p>
             <ReadAloud text={`${stage.title}. ${stage.explanation}`} />
           </div>
           {stage.branch && (
@@ -250,7 +252,7 @@ function Journey({ topic, footer }: { topic: ActivityDefinition; footer: React.R
         <h2 className="font-serif text-xl font-light italic">{path.title}</h2>
         <p className="text-[13.5px] text-mute">{path.intro} {ENDS_AT[path.ends]}</p>
       </div>
-      <MicroScene key={`${nutrient}/${stage.id}`} id={stage.scene} piece={n.piece} />
+      <PathwayScene key={stage.id} stage={stage} />
       <ol className="flex gap-1 overflow-x-auto pb-1" aria-label={`The road of ${n.name.toLowerCase()}`}>
         {path.stages.map((s, i) => (
           <li key={s.id} className="min-w-24 flex-1">
@@ -300,7 +302,7 @@ function Meal({ topic, footer }: { topic: ActivityDefinition; footer: React.Reac
           <div className="grid grid-cols-2 gap-1.5 max-lg:max-h-60 max-lg:overflow-y-auto lg:grid-cols-1" role="group" aria-label="Add foods">
             {found.map((f) => (
               <button key={f.id} className="chip flex items-center gap-2 !px-2 !text-left" aria-pressed={meal.includes(f.id)} onClick={() => toggle(f.id)}>
-                {meal.includes(f.id) ? <Icon name="check" /> : <LifeIcon name={f.icon} />} {f.name}
+                <FoodArt id={f.id} className="size-8" /> <span className="flex-1">{f.name}</span> {meal.includes(f.id) && <Icon name="check" />}
               </button>
             ))}
           </div>
@@ -342,12 +344,12 @@ function Meal({ topic, footer }: { topic: ActivityDefinition; footer: React.Reac
       <section aria-label="Your plate">
         <div className="mx-auto flex aspect-square w-full max-w-[min(30rem,62svh)] items-center justify-center rounded-full border border-anatomy/30 bg-panel p-[9%] shadow-[inset_0_0_0_18px_rgb(23_25_29/0.04)]">
           {foods.length ? (
-            <ul className="flex flex-wrap items-center justify-center gap-2">
+            <ul className="flex max-h-full flex-wrap items-center justify-center gap-1 overflow-y-auto">
               {foods.map((f) => (
                 <li key={f.id}>
-                  <button aria-pressed={f.id === inspect} onClick={() => setInspect(f.id)} className="flex size-20 flex-col items-center justify-center gap-1 rounded-full border border-anatomy/30 bg-ink p-1 text-center text-[11px] leading-tight hover:border-anatomy aria-pressed:border-2 aria-pressed:border-select sm:size-24 sm:text-[12px]">
-                    <LifeIcon name={f.icon} className="size-6" />
-                    {f.name}
+                  <button aria-pressed={f.id === inspect} onClick={() => setInspect(f.id)} title={f.name} className={`flex flex-col items-center justify-center rounded-full p-0.5 text-center text-[11px] leading-tight hover:bg-ink aria-pressed:bg-ink aria-pressed:outline-2 aria-pressed:outline-select ${foods.length > 9 ? 'size-12 sm:size-14' : 'size-20 sm:size-24 sm:text-[12px]'}`}>
+                    <FoodArt id={f.id} className={foods.length > 9 ? 'size-9 sm:size-11' : 'size-12 sm:size-14'} />
+                    <span className={foods.length > 9 ? 'sr-only' : ''}>{f.name}</span>
                   </button>
                 </li>
               ))}

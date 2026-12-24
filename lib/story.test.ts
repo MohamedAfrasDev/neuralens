@@ -6,7 +6,6 @@ import { resolveAppearance } from '../engine/state';
 import { describeRegion } from '../engine/regions';
 import { EVERYDAY, FUNCTIONS, LANDING_FUNCTIONS, functionIds } from './functions';
 import { PARTS, labelOf } from './part-info';
-import { parseRoute } from './route';
 import { CHAPTERS, CUT, HABIT_GROUPS, chapterAt, chapterView, cutPosition } from './story';
 
 const manifest = JSON.parse(readFileSync('public/assets/brain-regions.json', 'utf8'));
@@ -20,7 +19,6 @@ describe('functions', () => {
     }
     // Never a single group standing for a whole behaviour.
     expect(f.groups.length).toBeGreaterThan(1);
-    if (f.link) expect(parseRoute(f.link.hash)).not.toBeNull();
   });
   it('offers four on the landing page', () => {
     expect(LANDING_FUNCTIONS).toEqual(['attention', 'memory', 'planning', 'senses']);

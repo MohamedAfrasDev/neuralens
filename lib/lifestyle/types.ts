@@ -43,7 +43,7 @@ export type Widget =
   | 'breathing' | 'break' | 'next-step' | 'recall' | 'spacing' | 'skill' | 'reading' | 'new-skill' | 'checks' | 'timer'
   | `story:${string}`;
 
-export type MicroScene = 'synapse' | 'vessel' | 'barrier' | 'membrane' | 'loop' | 'stress' | 'practice' | 'digestion' | 'absorption' | 'gut' | 'neuron' | 'transport';
+export type MicroScene = 'synapse' | 'vessel' | 'loop' | 'stress' | 'practice';
 
 /** Something a person does, and what it has to do with the brain. */
 export interface ActivityDefinition {

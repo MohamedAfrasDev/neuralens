@@ -126,6 +126,13 @@ input[type="checkbox"] {
   }
 }
 
+/* A phone held sideways; see `sideways` in brain-stage.tsx. */
+@custom-variant short-wide {
+  @media (orientation: landscape) and (max-height: 520px) and (width < 1024px) {
+    @slot;
+  }
+}
+
 /* The scroll story sets --reveal from 0 to 1 and the lab panels follow it. */
 .rv-left {
   opacity: var(--reveal);

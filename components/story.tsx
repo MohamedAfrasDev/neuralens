@@ -6,8 +6,10 @@
  */
 import { LANDING_FUNCTIONS, functionById } from '@/lib/functions';
 import { HABIT_GROUPS } from '@/lib/story';
+import { parseRoute } from '@/lib/route';
 import { useLab, type Module } from '@/lib/store';
 import { Icon } from './icons';
+import { PathChooser } from './learning-paths';
 
 const title = 'font-serif text-[clamp(2rem,4vw,3.5rem)] font-light leading-[1.02] tracking-[-0.015em]';
 const lead = 'mt-4 text-[15px] leading-relaxed text-mute';
@@ -114,12 +116,13 @@ export function Story({ enter, ready, status }: { enter: (next: Module, hash?: s
           <h2 id="choose-title" className={`${title} text-center`}>
             What would you like to discover?
           </h2>
-          <ul className="mt-6 grid border-t border-anatomy/25 max-lg:mt-3 lg:grid-cols-3">
+          <ul className="mt-6 grid border-t border-anatomy/25 max-lg:mt-3 sm:grid-cols-2 lg:grid-cols-4">
             {(
               [
                 ['explorer', '#/explorer', 'Explore the brain', 'Discover its structures and what they do.'],
-                ['scenarios', '#/scenarios/doomscrolling/understand', 'Understand your habits', 'Follow everyday situations and compare your choices.'],
-                ['experiments', '#/experiments/reaction', 'Try an experiment', 'Short tasks about attention, memory and reaction time.'],
+                ['scenarios', '#/scenarios/doomscrolling/understand', 'Understand everyday habits', 'Follow everyday situations and compare your choices.'],
+                ['lifestyle', '#/lifestyle', 'Explore lifestyle', 'See how food, sleep, movement and more involve the brain.'],
+                ['experiments', '#/experiments/reaction', 'Try cognitive experiments', 'Short tasks about attention, memory and reaction time.'],
               ] as const
             ).map(([module, hash, name, text]) => (
               <li key={module} className="border-b border-anatomy/25 lg:border-b-0 lg:border-l lg:first:border-l-0">
@@ -133,6 +136,9 @@ export function Story({ enter, ready, status }: { enter: (next: Module, hash?: s
               </li>
             ))}
           </ul>
+          <p className="mt-3 text-center">
+            <PathChooser go={(hash) => enter(parseRoute(hash)!.module, hash)} trigger={<button className={secondary}>Not sure? Start from a question</button>} />
+          </p>
         </div>
       </Section>
 
