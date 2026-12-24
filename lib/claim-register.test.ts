@@ -5,6 +5,8 @@ import { LIFE_CLAIMS } from './lifestyle/evidence';
 
 /** Sources whose abstract no index would give us on the last check. Only their titles support the wording. */
 const TITLE_ONLY = new Set(['yoo', 'fitz']);
+/** Claims added or compared after the first pass. */
+const LATER = new Map([['food-peptides', '2026-12-24'], ['food-lymph', '2026-12-24'], ['food-vitamin-kinds', '2026-12-24'], ['food-iron-absorb', '2026-12-24']]);
 const CHECKED = '2026-12-23';
 
 it('keeps the claim register in step with the app', async () => {
@@ -24,7 +26,7 @@ it('keeps the claim register in step with the app', async () => {
       `- **Intervention:** ${s.intervention ?? 'None recorded'}`,
       `- **Outcome:** ${s.outcomes ?? s.findings}`,
       `- **Limitations:** ${s.limitations}`,
-      `- **Verified:** ${CHECKED}. ${status}. Requires expert review.`,
+      `- **Verified:** ${LATER.get(c.id) ?? CHECKED}. ${status}. Requires expert review.`,
     ].join('\n');
   });
   const head = `# Claim verification register

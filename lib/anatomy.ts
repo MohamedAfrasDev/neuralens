@@ -54,6 +54,7 @@ export const GROUPS: StructureGroup[] = [
       s('striatum', 'Dorsal striatum', 'Caudate and putamen. Involved in action selection and habit learning.', paired('caudate', 'putamen')),
       s('ventral-striatum', 'Ventral striatum', 'Involved in reward learning. Shown here by the nucleus accumbens.', paired('accumbens_area')),
       s('pallidum', 'Pallidum', 'Part of the basal ganglia circuits that regulate movement and motivation.', paired('pallidum')),
+      s('ventral-dc', 'Ventral diencephalon', 'A region below the thalamus that contains the hypothalamus and neighbouring tissue.', paired('ventraldc')),
       s('callosum', 'Corpus callosum', 'The large fibre bridge between the two hemispheres.',
         ['anterior', 'mid_anterior', 'central', 'mid_posterior', 'posterior'].map((p) => `sub_cc_${p}`)),
       s('ventricles', 'Ventricles', 'Fluid-filled spaces that contain cerebrospinal fluid.',

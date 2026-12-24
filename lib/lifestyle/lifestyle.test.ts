@@ -14,14 +14,15 @@ import { BRAIN_SYSTEMS, type SystemId } from './systems';
 import { CATEGORIES, EXPERIMENT_CONNECTIONS, isTopic, TOPICS, topicFor, topicsOf } from './topics';
 import { STRATEGIES, strategyById } from './strategies';
 import { STORIES, storyById } from './stories';
-import { PATHWAY_LIST } from './pathways';
-import { FOODS, FOOD_GROUPS, mealSummary, NUTRIENT_IDS, NUTRIENTS, searchFoods } from './foods';
+import { DRAWN_AT, PATHWAYS, PATHWAY_LIST, describePicture } from './pathways';
+import { FOODS, FOOD_GROUPS, mealSummary, NUTRIENT_IDS, type NutrientId, NUTRIENTS, searchFoods } from './foods';
 import { clockGap, clockPart, clockText, describeSleep, NIGHT, NIGHT_LENGTH, opportunity, parseClock, schematicWave, stageAt, STAGES } from './sleep';
 import * as day from './day';
 import * as plan from './plan';
 import { daily, exportAll, readNumber, RECORD_FIELDS, recorded, sleepHours } from './records';
 import { brainFor, GHOST } from './visual';
 import { CATEGORY_ICON, hasIcon } from '@/components/lifestyle/life-icon';
+import { hasFoodArt } from '@/components/lifestyle/food-art';
 
 const atlas = JSON.stringify(manifest);
 
@@ -31,6 +32,7 @@ describe('lifestyle content', () => {
     ...STRATEGIES.map((s) => s.claim),
     ...FOODS.flatMap((f) => f.claims),
     ...NUTRIENT_IDS.flatMap((n) => NUTRIENTS[n].claims),
+    ...PATHWAY_LIST.flatMap((p) => p.stages.flatMap((s) => [...s.claims, ...(s.branch?.claims ?? [])])),
     ...STORIES.flatMap((s) => s.nodes.flatMap((n) => [...n.claims, ...n.choices.flatMap((c) => c.claim ?? [])])),
     ...Object.values(day.KINDS).flatMap((k) => k.beats.map((b) => b.claim)),
   ];
@@ -140,24 +142,57 @@ describe('food', () => {
     expect(searchFoods('  ')).toHaveLength(FOODS.length);
     expect(searchFoods('', 'fruit').every((f) => f.group === 'fruit')).toBe(true);
   });
-  it('gives each nutrient its own road of six steps', () => {
+  it('gives each nutrient its own road, with every step sourced and limited', () => {
     expect(PATHWAY_LIST.map((p) => p.nutrient)).toEqual(NUTRIENT_IDS);
-    // Roads differ in length, and every step rests on a claim that exists.
     expect(new Set(PATHWAY_LIST.map((p) => p.stages.length)).size).toBeGreaterThan(1);
     const known = new Set(LIFE_CLAIMS.map((c) => c.id));
+    const ids = PATHWAY_LIST.flatMap((p) => p.stages.map((s) => s.id));
+    expect(new Set(ids).size).toBe(ids.length);
     for (const p of PATHWAY_LIST) {
       expect(p.limitations.length).toBeGreaterThan(0);
       for (const s of p.stages) {
-        expect(s.claims.length).toBeGreaterThan(0);
-        for (const id of [...s.claims, ...(s.branch?.claims ?? [])]) expect(known).toContain(id);
+        expect(s.nutrient, s.id).toBe(p.nutrient);
+        expect(s.id.startsWith(`${p.nutrient}.`)).toBe(true);
+        expect(s.limit.length, s.id).toBeGreaterThan(0);
+        expect(s.claims.length, s.id).toBeGreaterThan(0);
+        for (const id of [...s.claims, ...(s.branch?.claims ?? [])]) expect(known, s.id).toContain(id);
       }
     }
-    // Only roads followed into the brain are drawn crossing into it; fibre never leaves the gut.
-    const crossing = ['barrier', 'transport', 'synapse', 'neuron', 'membrane'];
-    for (const p of PATHWAY_LIST.filter((p) => p.ends !== 'brain')) {
-      for (const s of p.stages) expect(crossing).not.toContain(s.scene);
+  });
+
+  it('never pairs a step with a picture of something else', () => {
+    for (const p of PATHWAY_LIST) {
+      for (const s of p.stages) {
+        expect(DRAWN_AT[s.picture.draw], s.id).toContain(s.place);
+        const words = describePicture(s.picture);
+        expect(words.label && words.caption, s.id).toBeTruthy();
+      }
+      // Eating shows food, not digestion.
+      expect(p.stages[0].picture.draw).toBe('meal');
+      // Only roads followed into the brain have steps there.
+      const atBrain = p.stages.filter((s) => s.place === 'barrier' || s.place === 'brain-cell');
+      expect(atBrain.length > 0, p.nutrient).toBe(p.ends === 'brain');
     }
-    expect(PATHWAY_LIST.find((p) => p.nutrient === 'fibre')!.ends).toBe('gut');
+  });
+
+  it('draws enzymes cutting only what human enzymes cut', () => {
+    const cuts = PATHWAY_LIST.filter((p) => p.stages.some((s) => s.picture.draw === 'cut')).map((p) => p.nutrient);
+    expect(cuts).toEqual(['carbohydrate', 'protein', 'fat', 'omega3']);
+  });
+
+  it('keeps fibre in the gut: uncut, fermented, never absorbed or sent to the brain', () => {
+    const fibre = PATHWAYS.fibre;
+    expect(fibre.ends).toBe('gut');
+    expect(fibre.stages.map((s) => s.picture.draw)).toEqual(['meal', 'intact', 'ferment']);
+    expect(fibre.stages.map((s) => s.place)).toEqual(['table', 'gut-upper', 'large-intestine']);
+    expect(describePicture({ draw: 'intact' }).caption).toMatch(/do not break/);
+  });
+
+  it('sends fats by way of lymph, and water-soluble nutrients by the blood', () => {
+    const into = (n: NutrientId) => PATHWAYS[n].stages.flatMap((s) => (s.picture.draw === 'absorb' ? [s.picture.into] : []));
+    expect(into('fat')).toEqual(['lymph']);
+    expect(into('omega3')).toEqual(['lymph']);
+    for (const n of ['carbohydrate', 'protein', 'vitamins', 'minerals'] as const) expect(into(n)).toEqual(['blood']);
   });
   it('describes a meal by variety and never by score', () => {
     const meal = mealSummary(['red-rice', 'dhal', 'gotukola', 'gotukola', 'unknown']);
@@ -368,6 +403,9 @@ describe('pictures', () => {
   it('has an icon for every name the content uses', () => {
     const names = [...TOPICS.map((t) => t.icon), ...FOODS.map((f) => f.icon), ...Object.values(day.KINDS).map((k) => k.icon), ...plan.OBJECTIVES.map((o) => o.icon), ...Object.values(CATEGORY_ICON)];
     expect(names.filter((n) => !hasIcon(n))).toEqual([]);
+  });
+  it('draws every food in the meal builder', () => {
+    expect(FOODS.filter((f) => !hasFoodArt(f.id)).map((f) => f.id)).toEqual([]);
   });
 });
 

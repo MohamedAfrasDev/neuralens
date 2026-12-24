@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { DEFAULT_STATE, type ViewState } from '@/engine/state';
-import { chooseView, tint, unseenNames, type StaticManifest } from './static-views';
+import { VISIBLE_PIXELS, betterPose, chooseView, pixelsOf, tint, unseenNames, type StaticManifest } from './static-views';
+import { STRUCTURES } from './anatomy';
+import { FUNCTIONS, functionIds } from './functions';
+import { BRAIN_SYSTEMS } from './lifestyle/systems';
 import { probeWebGL, requestedMode } from './visual-support';
 
 const manifest = JSON.parse(readFileSync('public/assets/views/views.json', 'utf8')) as StaticManifest;
@@ -68,5 +71,28 @@ describe('illustrated views', () => {
     const out = new Uint8ClampedArray(8);
     tint(picture, map, [undefined, [100, 50, 0]], out);
     expect([...out]).toEqual([100, 50, 0, 255, 200, 200, 200, 255]);
+  });
+});
+
+describe('every marked part can be shown in the illustrations', () => {
+  const mapped = [
+    ...FUNCTIONS.flatMap((f) => functionIds(f)),
+    ...STRUCTURES.flatMap((s) => s.ids),
+    ...Object.values(BRAIN_SYSTEMS).flatMap((s) => s.ids),
+  ];
+
+  it('has at least one view that shows each mapped region, apart from three buried in folds', () => {
+    const missing = [...new Set(mapped)].filter((id) => !Object.values(manifest.views).some((v) => pixelsOf(manifest, v, id) >= VISIBLE_PIXELS));
+    // Heschl's gyrus and the banks of the temporal sulcus lie inside folds. The app says so in words.
+    expect(missing.sort()).toEqual(['dk_lh_transversetemporal', 'dk_rh_bankssts', 'dk_rh_transversetemporal']);
+  });
+
+  it('offers a turn only when another view really shows more', () => {
+    const marked = state({ highlightIds: ['dk_rh_pericalcarine'] });
+    const turn = betterPose(manifest, marked, 'left');
+    expect(turn).not.toBeNull();
+    const name = chooseView(manifest, marked, { ...turn!, chosen: true });
+    expect(pixelsOf(manifest, manifest.views[name], 'dk_rh_pericalcarine')).toBeGreaterThanOrEqual(VISIBLE_PIXELS);
+    expect(betterPose(manifest, marked, name)).toBeNull();
   });
 });

@@ -73,6 +73,21 @@ export function chooseView(manifest: StaticManifest, state: ViewState, pose: Sta
   return best;
 }
 
+/** A direction that brings into view something marked and hidden in the shown picture, or null if none does. */
+export function betterPose(manifest: StaticManifest, state: ViewState, shown: string): StaticView['pose'] | null {
+  const sees = (name: string, id: string) => pixelsOf(manifest, manifest.views[name], id) >= VISIBLE_PIXELS;
+  const hidden = markedIds(state).filter((id) => !sees(shown, id));
+  let best: StaticView['pose'] | null = null;
+  let most = 0;
+  for (const view of Object.values(manifest.views)) {
+    // Ask the chooser, so the button can only offer a view it would really draw.
+    const name = chooseView(manifest, state, { ...view.pose, chosen: true });
+    const gain = hidden.filter((id) => sees(name, id)).length;
+    if (gain > most) [best, most] = [view.pose, gain];
+  }
+  return best;
+}
+
 export type Rgb = readonly [number, number, number];
 
 /**

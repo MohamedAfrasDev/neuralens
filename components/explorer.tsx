@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { describeRegion, searchRegions } from '@/engine/regions';
 import { VOLUMES, canIsolate, isolatedVolume } from '@/engine/state';
 import { GROUPS, STRUCTURES, type Structure } from '@/lib/anatomy';
+import { RELATED } from '@/lib/connections';
 import { EVERYDAY, FUNCTIONS, functionById, functionIds, type FunctionId } from '@/lib/functions';
 import { PARTS, SOURCES, labelOf } from '@/lib/part-info';
 import { useLab } from '@/lib/store';
@@ -12,7 +13,7 @@ import { Icon } from './icons';
 import { SectionLegend } from './section-legend';
 
 /** Structures hidden inside the brain: ghost the cortex so choosing one shows it. */
-const DEEP = new Set(['thalamus', 'hippocampus', 'amygdala', 'striatum', 'ventral-striatum', 'pallidum', 'callosum', 'ventricles', 'insula']);
+const DEEP = new Set(['thalamus', 'hippocampus', 'amygdala', 'striatum', 'ventral-striatum', 'pallidum', 'ventral-dc', 'callosum', 'ventricles', 'insula']);
 
 function chooseStructure(item: Structure) {
   const { view, patch, set } = useLab.getState();
@@ -25,8 +26,8 @@ function chooseStructure(item: Structure) {
   set({ structureId: item.id, func: null });
 }
 
-/** Lights up the parts a function uses. The person's other view settings are left alone. */
-function chooseFunction(id: FunctionId) {
+/** Marks the parts a function involves. The person's other view settings are left alone. */
+export function chooseFunction(id: FunctionId) {
   const { patch, set } = useLab.getState();
   const chosen = functionById(id);
   patch({
@@ -70,6 +71,7 @@ function BrowsePanel() {
   const explore = useLab((s) => s.explore);
   const func = useLab((s) => s.func);
   const set = useLab((s) => s.set);
+  const visual = useLab((s) => s.visual);
 
   return (
     <aside className="rv-left glass flex shrink-0 flex-col lg:pointer-events-auto lg:absolute lg:bottom-4 lg:left-4 lg:top-16 lg:w-60 xl:w-68">
@@ -104,7 +106,7 @@ function BrowsePanel() {
         </ul>
       )}
       <p className="border-t border-anatomy/10 px-4 py-2.5 text-[11px] leading-relaxed text-mute">
-        Drag to rotate · Select to explore
+        {visual === '3d' ? 'Drag to rotate · Select to explore' : visual === 'static' ? 'Select a part to explore · Turn it with the view buttons' : 'Choose a topic or part to read about it'}
         <br />
         Geometry:{' '}
         <a className="underline" href="https://brainder.org/brain-for-blender/">
@@ -314,12 +316,14 @@ function FunctionDetails({ id }: { id: FunctionId }) {
   return (
     <div className="mt-3 text-[13.5px] leading-relaxed">
       <p>{f.plain}</p>
+      <p className="mt-1 text-[13px] text-mute">For example: {f.example}</p>
       <h4 className="eyebrow mb-1.5 mt-5">Some of the parts involved</h4>
       <ul>
         {f.groups.map((g) => (
           <li key={g.name} className="border-t border-anatomy/15 py-2">
             <strong className="font-medium">{g.name}</strong>
             <p className="text-mute">{g.role}</p>
+            {g.approx && <p className="text-[11.5px] text-mute">Approximate on this model: {g.approx}</p>}
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {g.ids.map((region) => (
                 <button key={region} className="chip !px-2 !text-[12px]" onClick={() => chooseRegion(region)}>
@@ -330,11 +334,17 @@ function FunctionDetails({ id }: { id: FunctionId }) {
           </li>
         ))}
       </ul>
-      {f.link && (
-        <a className="mt-2 flex min-h-11 items-center gap-2 text-accent underline underline-offset-4" href={f.link.hash}>
-          {f.link.label}
-        </a>
-      )}
+      <h4 className="eyebrow mb-1.5 mt-5">Where this shows up</h4>
+      <ul className="space-y-1.5">
+        {RELATED[id].map((r) => (
+          <li key={r.hash}>
+            <a className="chip flex min-h-11 items-center justify-between gap-3" href={r.hash}>
+              <span>{r.label}</span>
+              <span className="text-[11.5px] text-mute">{r.kind}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
       <Sources keys={sources} open={science} />
       <p className="mt-3 text-[11px] text-mute">
         These areas work with many others; none does this alone. Colour shows which parts are being discussed, not activity.

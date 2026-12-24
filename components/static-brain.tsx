@@ -11,7 +11,7 @@ import { baseColor } from '@/engine/section';
 import { describeRegion } from '@/engine/regions';
 import { DEFAULT_STATE, type ViewState } from '@/engine/state';
 import { placeLabels } from '@/lib/layout';
-import { VISIBLE_PIXELS, chooseView, markedIds, pixelsOf, tint, unseenNames, type Rgb, type StaticManifest, type StaticPose } from '@/lib/static-views';
+import { VISIBLE_PIXELS, betterPose, chooseView, markedIds, pixelsOf, tint, unseenNames, type Rgb, type StaticManifest, type StaticPose } from '@/lib/static-views';
 import { REASON_TEXT } from '@/lib/visual-support';
 import { useLab, type SideMarks } from '@/lib/store';
 
@@ -113,18 +113,16 @@ async function regionAt(manifest: StaticManifest, name: string, canvas: HTMLCanv
 }
 
 /** One side of a comparison, drawn into the slot the comparison view provides. */
-function Side({ manifest, marks, color, selectedId, label }: { manifest: StaticManifest; marks: SideMarks['a']; color: Rgb; selectedId: string | null; label: string }) {
+function Side({ manifest, view, marks, color, selectedId, label }: { manifest: StaticManifest; view: string; marks: SideMarks['a']; color: Rgb; selectedId: string | null; label: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const token = useRef(0);
   useEffect(() => {
-    const state: ViewState = { ...DEFAULT_STATE, highlightIds: marks.primary, supportIds: marks.supporting };
-    const name = chooseView(manifest, state, { azimuth: -90, elevation: 0 });
     const colours: (Rgb | undefined)[] = [
       undefined,
       ...manifest.ids.map((id) => (id === selectedId ? PICKED : marks.primary.includes(id) ? color : marks.supporting.includes(id) ? SUPPORT : undefined)),
     ];
-    void draw(canvas.current!, manifest, name, colours, token).catch(() => {});
-  }, [manifest, marks, color, selectedId]);
+    void draw(canvas.current!, manifest, view, colours, token).catch(() => {});
+  }, [manifest, view, marks, color, selectedId]);
   return <canvas ref={canvas} role="img" aria-label={label} className="absolute inset-0 h-full w-full object-contain" />;
 }
 
@@ -239,6 +237,11 @@ export function StaticBrain({
 
   const view = manifest?.views[shown];
   const unseen = manifest && view?.regions ? unseenNames(manifest, view, markedIds(state), nameOf) : [];
+  const turn = manifest && unseen.length ? betterPose(manifest, state, shown) : null;
+  // One view for both routines, chosen from everything either marks, so the two can be compared fairly.
+  const both = manifest
+    ? chooseView(manifest, { ...DEFAULT_STATE, highlightIds: [...marks.a.primary, ...marks.b.primary], supportIds: [...marks.a.supporting, ...marks.b.supporting] }, { azimuth: -90, elevation: 0 })
+    : 'default';
   const names = callouts.map((c) => c.name).join(', ');
 
   return (
@@ -259,7 +262,18 @@ export function StaticBrain({
         />
         {!comparing && (
           <div ref={caption} className={`absolute w-max max-w-[min(92vw,30rem)] -translate-x-1/2 text-center text-[12px] text-anatomy/80 ${lab ? '' : 'pointer-events-auto'}`}>
-            {unseen.length > 0 && <p className="mb-1">Not visible from this side: {unseen.slice(0, 4).join(', ').toLowerCase()}.</p>}
+            {unseen.length > 0 && (
+              <p className="glass mb-1 px-3 py-1">
+                Not visible from this side: {unseen.slice(0, 4).join(', ').toLowerCase()}.
+                {!turn && ' No ready-made picture can show these here; they lie deep or inside a fold.'}
+                {turn && (
+                  <button className="pointer-events-auto ml-1 min-h-8 px-2 underline" onClick={() => window.dispatchEvent(new CustomEvent('brain:look', { detail: { ...turn, chosen: true } }))}>
+                    Turn to show more
+                  </button>
+                )}
+              </p>
+            )}
+            {view?.kind === 'section' && markedIds(state).length > 0 && <p className="glass mb-1 px-3 py-1">The chosen parts are not marked on this ready-made slice. Turn the cross-section off to see them.</p>}
             {told && (
               <div className="glass px-3 py-1">
                 <p role="status" className="inline">You’re viewing the illustrated version.</p>
@@ -291,7 +305,7 @@ export function StaticBrain({
         manifest &&
         (['a', 'b'] as const).map((side) =>
           slots[side]
-            ? createPortal(<Side manifest={manifest} marks={marks[side]} color={SIDE[side]} selectedId={inspectId} label={`Illustration for routine ${side.toUpperCase()}`} />, slots[side], side)
+            ? createPortal(<Side manifest={manifest} view={both} marks={marks[side]} color={SIDE[side]} selectedId={inspectId} label={`Illustration for routine ${side.toUpperCase()}`} />, slots[side], side)
             : null,
         )}
     </>

@@ -43,7 +43,7 @@ export function ExplorerToolbar() {
     <div
       role="toolbar"
       aria-label="Visualization controls"
-      className="glass pointer-events-auto fixed right-2 top-[3.6rem] z-30 flex max-w-[calc(100vw-1rem)] gap-0.5 p-1 text-[11.5px] lg:right-4 lg:top-3 xl:text-[12.5px]"
+      className="glass pointer-events-auto fixed right-2 top-[3.6rem] z-30 flex max-w-[calc(100vw-1rem)] gap-0.5 p-1 text-[11.5px] short-wide:top-3 max-[379px]:right-1 max-[379px]:max-w-[calc(100vw-0.5rem)] max-[379px]:gap-0 max-[379px]:text-[11px] lg:right-4 lg:top-3 xl:text-[12.5px]"
     >
       <Menu title="Visualization">
         <div className="grid grid-cols-3 gap-1.5">

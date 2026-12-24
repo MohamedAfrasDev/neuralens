@@ -117,6 +117,7 @@ function Everyday({ id }: { id: ExperimentId }) {
       <button className="chip mt-1.5 w-full" onClick={() => useLab.getState().set({ module: 'lifestyle', lifePage: link.category, lifeTopic: link.topic })}>
         {TOPICS.find((t) => t.category === link.category && t.id === link.topic)?.name} in the Lifestyle Lab ›
       </button>
+      <a className="mt-1 flex min-h-11 items-center text-[13px] text-accent underline" href="#/lifestyle/plan">Choose something small to try, and add it to your plan</a>
       {earlier.length > 0 && (
         <p className="mt-2 text-[12.5px] leading-relaxed">
           Your saved runs: {earlier.slice(-5).map((e) => `${Math.round(e.value!.ms)} ms`).join(', ')}. Runs differ because of practice, tiredness, your device and what is around you. They cannot show what your sleep or habits did.

@@ -1,12 +1,12 @@
 # Scientific evidence
 
-The Lifestyle Lab has 76 claims from 76 sources. Every claim was checked by an AI assistant (Claude Code) on
-2026-12-23. **No domain expert has reviewed any of them.**
+The Lifestyle Lab has 80 claims from 79 sources. Every claim was checked by an AI assistant (Claude Code), 76 on
+2026-12-23 and four about digestion and absorption on 2026-12-24. **No domain expert has reviewed any of them.**
 
 | How much of the source was read | Claims |
 |---|---|
-| Abstract | 55 |
-| The guidance page | 20 |
+| Abstract | 56 |
+| The guidance page | 23 |
 | Title and record only (`fitz`) | 1 |
 
 No full paper is claimed to have been read. The app shows this basis beside each claim.
@@ -14,8 +14,8 @@ No full paper is claimed to have been read. The app shows this basis beside each
 | Kind of evidence | Claims |
 |---|---|
 | Experimental finding | 29 |
-| Physiological knowledge | 21 |
-| Public health guidance | 17 |
+| Physiological knowledge | 23 |
+| Public health guidance | 19 |
 | Association | 4 |
 | Anatomy | 3 |
 | Concept, mechanism | 1 each |
@@ -41,8 +41,8 @@ percentage.
 node tools/check-sources.mjs
 ```
 
-It checks each DOI against Crossref by title, and that each guidance page answers. Last run, 2026-12-23: 81 DOIs and
-20 pages (whole app), 0 problems. It cannot tell whether a claim describes its source correctly.
+It checks each DOI against Crossref by title, and that each guidance page answers. Last run, 2026-12-24: 82 DOIs and
+22 pages (whole app), 0 problems. It cannot tell whether a claim describes its source correctly.
 
 ## What a reviewer should look at first
 

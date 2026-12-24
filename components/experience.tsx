@@ -12,7 +12,8 @@ import { CompareView } from './compare-view';
 import { AccountSync } from './account-panel';
 import { JournalView } from './journal-view';
 import { EvidenceLibrary } from './evidence-library';
-import { Explorer } from './explorer';
+import { Explorer, chooseFunction } from './explorer';
+import { PathBar } from './learning-paths';
 import { ExplorerToolbar } from './explorer-toolbar';
 import { ScenarioLab } from './scenario-lab';
 import { Icon } from './icons';
@@ -42,9 +43,9 @@ function SmallMenu({ current, go, wide }: { current: Module | null; go: (id: Mod
   const [open, setOpen] = useState(false);
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className={`pointer-events-auto flex min-h-11 items-center gap-1.5 border border-anatomy/20 bg-panel px-3 text-[13px] ${wide ? 'min-[1360px]:hidden' : 'lg:hidden'}`}>
+      <PopoverTrigger className={`pointer-events-auto flex min-h-11 items-center gap-1.5 border border-anatomy/20 bg-panel px-3 text-[13px] ${wide ? 'sm:mr-auto min-[1360px]:hidden' : 'lg:hidden'}`}>
         <span className="sr-only">Menu. </span>
-        {MODULES.find(([id]) => id === current)?.[1] ?? 'Menu'}
+        {MODULES.find(([id]) => id === current)?.[2] ?? 'Menu'}
         <Icon name="chevron" className="size-3.5" />
       </PopoverTrigger>
       <PopoverContent align="end" sideOffset={8} collisionPadding={8} className="w-60 p-1">
@@ -139,6 +140,7 @@ export function Experience() {
       const route = parseRoute(window.location.hash);
       if (!route) return;
       useLab.getState().set(route);
+      if (route.func) chooseFunction(route.func);
       window.scrollTo(0, document.documentElement.scrollHeight);
     };
     open();
@@ -166,6 +168,7 @@ export function Experience() {
   function enter(next: Module, hash?: string) {
     const route = hash ? parseRoute(hash) : null;
     useLab.getState().set(route ?? { module: next });
+    if (route?.func) chooseFunction(route.func);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduced ? 'auto' : 'smooth' });
   }
@@ -187,7 +190,7 @@ export function Experience() {
           NeuraLens.
         </button>
         <SmallMenu current={lab ? current : null} go={go} wide={lab && current === 'explorer'} />
-        <nav aria-label="Main" className={`pointer-events-auto hidden min-w-0 gap-0.5 text-[13px] xl:gap-1 ${lab && current === 'explorer' ? 'min-[1360px]:flex' : 'lg:flex'}`}>
+        <nav aria-label="Main" className={`pointer-events-auto hidden min-w-0 gap-0.5 text-[13px] xl:gap-1 ${lab && current === 'explorer' ? 'mr-auto min-[1360px]:flex' : 'lg:flex'}`}>
           {MODULES.map(([id, label, long]) => (
             <button
               key={id}
@@ -197,9 +200,9 @@ export function Experience() {
                 lab && current === id ? 'font-medium text-anatomy' : 'text-mute'
               }`}
             >
-              {/* The explorer's toolbar shares this row, so the long names wait for a wider window there. */}
-              <span className={lab && current === 'explorer' ? '2xl:hidden' : 'xl:hidden'}>{label}</span>
-              <span className={`hidden ${lab && current === 'explorer' ? '2xl:inline' : 'xl:inline'}`}>{long}</span>
+              {/* The explorer only shows this row from 1360px, where its toolbar leaves room for full names. */}
+              <span className={lab && current === 'explorer' ? 'hidden' : 'xl:hidden'}>{label}</span>
+              <span className={lab && current === 'explorer' ? '' : 'hidden xl:inline'}>{long}</span>
             </button>
           ))}
         </nav>
@@ -219,7 +222,7 @@ export function Experience() {
         <button
           onClick={() => enter('explorer')}
           className={`pointer-events-auto whitespace-nowrap bg-anatomy px-4 py-2 text-[13px] font-medium text-ink transition-opacity max-sm:hidden ${
-            lab ? (current === 'explorer' ? 'invisible' : 'hidden') : ''
+            lab ? 'hidden' : ''
           }`}
         >
           Skip intro
@@ -227,6 +230,7 @@ export function Experience() {
       </header>
 
       <Story enter={enter} ready={ready} status={status} />
+      <PathBar go={(hash) => enter(parseRoute(hash)!.module, hash)} />
 
       {visual === 'text' && (
         <p role="status" className={`glass fixed left-1/2 z-40 ${lab ? 'bottom-2' : 'top-16'} w-max max-w-[92vw] -translate-x-1/2 px-4 py-2 text-center text-[13px]`}>
@@ -249,7 +253,7 @@ export function Experience() {
         ) : (
         <div
           key={current}
-          className={`rv-up scroll-thin absolute inset-x-0 bottom-0 flex flex-col gap-3 ${workspace ? 'top-16 max-lg:bg-ink' : 'h-[50%] [@media(max-height:520px)]:h-[75%]'} overflow-y-auto overflow-x-hidden p-3 lg:contents ${
+          className={`rv-up scroll-thin absolute inset-x-0 bottom-0 flex flex-col gap-3 ${workspace ? 'top-16 max-lg:bg-ink' : 'h-[50%] [@media(max-height:520px)]:h-[75%] short-wide:!left-1/2 short-wide:!top-16 short-wide:!h-auto'} overflow-y-auto overflow-x-hidden p-3 lg:contents ${
             lab ? 'pointer-events-auto' : ''
           }`}
         >
