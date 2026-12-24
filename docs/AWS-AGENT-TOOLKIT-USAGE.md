@@ -109,3 +109,28 @@ The skill was loaded through Claude Code's Skill tool for a review only; nothing
 
 **For the organizers:** the rules ask for proof that the skill was installed and used, without saying what form
 it should take, and the core app was built before it was installed. Worth confirming that this record is enough.
+
+## 2026-12-24: release check
+
+The `aws-amplify` skill was loaded again with the Skill tool and `references/domains.md` and `core-app.md` were read.
+Commands were read-only; nothing was deployed and no domain was added. Output:
+[evidence/2026-12-24-release-check.txt](evidence/2026-12-24-release-check.txt).
+
+| Finding | Consequence |
+|---|---|
+| Production serves deployment `7t7kci7pid`, made 2026-12-24 10:34 | Later merged changes and the release refinements are not deployed |
+| The app has only its two default `amplify.app` domains | `neuralens.afras.dev` is not attached to Amplify |
+| That address answers with `Server: Vercel` | It cannot be submitted as the Amplify deployment |
+
+To move the address (needs the owner's approval, changes live DNS): run
+`aws amplifygen3 domain add neuralens.afras.dev -e production --dns-type manual`, put the records it prints at the DNS
+provider in place of the current ones, then run
+`aws amplifygen3 domain verify neuralens.afras.dev --watch --timeout 10m`.
+
+After the owner approved it, `aws amplifygen3 deploy --region ap-south-1 --logs` deployed the working tree to preview
+(`8mref8opn5`, no new migrations). All 24 browser tests passed against that address. Output:
+[evidence/2026-12-24-deploy-preview-release.txt](evidence/2026-12-24-deploy-preview-release.txt).
+
+With the owner's approval, `aws amplifygen3 deploy -e production --region ap-south-1 --logs` then deployed the same
+build to production (`73iv0ow2u6`, no new migrations), and all 24 browser tests passed against it. Output:
+[evidence/2026-12-24-deploy-production-release.txt](evidence/2026-12-24-deploy-production-release.txt).

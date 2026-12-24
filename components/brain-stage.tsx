@@ -11,6 +11,7 @@ import { COMPARISONS } from '@/lib/compare';
 import { current, nodeAt, validPath } from '@/lib/graph';
 import { AREAS } from '@/lib/plain';
 import { SYSTEMS } from '@/lib/systems';
+import { cameraContext, heldAfter, turned, type LookRequest } from '@/lib/camera';
 import { framing, freeArea, placeLabels, type Dock } from '@/lib/layout';
 import { functionById } from '@/lib/functions';
 import { CHAPTERS, HABIT_GROUPS, chapterFraming, chapterPose, chapterView, cutPosition, story } from '@/lib/story';
@@ -210,7 +211,11 @@ export default function BrainStage() {
   // Registered first, so a view asked for in the same commit is not missed.
   useEffect(() => {
     const look = (e: Event) => {
-      shot.current.pose = (e as CustomEvent<Shot['pose']>).detail;
+      const request = (e as CustomEvent<LookRequest>).detail;
+      shot.current.pose = request;
+      const { cameraHeld, set } = useLab.getState();
+      const held = heldAfter(cameraHeld, request);
+      if (held !== cameraHeld) set({ cameraHeld: held });
     };
     window.addEventListener('brain:look', look);
     return () => window.removeEventListener('brain:look', look);
@@ -260,6 +265,7 @@ export default function BrainStage() {
     engine.onSection = (status, message) => set({ section: { status, message } });
     engine.onCut = (cut) => set({ cut });
     engine.onSelect = chooseRegion;
+    engine.onOrbit = (from, to) => { if (useLab.getState().lab && turned(from, to)) set({ cameraHeld: true }); };
     // A volume that fails to load must not leave the open patch looking like an isolated solid.
     engine.onVolumeError = (id) => {
       const s = useLab.getState();
@@ -489,9 +495,15 @@ export default function BrainStage() {
     if (engineRef.current) engineRef.current.paused = testing;
   }, [testing, report]);
 
-  // Fly to the view that suits the current module or moment.
+  // Somewhere new, or a new renderer: the lesson frames the brain again. Declared before the flight below.
+  const context = useLab(cameraContext);
   useEffect(() => {
-    if ((!report && visual === '3d') || !lab) return;
+    useLab.getState().set({ cameraHeld: false, turn: 0 });
+  }, [context, visual, attempt]);
+
+  // Fly to the view that suits the current module or moment, unless the person is holding the camera.
+  useEffect(() => {
+    if ((!report && visual === '3d') || !lab || useLab.getState().cameraHeld) return;
     if (module === 'explorer' && useLab.getState().view.clip.axis) return;
     if (module === 'lifestyle' && lifeLook.cut) return;
     const chosen = module === 'explorer' && explore === 'function' && func ? functionById(func).view : null;

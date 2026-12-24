@@ -260,7 +260,7 @@ export function DayExplorer() {
         <button className="chip w-full" onClick={() => goTo('compare')}>Compare two days ›</button>
       </section>
 
-      <section data-dock="bottom" aria-label="24-hour timeline" className="rv-up shrink-0 max-lg:order-first lg:pointer-events-none lg:absolute lg:inset-x-4 lg:bottom-4">
+      <section data-dock="bottom" data-lift aria-label="24-hour timeline" className="rv-up shrink-0 max-lg:order-first lg:pointer-events-none lg:absolute lg:inset-x-4 lg:bottom-4">
         <div className="glass mx-auto max-w-[1500px] p-3 lg:pointer-events-auto">
           <div className="flex flex-wrap items-center justify-center gap-1.5">
             <button className="chip" onClick={() => step(-1)} aria-label="Previous moment">‹</button>

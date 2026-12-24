@@ -22,6 +22,8 @@ it('keeps the claim register in step with the app', async () => {
       `- **Scientific wording:** ${science}`,
       `- **Source:** ${s.authors} (${s.year}). ${s.title}. ${s.url ?? `https://doi.org/${s.doi}`}`,
       `- **Evidence type:** ${EVIDENCE_LABEL[c.type]}`,
+      `- **Study design:** ${s.design}`,
+      `- **Used in:** ${c.scenarios.join(', ')}`,
       `- **Population:** ${s.population}`,
       `- **Intervention:** ${s.intervention ?? 'None recorded'}`,
       `- **Outcome:** ${s.outcomes ?? s.findings}`,

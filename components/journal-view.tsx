@@ -34,7 +34,7 @@ function Trend({ days, field }: { days: DayEntry[]; field: (typeof FIELDS)[numbe
 }
 
 export function JournalView() {
-  const { days, experiments, saveDay, clear } = useJournal();
+  const { days, experiments, saveDay, removeDay, removeExperiment, clear } = useJournal();
   const [date, setDate] = useState(today());
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [confirming, setConfirming] = useState(false);
@@ -112,16 +112,26 @@ export function JournalView() {
         <p className="text-[12.5px] text-mute">Nothing recorded yet.</p>
       )}
 
-      {days.some((d) => d.note) && (
+      {days.length > 0 && (
         <>
-          <h3 className="eyebrow mb-2 mt-6">Your observations</h3>
-          <ul className="space-y-1.5 text-[12px]">
-            {[...days].reverse().filter((d) => d.note).slice(0, 10).map((d) => (
-              <li key={d.date} className="border-b border-anatomy/10 pb-1.5">
-                <span className="text-mute">{d.date}</span> {d.note}
+          <h3 className="eyebrow mb-2 mt-6">Your days</h3>
+          <ul className="space-y-1 text-[12.5px]">
+            {[...days].reverse().slice(0, 30).map((d) => (
+              <li key={d.date} className="flex items-start gap-2 border-b border-anatomy/10 pb-1">
+                <span className="min-w-0 flex-1 break-words py-2">
+                  <span className="text-mute">{d.date}</span>{' '}
+                  {[...FIELDS.filter((f) => d[f.key] !== undefined).map((f) => `${f.label} ${d[f.key]}${f.unit ? ` ${f.unit}` : ''}`), d.note].filter(Boolean).join(' · ') || 'More is in your lifestyle records'}
+                </span>
+                <button className="min-h-11 shrink-0 px-2 underline" aria-label={`Edit ${d.date}`} onClick={() => { setDate(d.date); setDraft(Object.fromEntries([...FIELDS.map((f) => [f.key, d[f.key]?.toString() ?? '']), ['note', d.note ?? '']])); }}>
+                  Edit
+                </button>
+                <button className="min-h-11 shrink-0 px-2 underline" aria-label={`Delete ${d.date}`} onClick={() => removeDay(d.date)}>
+                  Delete
+                </button>
               </li>
             ))}
           </ul>
+          <p className="mt-1 text-[11.5px] text-mute">Edit puts a day back in the form above. Saving replaces what you change.</p>
         </>
       )}
 
@@ -132,6 +142,8 @@ export function JournalView() {
             <li key={e.at} className="border-b border-anatomy/10 pb-1.5">
               <span className="font-medium capitalize">{e.experiment}</span> <span className="text-mute">{new Date(e.at).toLocaleString()}</span>
               <span className="block text-mute">{e.stats.map(([k, v]) => `${k}: ${v}`).join(' · ')}</span>
+              <a className="mr-4 inline-flex min-h-11 items-center text-accent underline" href={`#/experiments/${e.experiment}`}>Open the lesson</a>
+              <button className="min-h-11 underline" aria-label={`Delete ${e.experiment} result`} onClick={() => removeExperiment(e.at)}>Delete</button>
             </li>
           ))}
         </ul>

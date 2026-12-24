@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ExperimentId, Outcome } from '@/lib/experiment-guides';
 import { COLOURS, median, sequence } from '@/lib/experiments';
-import { analyseFocus, analyseStroop, analyseSwitching, focusPlan, iqr, judgeSwitching, MAX_MS, MIN_MS, seeded, stroopPlan, switchPlan, type Block, type Record_, type Trial } from '@/lib/trials';
+import { analyseFocus, analyseStroop, analyseSwitching, focusPlan, iqr, judgeFocus, judgeStroop, judgeSwitching, MAX_MS, MIN_MS, seeded, stroopPlan, switchPlan, type Block, type Record_, type Trial } from '@/lib/trials';
 import { TrialRunner } from './trial-runner';
 
 interface TaskProps {
@@ -139,20 +139,17 @@ function Stroop({ onDone }: TaskProps) {
       show={(t) => <span className="font-serif text-6xl" style={{ color: COLOURS[t.answer].hex }}>{t.stimulus}</span>}
       onDone={(records, premature) => {
         const a = analyseStroop(records);
-        const cost = a.interference === null ? null : Math.round(a.interference);
+        const verdict = judgeStroop(records);
+        const cost = verdict.difference;
         onDone({
           stats: [
-            ['Interference', signed(a.interference)],
+            ['Interference', signed(cost)],
             ['Errors', String(a.matching.errors + a.conflicting.errors)],
             ['Matching accuracy', percent(a.matching.accuracy)],
             ['Conflicting accuracy', percent(a.conflicting.accuracy)],
           ],
-          summary:
-            cost === null
-              ? 'There were not enough correct answers to compare the two kinds of word.'
-              : cost > 0
-                ? `You were ${cost} ms slower when the word named a different colour.`
-                : `You were not slower on conflicting words this time (${cost} ms). That is your actual result.`,
+          summary: verdict.summary,
+          cautions: verdict.cautions,
           conditions: [a.matching, a.conflicting],
           excluded: excluded(records, premature),
           trials: trialRows(records, (t) => (t.matching ? 'Matching' : 'Conflicting')),
@@ -333,22 +330,19 @@ function Focus({ onDone }: TaskProps) {
       )}
       onDone={(records, premature) => {
         const a = analyseFocus(records);
-        const resume = a.resumeCost === null ? null : Math.round(a.resumeCost);
+        const verdict = judgeFocus(records);
+        const resume = verdict.difference;
         const order = plan[1].id === 'calm' ? 'uninterrupted first' : 'interrupted first';
         onDone({
           stats: [
-            ['Uninterrupted block', `${(a.calmTotal / 1000).toFixed(1)} s`],
-            ['Interrupted block', `${(a.interruptedTotal / 1000).toFixed(1)} s`],
-            ['Errors', `${a.calm.errors} vs ${a.interrupted.errors}`],
-            ['Right after an interruption', signed(a.resumeCost)],
+            ['Right after an interruption', signed(resume)],
+            ['Errors, uninterrupted vs interrupted', `${a.calm.errors} vs ${a.interrupted.errors}`],
+            // Middle times, not sums: a left-out trial would make one block's sum look shorter.
+            ['Median, uninterrupted', ms(a.calm.median)],
+            ['Median, interrupted', ms(a.interrupted.median)],
           ],
-          summary: `${
-            resume === null
-              ? 'There were not enough correct trials to look at the moment after an interruption.'
-              : resume > 0
-                ? `The first trial after an interruption took ${resume} ms longer than the others in that block.`
-                : `The first trial after an interruption was not slower than the others this time (${resume} ms).`
-          } You did the ${order}, which can also affect the totals.`,
+          summary: `${verdict.summary} You did the ${order}, which can also affect the results.`,
+          cautions: verdict.cautions,
           conditions: [a.calm, a.interrupted, a.after, a.other],
           excluded: excluded(records, premature),
           trials: trialRows(records, (t, block) => (block === 'calm' ? 'Uninterrupted' : t.interrupt ? 'After interruption' : 'Interrupted block')),

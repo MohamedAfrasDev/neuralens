@@ -296,3 +296,41 @@ export function judgeSwitching(records: readonly Record_[], demo: boolean): Verd
           : `Switch trials were ${-difference} ms faster than repeat trials this time. That is the actual result; runs vary.`;
   return { difference, cautions, summary };
 }
+
+/** Below this many correct answers in either condition, no difference is stated. */
+export const MIN_CORRECT = { stroop: 6, afterInterruption: 2 };
+
+/** A difference between two conditions, only when both have enough correct answers to have a middle. */
+const stated = (a: ConditionResult, b: ConditionResult, needed: number) =>
+  a.times.length >= needed && b.times.length >= needed && a.median !== null && b.median !== null ? Math.round(a.median - b.median) : null;
+
+const lowAccuracy = (...c: ConditionResult[]) =>
+  c.some((x) => x.accuracy !== null && x.accuracy < LOW_ACCURACY) ? [`Accuracy was below ${LOW_ACCURACY * 100}% in at least one condition, so the times are hard to interpret.`] : [];
+
+export function judgeStroop(records: readonly Record_[]): Verdict {
+  const { matching, conflicting } = analyseStroop(records);
+  const difference = stated(conflicting, matching, MIN_CORRECT.stroop);
+  const summary =
+    difference === null
+      ? 'There were not enough correct answers to compare the two kinds of word.'
+      : Math.abs(difference) < SMALL_MS
+        ? `Both kinds of word took about the same time here (${Math.abs(difference)} ms apart). That is your actual result.`
+        : difference > 0
+          ? `You were ${difference} ms slower when the word named a different colour.`
+          : `You were ${-difference} ms faster on conflicting words this time. That is the actual result; runs vary.`;
+  return { difference, summary, cautions: ['About a dozen words of each kind is a short run, so the difference can change a lot from one try to the next.', ...lowAccuracy(matching, conflicting)] };
+}
+
+export function judgeFocus(records: readonly Record_[]): Verdict {
+  const { calm, interrupted, after, other } = analyseFocus(records);
+  const difference = stated(after, other, MIN_CORRECT.afterInterruption);
+  const summary =
+    difference === null
+      ? 'There were not enough correct trials to look at the moment after an interruption.'
+      : Math.abs(difference) < SMALL_MS
+        ? `The first trial after an interruption took about as long as the others in that block (${Math.abs(difference)} ms apart).`
+        : difference > 0
+          ? `The first trial after an interruption took ${difference} ms longer than the others in that block.`
+          : `The first trial after an interruption was ${-difference} ms faster than the others this time.`;
+  return { difference, summary, cautions: ['Only three trials come straight after an interruption. Treat this difference as an illustration, not a measurement of you.', ...lowAccuracy(calm, interrupted)] };
+}

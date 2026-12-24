@@ -116,7 +116,7 @@ export const COMPARISONS: Record<string, Comparison> = {
       { label: 'Notification checks', value: String(v.checks * day) },
       { label: 'Scheduled work', value: duration(v.focus * day) },
     ],
-    difference: (a, b, day) => `${duration((a.scroll - b.scroll) * day)} less scrolling in ${a.scroll >= b.scroll ? 'B' : 'A'}`,
+    difference: (a, b, day) => (a.scroll === b.scroll ? 'The same scrolling in A and B' : `${duration((a.scroll - b.scroll) * day)} less scrolling in ${a.scroll > b.scroll ? 'B' : 'A'}`),
     assumptions: [
       'Totals are your daily figures multiplied by days.',
       'Time not spent scrolling is left unallocated unless you allocate it. It does not guarantee productivity or better health.',
@@ -174,7 +174,8 @@ export function change(id: string, values: Values, key: string, wanted: number):
   if (day?.keys.includes(key)) {
     const unit = (k: string) => (k === 'hours' ? 60 : 1);
     const others = day.keys.filter((k) => k !== key).map((k) => values[k] * unit(k));
-    value = Math.max(param.min, Math.min(value, room(others) / unit(key)));
+    // Rounded down to a whole step, so what is left over never pushes the day past 24 hours.
+    value = Math.max(param.min, Math.min(value, Math.floor(room(others) / unit(key) / param.step) * param.step));
   }
   return { ...values, [key]: value };
 }

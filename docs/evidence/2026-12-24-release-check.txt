@@ -1,0 +1,96 @@
+Read-only release check, 2026-12-24. Claude Code, aws-amplify skill loaded through the Skill tool. AWS account number removed.
+
+$ aws amplifygen3 app list --region ap-south-1
+NAME       UPDATED AT
+neuralens  2026-12-23 13:22 UTC+05:30
+
+$ aws amplifygen3 app get --region ap-south-1
+App overview
+  App name:         neuralens
+  ARN:              arn:aws:amplifygen3:ap-south-1:<account>:app/neuralens
+  Install command:  npm ci
+  Build command:    npx @aws-amplifygen3/adapter-nextjs
+  Output dir:       .amplify
+  CreatedAt:        2026-12-23 13:22 UTC+05:30
+  UpdatedAt:        2026-12-23 13:22 UTC+05:30
+
+Backend
+  Status:  READY
+
+  Database usage:
+    BCU-hours this month: 1.08
+    Last used:            2026-12-24 10:45 UTC+05:30
+
+  Applied settings, from the branch of each environment's active deployment:
+  ENVIRONMENT  BRANCH         MAX CAPACITY (BCU)  BACKUP RETENTION DAYS  AUTH
+  preview      source-upload  1                   1                      set
+  production   production     1                   1                      set
+
+Security
+  Firewall:  Secured by default
+
+Environments
+  NAME        TYPE        URL
+  preview     PREVIEW     https://preview-yvw3--neuralens-ys3ra4.amplify.app
+  production  PRODUCTION  https://neuralens-ys3ra4.amplify.app
+
+$ aws amplifygen3 env get --env production --region ap-south-1
+Environment: production
+App:         neuralens
+URL:         https://neuralens-ys3ra4.amplify.app
+
+Active deployment:
+  ID:        7t7kci7pid
+  Status:    SUCCEEDED
+
+Settings:
+  Rollout:           Instant
+  Auto-promote:      Enabled
+  Permissions:       Scoped
+  Git branches:      None
+  Deploy on push:    Disabled
+  Deploy on PR:      Disabled
+  Deploy on fork PR: Disabled
+  Database logs:     Enabled
+
+Applied backend config (branch 'production'):
+  Max capacity (BCU):    1
+  Backup retention days: 1
+  Auth:                  {
+                           "appName": "NeuraLens",
+                           "emailAndPassword": {
+                             "enabled": true,
+                             "minPasswordLength": 12,
+                             "requireEmailVerification": true
+                           }
+                         }
+
+$ aws amplifygen3 domain list --region ap-south-1
+DOMAIN                                      ENVIRONMENT  STATUS  TYPE     TARGET
+neuralens-ys3ra4.amplify.app                production   Active  Default  production environment
+preview-yvw3--neuralens-ys3ra4.amplify.app  preview      Active  Default  preview environment
+
+$ aws amplifygen3 deployment list --env production --region ap-south-1
+DEPLOYMENT ID        ENVIRONMENT  STATUS     CREATED AT                  URL
+7t7kci7pid (ACTIVE)  production   SUCCEEDED  2026-12-24 10:34 UTC+05:30  https://7t7kci7pid--neuralens-ys3ra4.amplify.app
+ne2afeyne4           production   SUCCEEDED  2026-12-23 21:01 UTC+05:30  https://ne2afeyne4--neuralens-ys3ra4.amplify.app
+s7revzkcux           production   SUCCEEDED  2026-12-23 20:53 UTC+05:30  https://s7revzkcux--neuralens-ys3ra4.amplify.app
+n3ri9p4k11           production   SUCCEEDED  2026-12-23 17:56 UTC+05:30  https://n3ri9p4k11--neuralens-ys3ra4.amplify.app
+
+$ curl -sI https://neuralens.afras.dev/
+HTTP/1.1 200 OK
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Vercel-Id: sin1::f5q46-1798123900512-06d6f958c8e8
+
+$ curl -sI https://neuralens-ys3ra4.amplify.app/
+HTTP/1.1 200 OK
+Server: CloudFront
+X-Amplify-Cache: Hit
+X-Amz-Cf-Pop: SIN2-P3
+X-Content-Type-Options: nosniff
+Strict-Transport-Security: max-age=47304000

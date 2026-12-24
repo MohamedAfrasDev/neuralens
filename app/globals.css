@@ -184,3 +184,8 @@ input[type="checkbox"] {
   20%, 80% { opacity: 1; }
   to { transform: translate(var(--dx), var(--dy)); opacity: 0.2; }
 }
+
+/* The guided journey bar sits at the foot of a wide screen; playback and view controls move above it. */
+@media (min-width: 1024px) {
+  html[data-journey] [data-lift] { bottom: 11.25rem; }
+}

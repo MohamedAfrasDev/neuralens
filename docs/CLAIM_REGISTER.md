@@ -21,6 +21,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Sharma, Lee & Johnson (2022). The dark at the end of the tunnel: doomscrolling on social media newsfeeds. https://doi.org/10.1037/tmb0000059
 - **Evidence type:** Observational association
+- **Study design:** Development and validation of a self-report scale using survey panels.
+- **Used in:** doomscrolling
 - **Population:** Survey panelists across OECD countries (401 and 502 people).
 - **Intervention:** None recorded
 - **Outcome:** Doomscrolling is persistent attention to negative information in newsfeeds. It was linked to problematic internet and social media use, fear of missing out, anxiety and lower self-control.
@@ -33,6 +35,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Sharma, Lee & Johnson (2022). The dark at the end of the tunnel: doomscrolling on social media newsfeeds. https://doi.org/10.1037/tmb0000059
 - **Evidence type:** Observational association
+- **Study design:** Development and validation of a self-report scale using survey panels.
+- **Used in:** doomscrolling
 - **Population:** Survey panelists across OECD countries (401 and 502 people).
 - **Intervention:** None recorded
 - **Outcome:** Doomscrolling is persistent attention to negative information in newsfeeds. It was linked to problematic internet and social media use, fear of missing out, anxiety and lower self-control.
@@ -45,6 +49,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Haber & Knutson (2009). The reward circuit: linking primate anatomy and human imaging. https://doi.org/10.1038/npp.2009.129
 - **Evidence type:** Anatomical knowledge
+- **Study design:** Review of primate anatomy and human imaging.
+- **Used in:** doomscrolling
 - **Population:** Primate and human studies.
 - **Intervention:** None recorded
 - **Outcome:** Anterior cingulate, orbital prefrontal cortex, ventral striatum, ventral pallidum and midbrain dopamine neurons are central to reward processing.
@@ -57,6 +63,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Menon & Uddin (2010). Saliency, switching, attention and control: a network model of insula function. https://doi.org/10.1007/s00429-010-0262-0
 - **Evidence type:** Conceptual illustration
+- **Study design:** Review proposing a network model.
+- **Used in:** doomscrolling, focus
 - **Population:** Human imaging studies.
 - **Intervention:** None recorded
 - **Outcome:** Proposes that the anterior insula and anterior cingulate form a salience network that marks important events and engages control.
@@ -69,6 +77,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Wood & Rünger (2016). Psychology of habit. https://doi.org/10.1146/annurev-psych-122414-033417
 - **Evidence type:** Established cognitive mechanism
+- **Study design:** Review.
+- **Used in:** doomscrolling
 - **Population:** Human and animal studies.
 - **Intervention:** None recorded
 - **Outcome:** Habits are cued by context and depend less on current goals.
@@ -81,6 +91,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Castelo, Kushlev, Ward, Esterman & Reiner (2025). Blocking mobile internet on smartphones improves sustained attention, mental health, and subjective well-being. https://doi.org/10.1093/pnasnexus/pgaf017
 - **Evidence type:** Experimental finding
+- **Study design:** Month-long randomised controlled trial with a delayed-intervention group; mobile internet blocked for two weeks.
+- **Used in:** doomscrolling
 - **Population:** Volunteers with iPhones, mostly motivated to reduce phone use. 467 committed; 119 met the compliance definition; 313 completed all surveys.
 - **Intervention:** An app blocked all mobile internet on the participant’s iPhone; calls and texts still worked, as did internet on other devices.
 - **Outcome:** Mental health and well-being questionnaires, and sustained attention measured with a continuous performance task.
@@ -93,6 +105,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Stothart, Mitchum & Yehnert (2015). The attentional cost of receiving a cell phone notification. https://doi.org/10.1037/xhp0000100
 - **Evidence type:** Experimental finding
+- **Study design:** Laboratory experiment with an attention-demanding task.
+- **Used in:** doomscrolling, focus, switching
 - **Population:** Study participants performing the task while their phone did or did not receive notifications.
 - **Intervention:** None recorded
 - **Outcome:** Notifications alone disrupted performance, even without touching the phone.
@@ -105,6 +119,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Monsell (2003). Task switching. https://doi.org/10.1016/S1364-6613(03)00028-7
 - **Evidence type:** Established cognitive mechanism
+- **Study design:** Review of task-switching experiments.
+- **Used in:** switching
 - **Population:** Laboratory studies of people switching among simple tasks.
 - **Intervention:** None recorded
 - **Outcome:** Responses are slower and usually less accurate just after a switch. Preparation reduces the cost but does not remove it. Imaging cannot yet separate controlling from controlled regions.
@@ -117,6 +133,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Rogers & Monsell (1995). Costs of a predictible switch between simple cognitive tasks. https://doi.org/10.1037/0096-3445.124.2.207
 - **Evidence type:** Experimental finding
+- **Study design:** Series of laboratory experiments alternating digit and letter classification.
+- **Used in:** switching
 - **Population:** Study participants.
 - **Intervention:** None recorded
 - **Outcome:** Even with 1.2 s to prepare for a predictable switch, a large response-time cost remained on the first trial of the new task.
@@ -129,6 +147,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Corbetta & Shulman (2002). Control of goal-directed and stimulus-driven attention in the brain. https://doi.org/10.1038/nrn755
 - **Evidence type:** Anatomical knowledge
+- **Study design:** Review.
+- **Used in:** switching, focus
 - **Population:** Human and animal studies.
 - **Intervention:** None recorded
 - **Outcome:** Describes partly separate fronto-parietal systems for chosen and captured attention.
@@ -141,6 +161,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Miller & Cohen (2001). An integrative theory of prefrontal cortex function. https://doi.org/10.1146/annurev.neuro.24.1.167
 - **Evidence type:** Conceptual illustration
+- **Study design:** Theoretical review.
+- **Used in:** switching, focus
 - **Population:** Human and animal studies.
 - **Intervention:** None recorded
 - **Outcome:** Proposes that the prefrontal cortex maintains goals that bias processing elsewhere.
@@ -153,6 +175,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Botvinick et al. (2001). Conflict monitoring and cognitive control. https://doi.org/10.1037/0033-295X.108.3.624
 - **Evidence type:** Conceptual illustration
+- **Study design:** Theory with computational modelling.
+- **Used in:** switching, focus, doomscrolling
 - **Population:** Re-analysis of experimental findings.
 - **Intervention:** None recorded
 - **Outcome:** Links the anterior cingulate to detecting response conflict.
@@ -165,6 +189,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Altmann, Trafton & Hambrick (2014). Momentary interruptions can derail the train of thought. https://doi.org/10.1037/a0030986
 - **Evidence type:** Experimental finding
+- **Study design:** Laboratory experiment on a task with a fixed sequence of steps.
+- **Used in:** focus
 - **Population:** Study participants performing a sequence task.
 - **Intervention:** None recorded
 - **Outcome:** Interruptions averaging 2.8 s doubled, and 4.4 s tripled, the rate of sequence errors on the following trial. Other errors were unaffected.
@@ -177,6 +203,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Mark, Gudith & Klocke (2008). The cost of interrupted work: more speed and stress. https://doi.org/10.1145/1357054.1357072
 - **Evidence type:** Experimental finding
+- **Study design:** Controlled study of interrupted office-style work.
+- **Used in:** focus, switching
 - **Population:** Study participants doing simulated office tasks.
 - **Intervention:** None recorded
 - **Outcome:** Interrupted work was finished faster with no difference in quality, but with more stress, frustration, time pressure and effort.
@@ -189,6 +217,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Van Dongen, Maislin, Mullington & Dinges (2003). The cumulative cost of additional wakefulness. https://doi.org/10.1093/sleep/26.2.117
 - **Evidence type:** Experimental finding
+- **Study design:** Randomised laboratory study: 4, 6 or 8 hours in bed for 14 nights, or 3 nights without sleep.
+- **Used in:** sleep
 - **Population:** 48 healthy adults aged 21 to 38.
 - **Intervention:** Time in bed held at 4, 6 or 8 hours for 14 consecutive nights.
 - **Outcome:** Repeated tests of vigilance and cognition, and sleepiness ratings.
@@ -201,6 +231,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Belenky et al. (2003). Patterns of performance degradation and restoration during sleep restriction and subsequent recovery. https://doi.org/10.1046/j.1365-2869.2003.00337.x
 - **Evidence type:** Experimental finding
+- **Study design:** Laboratory dose-response study: 3, 5, 7 or 9 hours in bed for 7 days, then 3 recovery days at 8 hours.
+- **Used in:** sleep
 - **Population:** 66 healthy volunteers.
 - **Intervention:** Time in bed held at 3, 5, 7 or 9 hours for 7 nights.
 - **Outcome:** Psychomotor vigilance task response speed and lapses.
@@ -213,6 +245,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Lim & Dinges (2010). A meta-analysis of the impact of short-term sleep deprivation on cognitive variables. https://doi.org/10.1037/a0018883
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of 70 articles on under 48 hours without sleep.
+- **Used in:** sleep
 - **Population:** Participants in total sleep deprivation studies.
 - **Intervention:** None recorded
 - **Outcome:** The largest effect was on lapses in simple attention (g = -0.78); reasoning accuracy was barely affected.
@@ -225,6 +259,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Yoo, Gujar, Hu, Jolesz & Walker (2007). The human emotional brain without sleep: a prefrontal amygdala disconnect. https://doi.org/10.1016/j.cub.2007.08.007
 - **Evidence type:** Experimental finding
+- **Study design:** Imaging study. We could check only the title.
+- **Used in:** sleep
 - **Population:** Not described here: we could check only the title.
 - **Intervention:** None recorded
 - **Outcome:** As the title states, the connection between the prefrontal cortex and the amygdala was disrupted without sleep.
@@ -237,6 +273,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Krause et al. (2017). The sleep-deprived human brain. https://doi.org/10.1038/nrn.2017.55
 - **Evidence type:** Established cognitive mechanism
+- **Study design:** Narrative review.
+- **Used in:** sleep
 - **Population:** Human sleep-loss studies.
 - **Intervention:** None recorded
 - **Outcome:** Reviews effects of sleep loss on attention, memory, reward and emotion.
@@ -249,6 +287,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Same as the statement; study detail below
 - **Source:** Watson et al. (AASM and SRS panel) (2015). Recommended amount of sleep for a healthy adult: a joint consensus statement. https://doi.org/10.5665/sleep.4716
 - **Evidence type:** Public health guidance
+- **Study design:** Expert consensus using a modified RAND appropriateness method.
+- **Used in:** sleep
 - **Population:** Recommendation for healthy adults.
 - **Intervention:** None recorded
 - **Outcome:** Adults should sleep 7 or more hours per night on a regular basis to promote optimal health.
@@ -261,6 +301,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Cerebral blood flow is regulated by arterial CO₂, cerebral metabolism, blood pressure, neurogenic activity and cardiac output. Its response depends on exercise intensity.
 - **Source:** Smith & Ainslie (2017). Regulation of cerebral blood flow and metabolism during exercise. https://doi.org/10.1113/EP086249
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review of more than 100 publications.
+- **Used in:** 
 - **Population:** Human studies from 1945 to 2017.
 - **Intervention:** None recorded
 - **Outcome:** Brain blood flow is actively regulated. During exercise it changes with intensity; carbon dioxide in the blood and brain metabolism are the best supported main contributors.
@@ -273,6 +315,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Pooled effect g ≈ 0.10 during, immediately after and after a delay, moderated by intensity, duration, task and fitness.
 - **Source:** Chang, Labban, Gapin & Etnier (2012). The effects of acute exercise on cognitive performance: a meta-analysis. https://doi.org/10.1016/j.brainres.2012.02.068
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of 79 studies of a single exercise session.
+- **Used in:** 
 - **Population:** Participants in the included studies.
 - **Intervention:** One session of exercise.
 - **Outcome:** Cognitive tests during, straight after and some time after exercise.
@@ -285,6 +329,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** BDNF: g = 0.46 after a single session and g = 0.27 for resting levels after training.
 - **Source:** Szuhany, Bugatti & Otto (2015). A meta-analytic review of the effects of exercise on brain-derived neurotrophic factor. https://doi.org/10.1016/j.jpsychires.2014.10.003
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of 29 studies.
+- **Used in:** 
 - **Population:** 1,111 participants.
 - **Intervention:** One exercise session, or a programme of regular exercise.
 - **Outcome:** Levels of the protein BDNF.
@@ -297,6 +343,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Mean hippocampal volume rose about 2% in the aerobic group of a 120-person trial of older adults.
 - **Source:** Erickson et al. (2011). Exercise training increases size of hippocampus and improves memory. https://doi.org/10.1073/pnas.1015950108
 - **Evidence type:** Experimental finding
+- **Study design:** Randomised controlled trial.
+- **Used in:** 
 - **Population:** 120 older adults.
 - **Intervention:** Aerobic exercise training compared with a control group.
 - **Outcome:** Hippocampus volume on MRI, spatial memory and BDNF in blood.
@@ -309,6 +357,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Exploratory voxel-based morphometry; larger volume increases after dance, with no group difference in cognition.
 - **Source:** Rehfeld et al. (2018). Dance training is superior to repetitive physical exercise in inducing brain plasticity in the elderly. https://doi.org/10.1371/journal.pone.0196636
 - **Evidence type:** Experimental finding
+- **Study design:** Exploratory study comparing two programmes.
+- **Used in:** 
 - **Population:** 38 people aged 63 to 80.
 - **Intervention:** Six months of learning new dances, or fitness training matched for intensity.
 - **Outcome:** MRI brain volumes, fitness, attention and memory.
@@ -321,6 +371,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Stroop performance improved 12.6% and 10.9% in the training groups against −0.5% in controls, while whole-brain volume fell relative to controls.
 - **Source:** Liu-Ambrose et al. (2010). Resistance training and executive functions: a 12-month randomized controlled trial. https://doi.org/10.1001/archinternmed.2009.494
 - **Evidence type:** Experimental finding
+- **Study design:** Single-blinded randomised trial.
+- **Used in:** 
 - **Population:** 155 women aged 65 to 75.
 - **Intervention:** Resistance training once or twice a week, or balance and tone training.
 - **Outcome:** Stroop test, other thinking tests, walking speed and whole-brain volume.
@@ -333,6 +385,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Meta-regression of 80 randomised trials: a small general effect, greater for coordinative exercise.
 - **Source:** Ludyga et al. (2020). Systematic review and meta-analysis investigating moderators of long-term effects of exercise on cognition in healthy individuals. https://doi.org/10.1038/s41562-020-0851-8
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-regression of 80 randomised trials.
+- **Used in:** 
 - **Population:** Healthy people.
 - **Intervention:** None recorded
 - **Outcome:** The average effect of long-term exercise on cognition was small. It was larger for exercise that trains coordination.
@@ -345,6 +399,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Positive associations between activity, fitness and cognition at ages 5 to 13, with inconsistent controlled evidence.
 - **Source:** Donnelly et al. (2016). Physical activity, fitness, cognitive function, and academic achievement in children. https://doi.org/10.1249/MSS.0000000000000901
 - **Evidence type:** Observational association
+- **Study design:** Systematic review.
+- **Used in:** 
 - **Population:** Children aged 5 to 13.
 - **Intervention:** None recorded
 - **Outcome:** Activity and fitness were positively associated with cognition and school achievement, but findings were inconsistent.
@@ -357,6 +413,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** WHO 2020: an average of 60 min/day moderate-to-vigorous activity for children and adolescents; 150–300 min/week moderate or 75–150 min/week vigorous for adults.
 - **Source:** Bull et al. (World Health Organization) (2020). World Health Organization 2020 guidelines on physical activity and sedentary behaviour. https://doi.org/10.1136/bjsports-2020-102955
 - **Evidence type:** Public health guidance
+- **Study design:** Expert guideline based on systematic reviews.
+- **Used in:** 
 - **Population:** Separate advice for children and adolescents, adults and older adults.
 - **Intervention:** None recorded
 - **Outcome:** Children and adolescents: an average of 60 minutes a day of moderate to vigorous activity. Adults: 150 to 300 minutes a week of moderate activity, or 75 to 150 of vigorous activity. Some activity is better than none.
@@ -369,6 +427,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Umbrella review: median effect sizes of −0.43 (depression) and −0.42 (anxiety) against usual care, from mostly low-quality reviews.
 - **Source:** Singh et al. (2023). Effectiveness of physical activity interventions for improving depression, anxiety and distress: an overview of systematic reviews. https://doi.org/10.1136/bjsports-2022-106195
 - **Evidence type:** Experimental finding
+- **Study design:** Overview of 97 reviews.
+- **Used in:** 
 - **Population:** Adults: healthy people and people with health conditions.
 - **Intervention:** None recorded
 - **Outcome:** Physical activity programmes were followed by medium-sized reductions in symptoms of depression, anxiety and distress compared with usual care.
@@ -381,6 +441,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** The cerebellum contributes to limb control, grip force, timing and sensorimotor synchronisation. Its precise computation is debated.
 - **Source:** Manto et al. (2012). Consensus paper: roles of the cerebellum in motor control. https://doi.org/10.1007/s12311-011-0331-9
 - **Evidence type:** Anatomical knowledge
+- **Study design:** Expert consensus paper.
+- **Used in:** 
 - **Population:** Human and animal research.
 - **Intervention:** None recorded
 - **Outcome:** The cerebellum takes part in controlling limb movements, grip, speech and timing.
@@ -393,6 +455,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Functional and structural plasticity accompanies acquisition, consolidation and retention of motor skills.
 - **Source:** Dayan & Cohen (2011). Neuroplasticity subserving motor skill learning. https://doi.org/10.1016/j.neuron.2011.10.008
 - **Evidence type:** Experimental finding
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Human imaging and animal experiments.
 - **Intervention:** None recorded
 - **Outcome:** Learning a motor skill is accompanied by functional and structural changes in the brain over several time scales.
@@ -405,6 +469,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** The mammalian brain depends on glucose as its main energy source; its metabolism is tightly regulated.
 - **Source:** Mergenthaler et al. (2013). Sugar for the brain: the role of glucose in physiological and pathological brain function. https://doi.org/10.1016/j.tins.2013.07.001
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Research on the mammalian brain.
 - **Intervention:** None recorded
 - **Outcome:** The brain depends on glucose as its main source of energy, and its supply is tightly regulated.
@@ -417,6 +483,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Endothelial tight junctions restrict passive entry, while membrane transporters carry selected substances across the blood–brain barrier.
 - **Source:** Abbott et al. (2010). Structure and function of the blood–brain barrier. https://doi.org/10.1016/j.nbd.2009.07.030
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Laboratory, animal and human research.
 - **Intervention:** None recorded
 - **Outcome:** Cells lining the brain’s small blood vessels are sealed by tight junctions. Membrane transporters control much of what crosses.
@@ -429,6 +497,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Tryptophan and tyrosine enter by competing for the large neutral amino acid transporter and are precursors of serotonin and catecholamines.
 - **Source:** Fernstrom (2013). Large neutral amino acids: dietary effects on brain neurochemistry and function. https://doi.org/10.1007/s00726-012-1330-y
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Experimental studies.
 - **Intervention:** None recorded
 - **Outcome:** Tryptophan and tyrosine compete with other amino acids for one transporter into the brain, where they are used to make serotonin and catecholamines.
@@ -441,6 +511,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** DHA is enriched in brain phospholipids. In mice, Mfsd2a transports it as lysophosphatidylcholine.
 - **Source:** Nguyen et al. (2014). Mfsd2a is a transporter for the essential omega-3 fatty acid docosahexaenoic acid. https://doi.org/10.1038/nature13241
 - **Evidence type:** Physiological knowledge
+- **Study design:** Laboratory study with cells and mice.
+- **Used in:** 
 - **Population:** Mice and cells, not people.
 - **Intervention:** None recorded
 - **Outcome:** DHA is abundant in brain phospholipids and must be brought in from the blood. The transporter Mfsd2a carries it, attached to another lipid.
@@ -453,6 +525,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Cochrane review: no benefit of omega-3 supplementation on cognitive function in cognitively healthy people aged 60 and over.
 - **Source:** Sydenham, Dangour & Lim (2012). Omega 3 fatty acid for the prevention of cognitive decline and dementia. https://doi.org/10.1002/14651858.CD005379.pub3
 - **Evidence type:** Experimental finding
+- **Study design:** Systematic review of three randomised trials.
+- **Used in:** 
 - **Population:** Cognitively healthy people aged 60 and over.
 - **Intervention:** Omega-3 capsules or margarine, or a placebo.
 - **Outcome:** Tests of memory and thinking.
@@ -465,6 +539,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** MIND trial: mean difference in global cognition 0.035 standardised units (95% CI −0.022 to 0.092).
 - **Source:** Barnes et al. (2023). Trial of the MIND diet for prevention of cognitive decline in older persons. https://doi.org/10.1056/NEJMoa2302368
 - **Evidence type:** Experimental finding
+- **Study design:** Randomised controlled trial.
+- **Used in:** 
 - **Population:** 604 older adults with a family history of dementia and a body-mass index over 25.
 - **Intervention:** The MIND diet or a control diet, both with mild calorie reduction and counselling.
 - **Outcome:** A set of 12 thinking tests and brain MRI.
@@ -477,6 +553,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Protein, long-chain fats, iron, zinc, iodine, choline and folate are among the nutrients with greater effects on fetal and early postnatal brain development.
 - **Source:** Georgieff (2007). Nutrition and the developing brain: nutrient priorities and measurement. https://doi.org/10.1093/ajcn/85.2.614S
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Early development, before and soon after birth.
 - **Intervention:** None recorded
 - **Outcome:** Protein, energy, certain fats, iron, zinc, copper, iodine, selenium, vitamin A, choline and folate matter especially to early brain development.
@@ -489,6 +567,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** B vitamins act as co-enzymes in energy metabolism, nucleotide synthesis, methylation and neurochemical synthesis.
 - **Source:** Kennedy (2016). B vitamins and the brain: mechanisms, dose and efficacy. https://doi.org/10.3390/nu8020068
 - **Evidence type:** Physiological knowledge
+- **Study design:** Narrative review.
+- **Used in:** 
 - **Population:** Human and laboratory research.
 - **Intervention:** None recorded
 - **Outcome:** B vitamins act as helpers in energy production, DNA repair and making signalling chemicals.
@@ -501,6 +581,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Effects on digestion, transit and fermentation depend on solubility, viscosity and fermentability.
 - **Source:** Gill et al. (2021). Dietary fibre in gastrointestinal health and disease. https://doi.org/10.1038/s41575-020-00375-4
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Human and laboratory research.
 - **Intervention:** None recorded
 - **Outcome:** Fibres affect digestion, transit and gut microbes, depending on the type.
@@ -513,6 +595,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** WHO principles: adequacy, balance, moderation and diversity.
 - **Source:** World Health Organization (2026). Healthy diet. https://www.who.int/news-room/fact-sheets/detail/healthy-diet
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General population, with some advice by age.
 - **Intervention:** None recorded
 - **Outcome:** Healthy diets take many forms. They share four principles: adequacy, balance, moderation and diversity.
@@ -525,6 +609,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Proteins yield amino acids, fats yield fatty acids and glycerol, and digestible carbohydrates yield simple sugars, absorbed mainly in the small intestine.
 - **Source:** NIDDK, US National Institutes of Health (2026). Your digestive system and how it works. https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works
 - **Evidence type:** Physiological knowledge
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public.
 - **Intervention:** None recorded
 - **Outcome:** Digestion breaks proteins into amino acids, fats into fatty acids and glycerol, and carbohydrates into simple sugars. The small intestine absorbs most of them. Blood carries simple sugars and amino acids; the lymph system absorbs fatty acids and vitamins.
@@ -537,6 +623,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Intestinal transporters take up amino acids and oligopeptides.
 - **Source:** Goodman (2010). Insights into digestion and absorption of major nutrients in humans. https://doi.org/10.1152/advan.00094.2009
 - **Evidence type:** Physiological knowledge
+- **Study design:** Teaching review.
+- **Used in:** 
 - **Population:** Human digestive physiology.
 - **Intervention:** None recorded
 - **Outcome:** Enzymes digest carbohydrates, proteins and fats; newer transporters contribute to absorbing oligopeptides and fatty acids.
@@ -549,6 +637,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** The lymph system absorbs fatty acids and vitamins; blood carries simple sugars, amino acids and glycerol.
 - **Source:** NIDDK, US National Institutes of Health (2026). Your digestive system and how it works. https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works
 - **Evidence type:** Physiological knowledge
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public.
 - **Intervention:** None recorded
 - **Outcome:** Digestion breaks proteins into amino acids, fats into fatty acids and glycerol, and carbohydrates into simple sugars. The small intestine absorbs most of them. Blood carries simple sugars and amino acids; the lymph system absorbs fatty acids and vitamins.
@@ -561,6 +651,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Fat-soluble A, D, E and K are stored; water-soluble C and B vitamins mostly are not, except B12.
 - **Source:** MedlinePlus, US National Library of Medicine (2026). Vitamins. https://medlineplus.gov/ency/article/002399.htm
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public.
 - **Intervention:** None recorded
 - **Outcome:** Vitamins A, D, E and K are fat-soluble and stored in the body. Vitamin C and the B vitamins are water-soluble and mostly not stored, except B12.
@@ -573,6 +665,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Plant iron is harder to absorb; vitamin C increases absorption. The body normally controls how much is taken in.
 - **Source:** MedlinePlus, US National Library of Medicine (2026). Iron in diet. https://medlineplus.gov/ency/article/002422.htm
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public.
 - **Intervention:** None recorded
 - **Outcome:** Iron is needed to make haemoglobin. Plant iron is harder to absorb; vitamin C increases absorption and black tea can reduce it. The body stores some iron. Haemochromatosis affects the ability to control how much is absorbed.
@@ -585,6 +679,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Digestible carbohydrate is broken down to glucose, which circulates in the blood.
 - **Source:** MedlinePlus, US National Library of Medicine (2026). Carbohydrates. https://medlineplus.gov/ency/article/002469.htm
 - **Evidence type:** Physiological knowledge
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public.
 - **Intervention:** None recorded
 - **Outcome:** Sugars and most starches become glucose. Fibre is the part that the body does not break down. Whole grains, pulses, vegetables and fruit supply both.
@@ -597,6 +693,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Essential amino acids cannot be synthesised and must be supplied by food.
 - **Source:** MedlinePlus, US National Library of Medicine (2026). Protein in diet. https://medlineplus.gov/ency/article/002467.htm
 - **Evidence type:** Physiological knowledge
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public.
 - **Intervention:** None recorded
 - **Outcome:** Protein is made of amino acids. Some must come from food. Fish, eggs, milk, beans, pulses, nuts and some grains supply them.
@@ -609,6 +707,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Omega-3 fatty acids are polyunsaturated fats that must come from the diet.
 - **Source:** MedlinePlus, US National Library of Medicine (2026). Omega-3 fats: good for your heart. https://medlineplus.gov/ency/patientinstructions/000767.htm
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public.
 - **Intervention:** None recorded
 - **Outcome:** Omega-3 fats are used to build brain cells and come from food, with oily fish the best source.
@@ -621,6 +721,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Dietary fat supplies essential fatty acids and aids absorption of fat-soluble vitamins.
 - **Source:** NHS (2026). Facts about fat. https://www.nhs.uk/live-well/eat-well/food-types/different-fats-nutrition/
 - **Evidence type:** Physiological knowledge
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, UK.
 - **Intervention:** None recorded
 - **Outcome:** Some fat is essential. It supplies fatty acids the body cannot make and helps it absorb vitamins A, D and E. Coconut oil, butter and ghee are high in saturated fat.
@@ -633,6 +735,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Thiamin and B12 support the nervous system; B12 does not occur naturally in plant foods.
 - **Source:** NHS (2026). B vitamins and folic acid. https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, UK.
 - **Intervention:** None recorded
 - **Outcome:** Thiamin and vitamin B12 help keep the nervous system healthy. Milk, eggs, fish, leafy greens, pulses, nuts and whole grains supply different B vitamins.
@@ -645,6 +749,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Beta-carotene is converted to retinol, needed for vision in dim light.
 - **Source:** NHS (2026). Vitamin A. https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-a/
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, UK.
 - **Intervention:** None recorded
 - **Outcome:** Vitamin A helps vision in dim light. Eggs, milk and oily fish contain it; yellow, red and leafy green vegetables, mango and papaya contain beta-carotene, which the body can convert.
@@ -657,6 +763,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Ascorbic acid supports cell protection and connective tissue, including blood vessels.
 - **Source:** NHS (2026). Vitamin C. https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-c/
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, UK.
 - **Intervention:** None recorded
 - **Outcome:** Vitamin C helps protect cells and maintain blood vessels. It is found in a wide variety of fruit and vegetables.
@@ -669,6 +777,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Iron is needed for red blood cells; too little can cause iron deficiency anaemia.
 - **Source:** NHS (2026). Iron. https://www.nhs.uk/conditions/vitamins-and-minerals/iron/
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, UK.
 - **Intervention:** None recorded
 - **Outcome:** Iron helps make red blood cells, which carry oxygen. Beans, chickpeas, nuts and red meat are among the sources.
@@ -681,6 +791,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Iodine is a component of thyroid hormones, which help regulate metabolic rate.
 - **Source:** NHS (2026). Iodine. https://www.nhs.uk/conditions/vitamins-and-minerals/iodine/
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, UK.
 - **Intervention:** None recorded
 - **Outcome:** Iodine helps make thyroid hormones. Milk, eggs and sea fish are good sources.
@@ -693,6 +805,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Magnesium takes part in energy release; potassium in fluid balance and heart muscle function.
 - **Source:** NHS (2026). Other vitamins and minerals. https://www.nhs.uk/conditions/vitamins-and-minerals/others/
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, UK.
 - **Intervention:** None recorded
 - **Outcome:** Magnesium helps turn food into energy and is found in spinach, nuts and wholemeal bread. Potassium helps control fluid balance and is found in bananas, pulses, nuts and fish.
@@ -705,6 +819,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** A mix of sources is advised rather than a single type.
 - **Source:** NHS (2026). How to get more fibre into your diet. https://www.nhs.uk/live-well/eat-well/digestive-health/how-to-get-more-fibre-into-your-diet/
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** Adults and children, UK.
 - **Intervention:** None recorded
 - **Outcome:** Whole grains, oats, pulses, fruit, vegetables, nuts and seeds supply fibre.
@@ -717,6 +833,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** The Eatwell Guide applies its proportions across a day or a week.
 - **Source:** NHS (2026). The Eatwell Guide. https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, UK.
 - **Intervention:** None recorded
 - **Outcome:** Fruit and vegetables, starchy foods, protein foods, and dairy or alternatives each add different nutrients. Balance is over a day or a week, not one meal.
@@ -729,6 +847,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Water supports thermoregulation, tissue protection and waste removal; needs vary with age, heat, activity and illness.
 - **Source:** US Centers for Disease Control and Prevention (2026). About water and healthier drinks. https://www.cdc.gov/healthy-weight-growth/water-healthy-drinks/index.html
 - **Evidence type:** Physiological knowledge
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, USA.
 - **Intervention:** None recorded
 - **Outcome:** Water helps keep a normal temperature and protects the spinal cord and other tissues. Needs rise with heat, activity and illness, and vary by age. Food adds to fluid too.
@@ -741,6 +861,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Water homeostasis is regulated by complex mechanisms; intake and hydration are hard to measure in populations.
 - **Source:** Popkin, D’Anci & Rosenberg (2010). Water, hydration, and health. https://doi.org/10.1111/j.1753-4887.2010.00304.x
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Human research.
 - **Intervention:** None recorded
 - **Outcome:** Water is essential, and the body regulates it through complex mechanisms.
@@ -753,6 +875,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Circumventricular organs sense osmolality and hormones and engage a medial thalamic–cingulate/insular network.
 - **Source:** Gizowski & Bourque (2018). The neural basis of homeostatic and anticipatory thirst. https://doi.org/10.1038/nrneph.2017.149
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Human and animal research.
 - **Intervention:** None recorded
 - **Outcome:** Sensing areas in the brain monitor the blood and pass signals through the thalamus to the anterior cingulate and insula, where thirst is thought to be perceived. Thirst can also come before the body needs water.
@@ -765,6 +889,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Pooled effect size −0.21; attention −0.52; larger when water loss exceeded 2% of body mass.
 - **Source:** Wittbrodt & Millard-Stafford (2018). Dehydration impairs cognitive performance: a meta-analysis. https://doi.org/10.1249/MSS.0000000000001682
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of 33 studies.
+- **Used in:** 
 - **Population:** 413 people who lost 1 to 6% of body mass as water.
 - **Intervention:** Dehydration brought on in several ways.
 - **Outcome:** Attention, executive function, coordination and reaction time.
@@ -777,6 +903,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** NREM and REM alternate every 80 to 100 minutes, usually four to six times. Slow-wave sleep is greater early and REM later.
 - **Source:** NHLBI, US National Institutes of Health (2022). Sleep phases and stages. https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep
 - **Evidence type:** Physiological knowledge
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public.
 - **Intervention:** None recorded
 - **Outcome:** Sleep moves through non-REM and REM about every 80 to 100 minutes, usually four to six times a night. There is more deep sleep early and more REM later.
@@ -789,6 +917,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Retinal light signals reach the suprachiasmatic nucleus, which helps synchronise daily rhythms.
 - **Source:** NHLBI, US National Institutes of Health (2022). Your sleep/wake cycle. https://www.nhlbi.nih.gov/health/sleep/sleep-wake-cycle
 - **Evidence type:** Physiological knowledge
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public.
 - **Intervention:** None recorded
 - **Outcome:** A central clock in the brain uses light to keep time. Many teenagers naturally sleep and wake later than adults.
@@ -801,6 +931,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** CDC age-specific recommendations: 9–12 h (6–12 y), 8–10 h (13–17 y), at least 7 h (18–60 y).
 - **Source:** US Centers for Disease Control and Prevention (2024). About sleep. https://www.cdc.gov/sleep/about/index.html
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** Advice by age group.
 - **Intervention:** None recorded
 - **Outcome:** Recommended sleep: ages 6 to 12, 9 to 12 hours; ages 13 to 17, 8 to 10 hours; ages 18 to 60, 7 hours or more. Regular times, a quiet cool room and switching devices off 30 minutes before bed can help.
@@ -813,6 +945,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Ascending arousal systems activate thalamus and cortex; hypothalamic neurons inhibit them during sleep.
 - **Source:** Saper, Scammell & Lu (2005). Hypothalamic regulation of sleep and circadian rhythms. https://doi.org/10.1038/nature04284
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Mostly animal research, with human evidence.
 - **Intervention:** None recorded
 - **Outcome:** A network of cell groups activates the thalamus and cortex when awake. A switch in the hypothalamus shuts it off for sleep.
@@ -825,6 +959,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** The suprachiasmatic nucleus, about 10,000 neurons on each side, is the principal circadian clock.
 - **Source:** Hastings, Maywood & Brancaccio (2018). Generation of circadian rhythms in the suprachiasmatic nucleus. https://doi.org/10.1038/s41583-018-0026-z
 - **Evidence type:** Anatomical knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Mostly animal and laboratory research.
 - **Intervention:** None recorded
 - **Outcome:** The suprachiasmatic nucleus of the hypothalamus is the principal daily clock. It has only about 10,000 neurons on each side.
@@ -837,6 +973,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Consensus recommendations are expressed as melanopic equivalent daylight illuminance.
 - **Source:** Brown et al. (2022). Recommendations for daytime, evening, and nighttime indoor light exposure. https://doi.org/10.1371/journal.pbio.3001571
 - **Evidence type:** Public health guidance
+- **Study design:** Expert consensus.
+- **Used in:** 
 - **Population:** Healthy adults.
 - **Intervention:** None recorded
 - **Outcome:** Light reaching the eye influences daily rhythms, sleep and alertness. The panel recommends bright days, dim evenings and dark nights.
@@ -849,6 +987,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Two-process model: homeostatic Process S interacts with circadian Process C.
 - **Source:** Borbély et al. (2016). The two-process model of sleep regulation: a reappraisal. https://doi.org/10.1111/jsr.12371
 - **Evidence type:** Conceptual illustration
+- **Study design:** Review of a model.
+- **Used in:** 
 - **Population:** Human and animal studies.
 - **Intervention:** None recorded
 - **Outcome:** The model describes sleep timing as an interaction between a need for sleep that builds while awake and a daily clock.
@@ -861,6 +1001,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Active system consolidation: reactivation of recent memories during slow-wave sleep, with gradual reorganisation.
 - **Source:** Rasch & Born (2013). About sleep’s role in memory. https://doi.org/10.1152/physrev.00032.2012
 - **Evidence type:** Experimental finding
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Human and animal studies.
 - **Intervention:** None recorded
 - **Outcome:** Sleep benefits keeping memories. A leading theory is that recent memories are reactivated in slow-wave sleep and gradually reorganised.
@@ -873,6 +1015,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Replication failures and boundary conditions suggest smaller, task-dependent and less slow-wave-specific effects.
 - **Source:** Cordi & Rasch (2021). How robust are sleep-mediated memory benefits?. https://doi.org/10.1016/j.conb.2020.06.002
 - **Evidence type:** Experimental finding
+- **Study design:** Review of replications and meta-analyses.
+- **Used in:** 
 - **Population:** Human studies.
 - **Intervention:** None recorded
 - **Outcome:** The effects of sleep on memory appear smaller, more dependent on the task and less long-lasting than once thought.
@@ -885,6 +1029,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Expert consensus that consistent sleep onset and offset timing is important for health, safety and performance.
 - **Source:** Sletten et al. (National Sleep Foundation) (2023). The importance of sleep regularity. https://doi.org/10.1016/j.sleh.2023.07.016
 - **Evidence type:** Public health guidance
+- **Study design:** Expert consensus from 63 publications.
+- **Used in:** 
 - **Population:** General population.
 - **Intervention:** None recorded
 - **Outcome:** Regular times for falling asleep and waking matter for health, safety and performance. Catch-up sleep may help after short nights.
@@ -897,6 +1043,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Limbic forebrain, hypothalamic and brainstem circuits coordinate autonomic and hypothalamic–pituitary–adrenal responses.
 - **Source:** Ulrich-Lai & Herman (2009). Neural regulation of endocrine and autonomic stress responses. https://doi.org/10.1038/nrn2647
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Largely animal research.
 - **Intervention:** None recorded
 - **Outcome:** Overlapping circuits in the limbic forebrain, hypothalamus and brainstem coordinate hormone and nerve responses. Their balance depends on the kind and strength of the challenge.
@@ -909,6 +1057,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Neurotransmitters, neuropeptides and steroids act in overlapping places and times.
 - **Source:** Joëls & Baram (2009). The neuro-symphony of stress. https://doi.org/10.1038/nrn2632
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Mostly laboratory and animal research.
 - **Intervention:** None recorded
 - **Outcome:** Many different messengers take part in stress, each with its own place and timing.
@@ -921,6 +1071,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Acute stress impaired working memory and cognitive flexibility on average, with mixed effects on inhibition.
 - **Source:** Shields, Sazma & Yonelinas (2016). The effects of acute stress on core executive functions. https://doi.org/10.1016/j.neubiorev.2016.06.038
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis.
+- **Used in:** 
 - **Population:** Participants in acute stress studies.
 - **Intervention:** None recorded
 - **Outcome:** On average, acute stress impaired working memory and flexible thinking. Effects on inhibition were mixed.
@@ -933,6 +1085,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Effects of chronic exposure depend on timing, duration, genes and earlier adversity.
 - **Source:** Lupien et al. (2009). Effects of stress throughout the lifespan on the brain, behaviour and cognition. https://doi.org/10.1038/nrn2639
 - **Evidence type:** Observational association
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Animal and human studies at different ages.
 - **Intervention:** None recorded
 - **Outcome:** Long exposure to stress hormones is linked to effects on brain structures. These depend on when it happens, how long it lasts and other factors.
@@ -945,6 +1099,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Uncontrollable tasks with social-evaluative threat showed the largest cortisol responses, though effects varied widely.
 - **Source:** Dickerson & Kemeny (2004). Acute stressors and cortisol responses. https://doi.org/10.1037/0033-2909.130.3.355
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of 208 laboratory studies.
+- **Used in:** 
 - **Population:** Participants in laboratory stress tasks.
 - **Intervention:** None recorded
 - **Outcome:** Tasks raised cortisol most when they were uncontrollable and could be judged by others. Effects varied widely.
@@ -957,6 +1113,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Reappraisal engages cognitive control regions and lateral temporal cortex, and modulates the amygdala.
 - **Source:** Buhle et al. (2014). Cognitive reappraisal of emotion: a meta-analysis of human neuroimaging studies. https://doi.org/10.1093/cercor/bht154
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of 48 imaging studies.
+- **Used in:** 
 - **Population:** Human participants.
 - **Intervention:** None recorded
 - **Outcome:** Rethinking the meaning of something activated control regions and changed activity in the amygdala.
@@ -969,6 +1127,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** g = −0.35 for self-reported stress across 12 randomised trials.
 - **Source:** Fincham et al. (2023). Effect of breathwork on stress and mental health. https://doi.org/10.1038/s41598-022-27247-y
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of 12 randomised trials for the main outcome.
+- **Used in:** 
 - **Population:** 785 adults.
 - **Intervention:** Breathing exercises of several kinds.
 - **Outcome:** Self-reported stress.
@@ -981,6 +1141,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** NHS self-help guidance: a steady count of up to 5 in and 5 out, as is comfortable.
 - **Source:** NHS (2026). Breathing exercises for stress. https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General public, UK.
 - **Intervention:** None recorded
 - **Outcome:** Breathe gently and regularly without forcing it. Some people count steadily from 1 to 5 in, and again out.
@@ -993,6 +1155,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** WHO describes stress as a natural response that differs between people, and advises seeking help when coping is difficult.
 - **Source:** World Health Organization (2026). Questions and answers: stress. https://www.who.int/news-room/questions-and-answers/item/stress
 - **Evidence type:** Public health guidance
+- **Study design:** Guidance or reference page from a public health body.
+- **Used in:** 
 - **Population:** General population.
 - **Intervention:** None recorded
 - **Outcome:** Stress is a natural response and everyone reacts differently. A routine, sleep, activity and time with others can help.
@@ -1005,6 +1169,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Micro-breaks: d = 0.36 for vigour and 0.35 for fatigue; the performance effect was not significant.
 - **Source:** Albulescu et al. (2022). “Give me a break!” A systematic review and meta-analysis on the efficacy of micro-breaks. https://doi.org/10.1371/journal.pone.0272460
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of 22 samples.
+- **Used in:** 
 - **Population:** 2,335 participants.
 - **Intervention:** Short breaks between tasks.
 - **Outcome:** Vigour, fatigue and performance.
@@ -1017,6 +1183,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Specific plans removed interference from unfulfilled goals in laboratory tasks.
 - **Source:** Masicampo & Baumeister (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. https://doi.org/10.1037/a0024192
 - **Evidence type:** Experimental finding
+- **Study design:** Series of laboratory experiments.
+- **Used in:** 
 - **Population:** Study participants.
 - **Intervention:** None recorded
 - **Outcome:** Unfinished goals intruded on other tasks. Making a specific plan for them removed these effects.
@@ -1029,6 +1197,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Testing effect: retrieval practice beat restudy after 2 days and 1 week, but not after 5 minutes.
 - **Source:** Roediger & Karpicke (2006). Test-enhanced learning. https://doi.org/10.1111/j.1467-9280.2006.01693.x
 - **Evidence type:** Experimental finding
+- **Study design:** Two laboratory experiments.
+- **Used in:** 
 - **Population:** Students.
 - **Intervention:** Recalling a passage from memory, or reading it again.
 - **Outcome:** How much of the passage was recalled later.
@@ -1041,6 +1211,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** The spacing that maximised retention increased with the retention interval.
 - **Source:** Cepeda et al. (2006). Distributed practice in verbal recall tasks. https://doi.org/10.1037/0033-2909.132.3.354
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of 317 experiments.
+- **Used in:** 
 - **Population:** Participants in verbal learning studies.
 - **Intervention:** None recorded
 - **Outcome:** Practice spread out over time was compared with practice bunched together. The best gap grew longer when the final test was further away.
@@ -1053,6 +1225,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Practice testing and distributed practice received high-utility ratings across learners and materials.
 - **Source:** Dunlosky et al. (2013). Improving students’ learning with effective learning techniques. https://doi.org/10.1177/1529100612453266
 - **Evidence type:** Experimental finding
+- **Study design:** Review of ten learning techniques.
+- **Used in:** 
 - **Population:** Learners of different ages and abilities.
 - **Intervention:** None recorded
 - **Outcome:** Practice testing and spreading practice out were rated as having high utility.
@@ -1065,6 +1239,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Synaptic plasticity: activity-dependent modification of synaptic transmission.
 - **Source:** Citri & Malenka (2008). Synaptic plasticity: multiple forms, functions, and mechanisms. https://doi.org/10.1038/sj.npp.1301559
 - **Evidence type:** Physiological knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Mostly laboratory and animal research.
 - **Intervention:** None recorded
 - **Outcome:** Experience can change how strongly neurons signal to each other at synapses. This is a major way brain function is modified.
@@ -1077,6 +1253,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Strong evidence for improvement on trained tasks, little for distant transfer or everyday cognition.
 - **Source:** Simons et al. (2016). Do “brain-training” programs work?. https://doi.org/10.1177/1529100616661983
 - **Evidence type:** Experimental finding
+- **Study design:** Review of published brain-training studies.
+- **Used in:** 
 - **Population:** Participants in the cited studies.
 - **Intervention:** None recorded
 - **Outcome:** Training improved the trained tasks. There was little evidence that it improved distant tasks or everyday thinking.
@@ -1089,6 +1267,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Core executive functions: inhibition, working memory and cognitive flexibility.
 - **Source:** Diamond (2013). Executive functions. https://doi.org/10.1146/annurev-psych-113011-143750
 - **Evidence type:** Established cognitive mechanism
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Children and adults.
 - **Intervention:** None recorded
 - **Outcome:** Working memory, inhibition and cognitive flexibility are core skills for planning and adapting.
@@ -1101,6 +1281,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Literacy reorganises the ventral occipito-temporal pathway and strengthens phoneme–grapheme links.
 - **Source:** Dehaene et al. (2015). Illiterate to literate: behavioural and cerebral changes induced by reading acquisition. https://doi.org/10.1038/nrn3924
 - **Evidence type:** Experimental finding
+- **Study design:** Review comparing people who can and cannot read.
+- **Used in:** 
 - **Population:** Children and adults.
 - **Intervention:** None recorded
 - **Outcome:** Learning to read reorganises part of the visual pathway and strengthens links between letters and speech sounds.
@@ -1113,6 +1295,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Temporo-frontal networks support syntax (left-lateralised) and semantics (less lateralised).
 - **Source:** Friederici (2011). The brain basis of language processing: from structure to function. https://doi.org/10.1152/physrev.00006.2011
 - **Evidence type:** Anatomical knowledge
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Human imaging, recording and lesion studies.
 - **Intervention:** None recorded
 - **Outcome:** Networks linking temporal and inferior frontal cortex support grammar and meaning, with grammar mostly on the left.
@@ -1125,6 +1309,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Overlap across theory-of-mind tasks in medial prefrontal cortex and bilateral posterior temporo-parietal junction.
 - **Source:** Schurz et al. (2014). Fractionating theory of mind: a meta-analysis of functional brain imaging studies. https://doi.org/10.1016/j.neubiorev.2014.01.009
 - **Evidence type:** Experimental finding
+- **Study design:** Meta-analysis of imaging studies.
+- **Used in:** 
 - **Population:** Human participants.
 - **Intervention:** None recorded
 - **Outcome:** Thinking about what others think overlapped in medial prefrontal cortex and the area where temporal and parietal lobes meet.
@@ -1137,6 +1323,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Second-person neuroscience: interaction and observation appear to differ, notably in the mentalising network.
 - **Source:** Redcay & Schilbach (2019). Using second-person neuroscience to elucidate the mechanisms of social interaction. https://doi.org/10.1038/s41583-019-0179-4
 - **Evidence type:** Experimental finding
+- **Study design:** Review.
+- **Used in:** 
 - **Population:** Human studies.
 - **Intervention:** None recorded
 - **Outcome:** Taking part in an interaction appears to differ in the brain from only watching one.
@@ -1149,6 +1337,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Speaker–listener coupling in functional MRI, greater with better comprehension.
 - **Source:** Stephens, Silbert & Hasson (2010). Speaker–listener neural coupling underlies successful communication. https://doi.org/10.1073/pnas.1008662107
 - **Evidence type:** Experimental finding
+- **Study design:** Functional MRI of a speaker and listeners.
+- **Used in:** 
 - **Population:** Study participants.
 - **Intervention:** None recorded
 - **Outcome:** A listener’s brain activity followed the speaker’s. The match vanished when they did not communicate, and was greater when understanding was better.
@@ -1161,6 +1351,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Associations with global cognition and executive function, but not consistently with memory.
 - **Source:** Kelly et al. (2017). The impact of social activities, social networks, social support and social relationships on the cognitive functioning of healthy older adults. https://doi.org/10.1186/s13643-017-0632-2
 - **Evidence type:** Observational association
+- **Study design:** Systematic review of 39 studies, 34 of them observational.
+- **Used in:** 
 - **Population:** Healthy adults aged 50 and over.
 - **Intervention:** None recorded
 - **Outcome:** Social activity was associated with some thinking skills, but not all.
@@ -1173,6 +1365,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Title-level finding only.
 - **Source:** Fitz et al. (2019). Batching smartphone notifications can improve well-being. https://doi.org/10.1016/j.chb.2019.07.016
 - **Evidence type:** Experimental finding
+- **Study design:** Not described here: we could check only the title.
+- **Used in:** 
 - **Population:** Smartphone users in one study.
 - **Intervention:** None recorded
 - **Outcome:** As the title states, receiving notifications in batches can improve well-being.
@@ -1185,6 +1379,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Odds ratio 2.17 for inadequate sleep quantity with bedtime device use, from cross-sectional studies.
 - **Source:** Carter et al. (2016). Association between portable screen-based media device access or use and sleep outcomes. https://doi.org/10.1001/jamapediatrics.2016.2341
 - **Evidence type:** Observational association
+- **Study design:** Meta-analysis of 20 cross-sectional studies.
+- **Used in:** 
 - **Population:** 125,198 children, average age 14.5.
 - **Intervention:** None recorded
 - **Outcome:** Using a device at bedtime was associated with too little sleep, poorer sleep and daytime sleepiness.
@@ -1197,6 +1393,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Consensus was reached for children and adolescents, but not on every statement for adults.
 - **Source:** Hartstein et al. (National Sleep Foundation) (2024). The impact of screen use on sleep health across the lifespan. https://doi.org/10.1016/j.sleh.2024.05.001
 - **Evidence type:** Public health guidance
+- **Study design:** Expert consensus.
+- **Used in:** 
 - **Population:** Children, adolescents and adults.
 - **Intervention:** None recorded
 - **Outcome:** The panel agreed that screen use, and what is watched before bed, impairs sleep in children and adolescents.
@@ -1209,6 +1407,8 @@ Anatomy drawings, scenario animations and cell diagrams are labelled conceptual 
 - **Scientific wording:** Estimated 18 to 254 days to reach 95% of the asymptote of automaticity.
 - **Source:** Lally et al. (2010). How are habits formed: modelling habit formation in the real world. https://doi.org/10.1002/ejsp.674
 - **Evidence type:** Experimental finding
+- **Study design:** Daily self-report study.
+- **Used in:** 
 - **Population:** 96 volunteers.
 - **Intervention:** One chosen eating, drinking or activity behaviour, done daily in the same situation.
 - **Outcome:** How automatic it felt each day.

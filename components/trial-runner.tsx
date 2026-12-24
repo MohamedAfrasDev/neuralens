@@ -91,7 +91,11 @@ export function TrialRunner({ blocks, labels, keys = ['f', 'j'], show, onDone, o
       advance,
       hide: () => {
         if (phase === 'intro' || phase === 'paused') return;
-        if (phase === 'stimulus') records.current.push({ block: block.id, practice: block.practice, trial, ms: 0, correct: false, invalid: 'hidden' });
+        // Losing focus and hiding the tab arrive together; the trial is recorded once.
+        if (phase === 'stimulus' && !answered.current) {
+          answered.current = true;
+          records.current.push({ block: block.id, practice: block.practice, trial, ms: 0, correct: false, invalid: 'hidden' });
+        }
         moveOn.current = phase === 'stimulus' || phase === 'feedback';
         setPhase('paused');
       },

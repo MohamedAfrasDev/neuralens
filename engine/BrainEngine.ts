@@ -243,6 +243,8 @@ function createSurfaceMaterial(info: RegionInfo): THREE.MeshStandardMaterial {
 
 export class BrainEngine {
   onHover: (id: string | null, x: number, y: number) => void = () => {};
+  /** A drag or pinch on the model has ended. */
+  onOrbit: (from: Pose, to: Pose) => void = () => {};
   onSelect: (id: string | null) => void = () => {};
   onFrame: (stats: FrameStats) => void = () => {};
   onSection: (status: SectionStatus, message?: string) => void = () => {};
@@ -342,6 +344,9 @@ export class BrainEngine {
     this.controls.enableDamping = true;
     this.controls.screenSpacePanning = true;
     this.controls.addEventListener('change', () => this.invalidate());
+    let from = this.getPose();
+    this.controls.addEventListener('start', () => { from = this.getPose(); });
+    this.controls.addEventListener('end', () => this.onOrbit(from, this.getPose()));
 
     const { signal } = this.abort;
     // Capture phase: the right side's camera must be in place before OrbitControls reads it.

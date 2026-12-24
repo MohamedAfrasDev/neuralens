@@ -2,8 +2,11 @@
 
 | Environment | State on 2026-12-23 | URL |
 |---|---|---|
-| preview | Deployed, backend ready, 1 migration applied | https://preview-yvw3--neuralens-ys3ra4.amplify.app |
-| production | Deployed 2026-12-24 (7t7kci7pid) with the owner's approval, backend ready, no new migrations | https://neuralens-ys3ra4.amplify.app |
+| preview | Deployed 2026-12-24 (8mref8opn5) with the release changes, backend ready, no new migrations | https://preview-yvw3--neuralens-ys3ra4.amplify.app |
+| production | Deployed 2026-12-24 (73iv0ow2u6) with the release changes and the owner's approval, no new migrations | https://neuralens-ys3ra4.amplify.app |
+
+`neuralens.afras.dev` is served by
+Vercel, not by this app.
 
 App `neuralens`, Region `ap-south-1`. Backends are not offered in `ap-southeast-1`.
 
